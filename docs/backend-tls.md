@@ -157,6 +157,6 @@ release visible without allowing a moved tag to replace the artifact.
 Configuration references: [Traefik ServersTransport](https://doc.traefik.io/traefik/reference/routing-configuration/http/load-balancing/serverstransport/),
 [Traefik client certificate verification](https://doc.traefik.io/traefik/reference/routing-configuration/http/tls/tls-options/#client-authentication-mtls),
 [Traefik file provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/others/file/),
-[Traefik v3.7.16 release](https://github.com/traefik/traefik/releases/tag/v3.7.16),
+[Traefik v3.8.0 release](https://github.com/traefik/traefik/releases/tag/v3.8.0),
 [Compose service dependencies](https://docs.docker.com/reference/compose-file/services/#depends_on),
 and [Docker bind mount host requirements](https://docs.docker.com/engine/storage/bind-mounts/#considerations-and-constraints).

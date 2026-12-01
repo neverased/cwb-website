@@ -2,10 +2,6 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
-  unrs-resolver: true
-ignoredBuiltDependencies:
-  - '@parcel/watcher'
-  - sharp
 minimumReleaseAgeExclude:
   - prettier@3.8.4 || 3.10.1
   - '@next/env@16.2.9 || 16.4.2'
@@ -83,21 +79,14 @@ minimumReleaseAgeExclude:
   - jest@30.5.2
   - payload@3.90.1 || 3.91.0 || 3.92.1
   - sass@1.105.2 || 1.106.1
-onlyBuiltDependencies:
-  - esbuild
-  - unrs-resolver
+  - playwright-core@1.65.2
+  - playwright@1.65.2
 overrides:
   # Oxlint supplies the ESLint-compatible API used by this plugin.
   eslint-plugin-simple-import-sort@14.0.0>eslint: '-'
   # Upstream packages still pin releases covered by security advisories.
-  monaco-editor>dompurify: 3.4.17
+  monaco-editor>dompurify: 3.5.0
   '@lexical/headless>happy-dom': 21.0.4
   '@esbuild-kit/core-utils>esbuild': 0.28.2
 patchedDependencies:
-  deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
-  monaco-editor@0.57.0: patches/monaco-editor@0.57.0.patch
-auditConfig:
-  ignoreGhsas:
-    # No upstream release exists; the pinned pnpm patch fixes every merge write.
-    # test:dependencies exercises the exploit through Payload and guards this exception.
-    - GHSA-gcqx-w48m-w2h4
+  monaco-editor@0.58.0: patches/monaco-editor@0.58.0.patch

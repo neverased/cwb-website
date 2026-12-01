@@ -46,7 +46,7 @@ test("all Payload merge modes preserve safe own properties and nested data", () 
     assert.equal(merged.nested.injected, undefined);
     assert.equal(merged.nested.title, "Valid update");
     assert.equal(merged.nested[symbol], "kept");
-    assert.equal(Object.hasOwn(merged.nested, "__proto__"), true);
+    assert.equal(Object.hasOwn(merged.nested, "__proto__"), false);
   }
 
   const source = JSON.parse('{"__proto__":{"injected":true},"title":"Safe"}');
@@ -57,7 +57,7 @@ test("all Payload merge modes preserve safe own properties and nested data", () 
   assert.equal(Object.getPrototypeOf(merged), Object.prototype);
   assert.equal(merged.injected, undefined);
   assert.equal(merged.title, "Safe");
-  assert.equal(Object.hasOwn(merged, "__proto__"), true);
+  assert.equal(Object.hasOwn(merged, "__proto__"), false);
 
   const combined = deepMerge<Record<string, unknown>>(
     source,
@@ -104,8 +104,14 @@ test("Payload merge options retain arrays, reference choices and React rendering
 });
 
 test("Monaco's sanitizer removes split template expressions from shadow roots", async () => {
-  const { default: createDOMPurify } = await import(
-    import.meta.resolve("monaco-editor/base/browser/dompurify/dompurify")
+  const sanitizerUrl = import.meta
+    .resolve("monaco-editor/base/browser/dompurify/dompurify");
+  const { default: createDOMPurify } = await import(sanitizerUrl);
+  const dependency = createRequire(sanitizerUrl)("dompurify");
+  assert.equal(
+    createDOMPurify.version,
+    dependency.version,
+    "Monaco must load its pinned DOMPurify dependency",
   );
   const { window } = new JSDOM("<!doctype html><body></body>");
   try {

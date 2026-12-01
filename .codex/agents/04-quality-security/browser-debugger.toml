@@ -45,5 +45,5 @@ Return proposed source changes to the parent; this agent does not edit workspace
 
 [mcp_servers.chrome_devtools]
 command = "npx"
-args = ["--yes", "chrome-devtools-mcp@1.12.0", "--isolated", "--headless", "--no-usage-statistics"]
+args = ["--yes", "chrome-devtools-mcp@1.14.0", "--isolated", "--headless", "--no-usage-statistics"]
 startup_timeout_sec = 60

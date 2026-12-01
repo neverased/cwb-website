@@ -1,8 +1,10 @@
 # Product
 
-## Register
+<!-- impeccable:product-schema 1 -->
 
-brand
+## Platform
+
+web
 
 ## Users
 
@@ -16,21 +18,25 @@ The strongest-fit visitor is not browsing for a generic agency. They have a spec
 
 ## Product Purpose
 
-The site presents Wojciech Bajer's one-person company as a selective consulting and delivery practice with four entry routes:
+The site helps a prospective client identify the help they need, understand what the work will produce, and bring a concrete problem to Wojciech. Three client needs organize the six specialties.
 
-1. Independent audits and reviews: of a company, product, codebase, or technology decision, before cost and risk grow.
-2. Hands-on delivery across multimedia systems, software engineering, and application architecture.
-3. Ongoing fractional technical leadership: continuing direction and accountability without a full-time hire.
-4. AI and LLM engineering: taking AI-dependent products and integrations from idea or prototype to something dependable.
+| Client need | Specialties | What the client needs to accomplish |
+| --- | --- | --- |
+| Review a system | Audits, Architecture | Understand how an existing system works, where the risks are, and what to address first. |
+| Build a product | Software, Multimedia, AI / LLM | Turn an idea or prototype into a working product or integration. |
+| Get technical direction | Fractional lead | Bring senior technical judgment to ongoing decisions and delivery without a full-time hire. |
 
-Success means a qualified visitor quickly understands four things:
+## Positioning
 
-1. Which entry route matches their problem.
-2. How the work moves from diagnosis to useful output.
-3. Why direct one-person accountability is a trust signal, not a limitation.
-4. How to route a concrete issue into contact without unnecessary friction.
+Wojciech runs a one-person consulting and delivery practice. Clients speak directly with the specialist who reviews the system, builds the product, or provides ongoing direction.
 
-The primary conversion path is direct email. The protected contact form exists as a secondary route, with email still visible when the form is loading or unavailable.
+## Operating Context
+
+A visitor can explore services by need or follow a link to a specific specialty. The contact form carries the selected specialty into the inquiry. Direct email is the primary contact route and remains visible while the protected form loads or if it is unavailable.
+
+## Evidence on Hand
+
+The site lists selected collaborations and links to the RZETELNA Firma certificate. The process description gives examples of what clients can receive, including an architecture map, risk register, and review notes. Project-specific claims about work performed or results require supporting evidence. See [site content](src/static/siteContent.ts).
 
 ## Brand Personality
 
@@ -47,7 +53,7 @@ Do not make the site feel like a large anonymous consultancy. Do not bury the op
 ## Design Principles
 
 1. Business value first: every surface states the outcome in plain language before the technical texture; visitors should understand the offer, fit, and next action before they decode the visual system.
-2. Direct operator signal: keep Wojciech visible as the accountable specialist behind all four routes.
+2. Keep Wojciech visible as the accountable specialist across all six specialties.
 3. Warm precision: diagnostic and specific, but welcoming; the control room has a chair for the client.
 4. Terminal identity with hierarchy: preserve the control-room feeling, but use it to organize decisions, not to prove technical depth.
 5. Evidence over theater: use selected collaborations, RZETELNA credibility, structured process, and specific outputs instead of inflated claims or AI hype.

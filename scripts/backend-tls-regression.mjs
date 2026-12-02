@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 
+import { getClientAddress } from "../src/lib/client_address.ts";
+
 const context = process.env.SECURITY_TEST_DOCKER_CONTEXT ?? "desktop-linux";
 assert.ok(
   ["desktop-linux", "default"].includes(context),
@@ -76,6 +78,28 @@ function request(port, options, body = "", secure = true) {
     req.end(body);
   });
 }
+
+test("proxy address metadata resolves to a single canonical source", () => {
+  const proxy = "192.0.2.5";
+  assert.equal(getClientAddress(new Headers({ "X-Real-IP": proxy })), proxy);
+  for (const forwarded of [
+    "",
+    "unknown",
+    "unknown, 192.0.2.5",
+    "fe80::1%en0",
+  ]) {
+    const headers = new Headers({
+      "X-Forwarded-For": forwarded,
+      "X-Real-IP": proxy,
+    });
+    assert.equal(getClientAddress(headers), "unknown");
+  }
+  assert.equal(getClientAddress(new Headers()), "unknown");
+  assert.equal(
+    getClientAddress(new Headers({ "X-Forwarded-For": "::ffff:192.0.2.10" })),
+    "192.0.2.10",
+  );
+});
 
 test(
   "backend mTLS preserves requests and rejects unauthorized transport",
@@ -163,7 +187,23 @@ test(
       const proxyImage = (
         await readFile("docker-compose.tls.yml", "utf8")
       ).match(/image:\s+(\S+)/)[1];
-      const fixture = `require('node:http').createServer((req,res)=>{let size=0;req.on('data',chunk=>size+=chunk.length);req.on('end',()=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify({fixture:true,path:req.url,method:req.method,host:req.headers.host,protocol:req.headers['x-forwarded-proto'],client:req.headers['x-forwarded-for']?.split(',')[0]?.trim(),size}));});}).listen(3000,'127.0.0.1');`;
+      const fixture = `
+        import { createServer } from 'node:http';
+        import { getClientAddress } from '/fixture/client_address.ts';
+
+        createServer((req, res) => {
+          let size = 0;
+          req.on('data', chunk => { size += chunk.length; });
+          req.on('end', () => {
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({
+              fixture: true, path: req.url, method: req.method,
+              host: req.headers.host, protocol: req.headers['x-forwarded-proto'],
+              client: getClientAddress(new Headers(req.headers)), size,
+            }));
+          });
+        }).listen(3000, '127.0.0.1');
+      `;
       docker([
         "run",
         "--detach",
@@ -171,8 +211,11 @@ test(
         names[0],
         "--publish",
         "127.0.0.1::3443",
+        "--mount",
+        `type=bind,source=${path.resolve("src/lib/client_address.ts")},target=/fixture/client_address.ts,readonly`,
         nodeImage,
         "node",
+        "--input-type=module",
         "-e",
         fixture,
       ]);
@@ -253,6 +296,21 @@ test(
             client: "203.0.113.10",
             size: body.length,
           });
+        },
+      );
+      await t.test(
+        "the trusted forwarding chain preserves the original IPv6 client",
+        async () => {
+          const response = await request(port, {
+            ...valid,
+            headers: {
+              ...valid.headers,
+              "X-Forwarded-For": "2001:0db8:0:0:0:0:0:10, 192.0.2.5",
+              "X-Real-IP": "192.0.2.5",
+            },
+          });
+          assert.equal(response.status, 200);
+          assert.equal(JSON.parse(response.body).client, "2001:db8::10");
         },
       );
       await t.test(

@@ -32,7 +32,7 @@ export const sendContactEmail = async (evaluation: ContactEvaluation) => {
   await transporter.sendMail({
     to: recipient,
     from: `Wojciech Bajer Website <${fromAddress}>`,
-    replyTo: `${safeName} <${safeEmail}>`,
+    replyTo: { name: safeName, address: safeEmail },
     subject: "[wojciechbajer.com] New contact inquiry",
     text: body,
   });

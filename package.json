@@ -24,7 +24,7 @@
     "lint": "oxlint src --deny-warnings",
     "lint:fix": "pnpm lint --fix",
     "test:services": "tsx scripts/service-intents-regression.ts",
-    "test:security": "pnpm test:dependencies && node --import tsx scripts/contact-security-regression.ts && node --import tsx scripts/contact-http-regression.ts && node --import tsx scripts/contact-mail-regression.ts && node --import tsx scripts/contact-mail-tls-regression.ts && node --test scripts/security-config-regression.mjs scripts/live-state-exclusion-regression.mjs",
+    "test:security": "pnpm test:dependencies && node --import tsx scripts/contact-security-regression.ts && node --import tsx --test scripts/contact-storage-regression.ts && node --import tsx scripts/contact-http-regression.ts && node --import tsx scripts/contact-mail-regression.ts && node --import tsx scripts/contact-mail-tls-regression.ts && node --test scripts/security-config-regression.mjs scripts/live-state-exclusion-regression.mjs",
     "test:security:tls": "node --test scripts/backend-tls-regression.mjs"
   },
   "dependencies": {

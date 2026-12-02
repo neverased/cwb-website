@@ -172,6 +172,47 @@ const main = async () => {
     }
   });
 
+  await withStorage(async (storageDir) => {
+    const policy = {
+      now: 1_700_000_010,
+      storage_dir: storageDir,
+      secret: "test-secret",
+      rate_limit_max_attempts: 1,
+    };
+    for (const remoteAddress of ["203.0.113.10", "203.0.113.11"]) {
+      const evaluation = await evaluateContactSubmission(
+        { remoteAddress },
+        await buildPost(storageDir, { email: "shared@example.test" }),
+        policy,
+      );
+      assert.equal(
+        evaluation.classification,
+        "accept",
+        "A shared reply address must not consume another source's quota",
+      );
+    }
+  });
+
+  await withStorage(async (storageDir) => {
+    for (const [email, expected] of [
+      ["ana.o'connor+web@example.test", "accept"],
+      ["zoë@żółw.example", "accept"],
+      ["ana@example.test,", "reject"],
+      ["Ana<ana@example.test>", "reject"],
+      ["ana@example.test,ben@example.test", "reject"],
+      ["ana..rivera@example.test", "reject"],
+      ["ana@-example.test", "reject"],
+      ["ana@123", "reject"],
+    ] as const) {
+      const evaluation = await evaluateContactSubmission(
+        baseServer,
+        await buildPost(storageDir, { email }),
+        { now: 1_700_000_010, secret: "test-secret", storage_dir: storageDir },
+      );
+      assert.equal(evaluation.classification, expected, email);
+    }
+  });
+
   console.log("Contact anti-spam regression checks passed.");
 };
 

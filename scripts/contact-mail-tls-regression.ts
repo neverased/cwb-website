@@ -14,7 +14,7 @@ import { sendContactEmail } from "../src/lib/contact_mail";
 const send = (adapter: string) => adapter === "contact"
   ? sendContactEmail({
       classification: "accept", reasons: [], spam_score: 0,
-      fields: { name: "Test Sender", email: "sender@example.test", scope: "architecture", message: "A test inquiry." },
+      fields: { name: "Rivera, Ana (Design)", email: "ana.o'connor+web@example.test", scope: "architecture", message: "A test inquiry." },
       remote_address: "127.0.0.1", user_agent: "mail-regression", quarantine_path: null,
     })
   : cmsEmail({ payload: undefined as never }).sendEmail({
@@ -25,6 +25,7 @@ type Mode = "starttls" | "implicit";
 const smtpFixture = async (mode: Mode, key: Buffer, cert: Buffer) => {
   const sockets = new Set<Socket>();
   const commands: Array<{ name: string; encrypted: boolean }> = [];
+  const replyToHeaders: string[] = [];
   let deliveries = 0;
   const attach = (socket: Socket, encrypted: boolean, greet = true) => {
     sockets.add(socket);
@@ -40,6 +41,7 @@ const smtpFixture = async (mode: Mode, key: Buffer, cert: Buffer) => {
         const line = buffer.slice(0, end);
         buffer = buffer.slice(end + 2);
         if (receivingData) {
+          if (line.startsWith("Reply-To: ")) replyToHeaders.push(line);
           if (line === ".") {
             receivingData = false;
             deliveries++;
@@ -75,7 +77,7 @@ const smtpFixture = async (mode: Mode, key: Buffer, cert: Buffer) => {
   const address = server.address();
   assert.ok(address && typeof address !== "string");
   return {
-    port: address.port, commands, delivered: () => deliveries,
+    port: address.port, commands, replyToHeaders, delivered: () => deliveries,
     close: async () => {
       for (const socket of sockets) socket.destroy();
       await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -111,6 +113,11 @@ const main = async () => {
         try {
           await runSender(adapter, fixture.port, secure, true);
           assert.equal(fixture.delivered(), 1);
+          if (adapter === "contact") {
+            assert.deepEqual(fixture.replyToHeaders, [
+              `Reply-To: "Rivera, Ana (Design)" <ana.o'connor+web@example.test>`,
+            ]);
+          }
           assert.ok(fixture.commands.some((command) => command.name === "AUTH" && command.encrypted));
           assert.ok(!fixture.commands.some((command) => ["AUTH", "MAIL", "DATA"].includes(command.name) && !command.encrypted));
         } finally { await fixture.close(); }

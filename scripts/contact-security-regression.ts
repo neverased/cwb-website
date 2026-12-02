@@ -133,7 +133,7 @@ const main = async () => {
     );
     console.log("PASS: throttled submissions do not append quarantine records");
     const capacityDir = path.join(storageDir, "capacity");
-    const cappedPolicy = { ...options(capacityDir), rate_limit_max_keys: 4 };
+    const cappedPolicy = { ...options(capacityDir), rate_limit_max_keys: 2 };
     const capacityResults = [];
     for (let index = 0; index < 3; index++) {
       capacityResults.push(

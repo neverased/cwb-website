@@ -210,18 +210,25 @@ See `.env.example` for all settings. Required Compose variables are
 The contact form still uses:
 
 - `CONTACT_FORM_SECRET`: stable signing secret for contact challenges.
-- `CONTACT_STORAGE_DIR`: writable state directory, set by Compose.
+- `CONTACT_STORAGE_DIR`: dedicated private state directory, set by Compose.
+  Host runs default to `.cwb-contact` in the service account's home directory.
 - `CONTACT_RECIPIENT` / `CONTACT_FROM`: mailbox and sender address.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`:
   SMTP delivery settings. `SMTP_SECURE=true` enables implicit TLS, usually on 465;
   `false` requires STARTTLS, usually on 587. Both modes verify certificates and
   reject plaintext delivery for contact and CMS emails.
 
-Contact rate limits use atomic transactions in `contact-state.sqlite` inside
-`CONTACT_STORAGE_DIR`. The first deployment starts fresh counters; old per-key
-JSON files remain untouched and are no longer read. Active keys are capped at
-4,096. Quarantine records retain at most seven days and one MiB in total; requests
-already over the rate limit do not add records.
+Contact rate limits count submissions by client IP in `contact-state.sqlite`.
+Existing IP counters carry forward. The form treats the submitted email as a
+reply address. Active keys are capped at 4,096. Quarantine records are limited
+to one MiB in total. The Node server keeps seven UTC calendar days of quarantine
+records and removes older partitions on startup and at midnight UTC, even when
+nobody submits the form.
+
+On host upgrades using the default storage location, cleanup also checks the
+old `cwb-contact/quarantine` under the system temporary directory. If ownership
+or permissions cannot be verified, the server logs a warning. Inspect that
+directory as the service owner before removing any remaining expired inquiries.
 
 ## Verification
 

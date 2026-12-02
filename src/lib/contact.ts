@@ -7,15 +7,22 @@ import {
 } from "node:crypto";
 import {
   appendFileSync,
-  mkdirSync,
+  lstatSync,
   readdirSync,
-  statSync,
+  readFileSync,
   unlinkSync,
 } from "node:fs";
-import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { domainToASCII } from "node:url";
+
+import {
+  checkContactFile,
+  contactStorageDir,
+  ensureContactDirectory,
+  legacyQuarantineDir,
+  prepareContactDatabase,
+} from "./contact_storage";
 
 export const CONTACT_MAX_NAME_LENGTH = 120;
 export const CONTACT_MAX_EMAIL_LENGTH = 160;
@@ -128,24 +135,11 @@ const compactWhitespace = (value: string) => value.replace(/\s+/gu, " ").trim();
 
 const stringLength = (value: string) => Array.from(value).length;
 
-const getContactStorageDir = (options: ContactPolicyOptions = {}) => {
-  if (options.storage_dir) {
-    return options.storage_dir;
-  }
+const getContactStorageDir = (options: ContactPolicyOptions = {}) =>
+  contactStorageDir(options.storage_dir);
 
-  if (process.env.CONTACT_STORAGE_DIR) {
-    return process.env.CONTACT_STORAGE_DIR;
-  }
-
-  return path.join(tmpdir(), "cwb-contact");
-};
-
-const ensureDirectory = async (directory: string) => {
-  await mkdir(directory, {
-    recursive: true,
-    mode: 0o775,
-  });
-};
+let fallbackKey:
+  { directory: string; device: number; inode: number; key: string } | undefined;
 
 const getSigningSecret = async (options: ContactPolicyOptions = {}) => {
   if (options.secret) {
@@ -156,35 +150,42 @@ const getSigningSecret = async (options: ContactPolicyOptions = {}) => {
     return process.env.CONTACT_FORM_SECRET;
   }
 
-  const runtimeDir = path.join(getContactStorageDir(options), "runtime");
-  const secretPath = path.join(runtimeDir, "contact-form-secret.txt");
-
-  await ensureDirectory(runtimeDir);
-
-  try {
-    const storedSecret = (await readFile(secretPath, "utf8")).trim();
-
-    if (storedSecret) {
-      return storedSecret;
-    }
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
-      throw error;
-    }
+  const storageDir = getContactStorageDir(options);
+  const databaseFile = path.join(storageDir, "contact-state.sqlite");
+  if (fallbackKey?.directory === storageDir) {
+    const entry = lstatSync(databaseFile, { throwIfNoEntry: false });
+    if (entry?.dev === fallbackKey.device && entry.ino === fallbackKey.inode)
+      return fallbackKey.key;
   }
-
-  const generatedSecret = randomBytes(32).toString("hex");
-  await writeFile(secretPath, generatedSecret, {
-    mode: 0o600,
+  const key = withContactState(storageDir, (database) => {
+    database.exec(
+      "CREATE TABLE IF NOT EXISTS contact_signing_key (id INTEGER PRIMARY KEY CHECK(id=1), secret TEXT NOT NULL)",
+    );
+    const stored = database
+      .prepare("SELECT secret FROM contact_signing_key WHERE id=1")
+      .get();
+    if (stored) return String(stored.secret);
+    // Keep outstanding bootstraps valid when upgrading a configured volume.
+    const runtimeDir = path.join(storageDir, "runtime");
+    ensureContactDirectory(runtimeDir);
+    const file = path.join(runtimeDir, "contact-form-secret.txt");
+    const legacySecret = checkContactFile(file)
+      ? readFileSync(file, "utf8").trim()
+      : "";
+    const secret = legacySecret || randomBytes(32).toString("hex");
+    database
+      .prepare("INSERT INTO contact_signing_key (id, secret) VALUES (1, ?)")
+      .run(secret);
+    return secret;
   });
-
-  try {
-    await chmod(secretPath, 0o600);
-  } catch {
-    // Best effort only; some filesystems ignore chmod.
-  }
-
-  return generatedSecret;
+  const entry = lstatSync(databaseFile);
+  fallbackKey = {
+    directory: storageDir,
+    device: entry.dev,
+    inode: entry.ino,
+    key,
+  };
+  return key;
 };
 
 const bootstrapSignaturePayload = (payload: ContactBootstrapPayload) => {
@@ -328,17 +329,13 @@ export const scoreContactSubmissionContent = (message: string) => {
   };
 };
 
-const withContactState = async <T>(
+const withContactState = <T>(
   storageDir: string,
   operation: (database: DatabaseSync) => T,
 ) => {
-  await ensureDirectory(storageDir);
-  const database = new DatabaseSync(
-    path.join(storageDir, "contact-state.sqlite"),
-    {
-      timeout: 1000,
-    },
-  );
+  const database = new DatabaseSync(prepareContactDatabase(storageDir), {
+    timeout: 1000,
+  });
   try {
     database.exec(`PRAGMA max_page_count = 1024;
       CREATE TABLE IF NOT EXISTS contact_rate_limits (
@@ -400,6 +397,84 @@ const recordRateLimitEvent = async (
     return current.length;
   });
 
+const DAY_MS = 86_400_000;
+
+const pruneQuarantine = (
+  directory: string,
+  receivedAt: number,
+  retentionDays: number,
+  legacy = false,
+) => {
+  const day = Math.floor(receivedAt / 86_400);
+  let storedBytes = 0;
+  const expired: string[] = [];
+  for (const name of readdirSync(directory)) {
+    if (!/^\d{4}-\d{2}-\d{2}\.jsonl$/.test(name)) continue;
+    const partitionDay = Date.parse(name.slice(0, 10)) / DAY_MS;
+    const file = path.join(directory, name);
+    const entry = checkContactFile(file, legacy);
+    if (!entry) continue;
+    if (partitionDay < day - retentionDays + 1) expired.push(file);
+    else storedBytes += entry.size;
+  }
+  // Verify every candidate before deleting anything from an older volume.
+  for (const file of expired) {
+    try {
+      unlinkSync(file);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+  }
+  return storedBytes;
+};
+
+let cleanupTimer: NodeJS.Timeout | undefined;
+
+export const startContactQuarantineCleanup = () => {
+  if (cleanupTimer) return;
+  const run = () => {
+    let delay = DAY_MS - (Date.now() % DAY_MS);
+    try {
+      const storageDir = contactStorageDir();
+      const quarantineDir = path.join(storageDir, "quarantine");
+      if (lstatSync(quarantineDir, { throwIfNoEntry: false })) {
+        withContactState(storageDir, () => {
+          ensureContactDirectory(quarantineDir);
+          pruneQuarantine(
+            quarantineDir,
+            Math.floor(Date.now() / 1000),
+            CONTACT_QUARANTINE_RETENTION_DAYS,
+          );
+        });
+      }
+    } catch {
+      console.error(
+        "Contact quarantine cleanup failed; retrying within five minutes.",
+      );
+      delay = Math.min(delay, 300_000);
+    }
+    if (!process.env.CONTACT_STORAGE_DIR) {
+      try {
+        const directory = legacyQuarantineDir();
+        if (directory)
+          pruneQuarantine(
+            directory,
+            Math.floor(Date.now() / 1000),
+            CONTACT_QUARANTINE_RETENTION_DAYS,
+            true,
+          );
+      } catch {
+        console.warn(
+          "Legacy contact quarantine could not be safely retired. Review the old temporary store.",
+        );
+      }
+    }
+    cleanupTimer = setTimeout(run, delay);
+    cleanupTimer.unref();
+  };
+  run();
+};
+
 const logQuarantine = async (
   storageDir: string,
   record: Record<string, unknown>,
@@ -408,23 +483,16 @@ const logQuarantine = async (
 ) =>
   withContactState(storageDir, () => {
     const quarantineDir = path.join(storageDir, "quarantine");
-    mkdirSync(quarantineDir, { recursive: true, mode: 0o700 });
+    ensureContactDirectory(quarantineDir);
 
     const receivedAt = Number(
       record.received_at ?? Math.floor(Date.now() / 1000),
     );
-    const day = Math.floor(receivedAt / 86400);
-    let storedBytes = 0;
-    for (const name of readdirSync(quarantineDir)) {
-      if (!/^\d{4}-\d{2}-\d{2}\.jsonl$/.test(name)) continue;
-      const partitionDay = Date.parse(name.slice(0, 10)) / 86_400_000;
-      const partitionPath = path.join(quarantineDir, name);
-      if (partitionDay < day - retentionDays + 1) {
-        unlinkSync(partitionPath);
-      } else {
-        storedBytes += statSync(partitionPath).size;
-      }
-    }
+    const storedBytes = pruneQuarantine(
+      quarantineDir,
+      receivedAt,
+      retentionDays,
+    );
     const line = `${JSON.stringify(record)}\n`;
     if (storedBytes + Buffer.byteLength(line) > maximumBytes) return null;
     const datePartition = new Date(receivedAt * 1000)
@@ -438,14 +506,16 @@ const logQuarantine = async (
 const uniqueReasons = (reasons: string[]) => Array.from(new Set(reasons));
 
 const isEmailValid = (email: string) => {
-  const at = email.indexOf("@");
-  const dot = email.indexOf(".", at + 2);
-  return (
-    at > 0 &&
-    at === email.lastIndexOf("@") &&
-    dot > at + 1 &&
-    dot < email.length - 1 &&
-    !/\s/u.test(email)
+  const [local, domain, extra] = email.split("@");
+  if (!local || !domain || extra !== undefined || Buffer.byteLength(local) > 64)
+    return false;
+  const atom = /^[\p{L}\p{M}\p{N}!#$%&'*+/=?^_`{|}~-]+$/u;
+  if (!local.split(".").every((part) => atom.test(part))) return false;
+  if (!domain.includes(".") || !/^[\p{L}\p{M}\p{N}.-]+$/u.test(domain))
+    return false;
+  const labels = domainToASCII(domain).split(".");
+  return labels.every((label) =>
+    /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label),
   );
 };
 
@@ -634,23 +704,6 @@ export const evaluateContactSubmission = async (
     if (ipAttempts > rateLimitMaxAttempts) {
       isRateLimited = true;
       reasons.push("ip_rate_limited");
-    }
-
-    if (!isRateLimited) {
-      const emailAttempts = await recordRateLimitEvent(
-        storageDir,
-        "email",
-        email.toLowerCase(),
-        now,
-        rateLimitWindowSeconds,
-        rateLimitMaxAttempts,
-        maximumKeys,
-      );
-
-      if (emailAttempts > rateLimitMaxAttempts) {
-        isRateLimited = true;
-        reasons.push("email_rate_limited");
-      }
     }
   }
 

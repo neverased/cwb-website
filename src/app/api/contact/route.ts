@@ -1,3 +1,4 @@
+import { getClientAddress } from "@/lib/client_address";
 import { CONTACT_FIELD_LIMITS, evaluateContactSubmission } from "@/lib/contact";
 import { sendContactEmail } from "@/lib/contact_mail";
 
@@ -41,14 +42,6 @@ const respondWithStatus = (request: Request, status: ContactStatus) => {
     {
       status: contactStatusCode(status),
     },
-  );
-};
-
-const getRequestRemoteAddress = (request: Request) => {
-  return (
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    request.headers.get("x-real-ip") ??
-    "unknown"
   );
 };
 
@@ -114,7 +107,7 @@ export async function POST(request: Request) {
   try {
     const evaluation = await evaluateContactSubmission(
       {
-        remoteAddress: getRequestRemoteAddress(request),
+        remoteAddress: getClientAddress(request.headers),
         userAgent: request.headers.get("user-agent") ?? "unknown",
       },
       await formDataToContactPost(request),

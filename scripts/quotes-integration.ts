@@ -27,9 +27,10 @@ async function request(
     staff?: boolean;
     cookie?: string;
     origin?: string;
+    clientAddress?: string;
   } = {},
 ) {
-  return fetch(new URL(path, base), {
+  const init: RequestInit = {
     method: options.method || "GET",
     headers: {
       ...(options.body !== undefined
@@ -38,12 +39,31 @@ async function request(
       ...(options.staff ? { Authorization: `JWT ${token}` } : {}),
       ...(options.cookie ? { Cookie: options.cookie } : {}),
       Origin: options.origin ?? base.origin,
+      ...(options.clientAddress
+        ? {
+            "X-Forwarded-For": `${options.clientAddress}, 192.0.2.5`,
+            "X-Real-IP": "192.0.2.5",
+          }
+        : {}),
     },
     ...(options.body !== undefined
       ? { body: JSON.stringify(options.body) }
       : {}),
     signal: AbortSignal.timeout(90_000),
-  });
+  };
+  const url = new URL(path, base);
+  const response = await fetch(url, init);
+  // The verifier can be briefly busy when tests unlock several quotes in a row.
+  if (
+    path.endsWith("/unlock/") &&
+    response.status === 503 &&
+    response.headers.get("retry-after") === "1"
+  ) {
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    return fetch(url, init);
+  }
+  return response;
 }
 
 async function json(response: Response, status = 200) {
@@ -231,6 +251,38 @@ try {
   console.log("PASS: CMS privacy, draft protection and staff-only preview");
 
   doc = await patch(doc.id, { _status: "published" });
+  if (process.argv.includes("--browser")) {
+    const { chromium } = await import("playwright");
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage();
+      await page.goto(new URL(`/quotes/${doc.publicId}/`, base).href);
+      const unlockPath = `**/api/quotes/${doc.publicId}/unlock/`;
+      await page.route(unlockPath, (route) =>
+        route.fulfill({ status: 503, headers: { "Retry-After": "1" } }),
+      );
+      await page.getByLabel("Hasło do oferty").fill(password);
+      const submit = page.getByRole("button", { name: "Otwórz ofertę" });
+      await submit.click();
+      const alert = await page.locator("form").getByRole("alert").innerText();
+      assert.match(
+        alert,
+        /za chwilę/i,
+        "A busy verifier should invite a retry",
+      );
+      assert.ok(await submit.isEnabled());
+      await page.unroute(unlockPath);
+      await submit.click();
+      await page
+        .getByRole("button", { name: /Close access|Zamknij dostęp/ })
+        .waitFor();
+      console.log(
+        "PASS: recipient retries a busy verifier and opens the quote",
+      );
+    } finally {
+      await browser.close();
+    }
+  }
   const initialRevision = doc.revision;
   assert.equal(
     (
@@ -291,7 +343,69 @@ try {
     400,
   );
   assert.equal((await request(pdfPath)).status, 401);
+  const limited = await create(`LIMIT/${nonce}`, "published");
+  for (let i = 0; i < 10; i++) {
+    assert.equal(
+      (
+        await request(`/api/quotes/${limited.publicId}/unlock/`, {
+          method: "POST",
+          clientAddress: "2001:0db8:0:0:0:0:0:1",
+          body: { password: "wrong-password" },
+        })
+      ).status,
+      401,
+    );
+  }
+  const denied = await request(`/api/quotes/${limited.publicId}/unlock/`, {
+    method: "POST",
+    clientAddress: "2001:db8::1",
+    body: { password },
+  });
+  assert.equal(denied.status, 429);
+  assert(Number(denied.headers.get("retry-after")) > 0);
+  const independent = await request(`/api/quotes/${limited.publicId}/unlock/`, {
+    method: "POST",
+    clientAddress: "2001:db8::2",
+    body: { password },
+  });
+  assert.equal(
+    independent.status,
+    200,
+    "A different client can unlock the same quote",
+  );
+
   const other = await create(`OTHER/${nonce}`, "published");
+  const firstGrant = await unlock(other.publicId);
+  const secondGrant = await unlock(other.publicId);
+  const otherApi = `/api/quotes/${other.publicId}`;
+  const locked = await request(`${otherApi}/lock/`, {
+    method: "POST",
+    cookie: firstGrant,
+  });
+  assert.equal(locked.status, 200);
+  assert(locked.headers.get("set-cookie")?.includes("Max-Age=0"));
+  const closedPage = await request(`/quotes/${other.publicId}/`, {
+    cookie: firstGrant,
+  });
+  assert(!(await closedPage.text()).includes(other.clientName));
+  assert.equal(
+    (await request(`${otherApi}/pdf/`, { cookie: firstGrant })).status,
+    401,
+  );
+  assert.equal(
+    (
+      await request(`${otherApi}/accept/`, {
+        method: "POST",
+        cookie: firstGrant,
+        body: {},
+      })
+    ).status,
+    401,
+  );
+  assert.equal(
+    (await request(`${otherApi}/pdf/`, { cookie: secondGrant })).status,
+    200,
+  );
   assert(
     !(
       await (await request(`/quotes/${other.publicId}/`, { cookie })).text()
@@ -462,24 +576,6 @@ try {
     "PASS: atomic acceptance, exact stored prices/snapshot, frozen content and clean duplication",
   );
 
-  const limited = await create(`LIMIT/${nonce}`, "published");
-  for (let i = 0; i < 10; i++) {
-    assert.equal(
-      (
-        await request(`/api/quotes/${limited.publicId}/unlock/`, {
-          method: "POST",
-          body: { password: "wrong-password" },
-        })
-      ).status,
-      401,
-    );
-  }
-  const denied = await request(`/api/quotes/${limited.publicId}/unlock/`, {
-    method: "POST",
-    body: { password },
-  });
-  assert.equal(denied.status, 429);
-  assert(Number(denied.headers.get("retry-after")) > 0);
   const versions = await json(
     await request(
       `/api/cms/quotes/versions/?where[parent][equals]=${doc.id}&limit=100`,

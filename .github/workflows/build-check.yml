@@ -83,16 +83,16 @@ jobs:
       - name: Verify rendered SEO and service discovery
         run: pnpm test:seo:http
 
+      - name: Install Chromium for quote and CMS browser checks
+        run: pnpm exec playwright install --with-deps chromium --only-shell
+
       - name: Verify private quotes and acceptance
         env:
           CMS_TEST_ALLOW_WRITES: "1"
           CMS_TEST_URL: http://127.0.0.1:3100
           CMS_TEST_EMAIL: quotes-ci@example.test
           CMS_TEST_PASSWORD: disposable-local-quotes-ci-only
-        run: pnpm test:quotes:integration
-
-      - name: Install Chromium for CMS browser checks
-        run: pnpm exec playwright install --with-deps chromium --only-shell
+        run: pnpm test:quotes:integration --browser
 
       - name: Verify local CMS editor resources and workers
         env:

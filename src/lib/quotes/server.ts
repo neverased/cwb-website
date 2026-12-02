@@ -1,9 +1,16 @@
+import { createHash } from "node:crypto";
+
 import config from "@payload-config";
 import { cookies, headers } from "next/headers";
 import { getPayload } from "payload";
 
 import { calculateQuote } from "./calculations";
-import { quoteRevision, verifyQuoteSession } from "./credentials";
+import {
+  createQuoteSession,
+  QUOTE_SESSION_SECONDS,
+  quoteRevision,
+  verifyQuoteSession,
+} from "./credentials";
 import { extractQuoteContent } from "./presentation";
 import type { PublicQuote, QuoteAcceptance, QuoteSelection } from "./types";
 
@@ -42,6 +49,42 @@ export async function getQuoteRecord(publicId: string, draft = false) {
 }
 
 type QuoteRecord = NonNullable<Awaited<ReturnType<typeof getQuoteRecord>>>;
+
+const grantDigest = (token: string) =>
+  createHash("sha256").update(token).digest("hex");
+
+export async function grantQuoteAccess(
+  record: QuoteRecord,
+): Promise<string | null> {
+  const token = createQuoteSession(
+    record.publicId!,
+    record.passwordHash!,
+    quoteSecret(),
+  );
+  const payload = await getPayload({ config });
+  const issued = await payload.db.pool.query(
+    `WITH expired AS (DELETE FROM quote_grants WHERE expires_at <= CURRENT_TIMESTAMP)
+     INSERT INTO quote_grants (token_digest, quote_id, expires_at)
+     SELECT $1, id, CURRENT_TIMESTAMP + $3 * INTERVAL '1 second' FROM quotes
+     WHERE id = $2 AND password_hash = $4 AND _status = 'published' AND access_enabled
+       AND (access_expires_at IS NULL OR access_expires_at > CURRENT_TIMESTAMP)`,
+    [grantDigest(token), record.id, QUOTE_SESSION_SECONDS, record.passwordHash],
+  );
+  return issued.rowCount === 1 ? token : null;
+}
+
+export async function revokeQuoteGrant(
+  publicId: string,
+  token: string | undefined,
+) {
+  if (!token || token.length > 1024) return;
+  const payload = await getPayload({ config });
+  await payload.db.pool.query(
+    `DELETE FROM quote_grants g USING quotes q WHERE g.quote_id = q.id
+       AND q.public_id = $1 AND g.token_digest = $2`,
+    [publicId, grantDigest(token)],
+  );
+}
 
 export function quoteIsAvailable(
   quote: QuoteRecord,
@@ -83,7 +126,7 @@ export async function getAuthorizedQuote(publicId: string, preview = false) {
   const staff = preview && (await isStaffPreview());
   const record = await getQuoteRecord(publicId, staff);
   if (!record) return null;
-  if (staff) return { record, quote: toPublicQuote(record, true) };
+  if (staff) return { record, quote: toPublicQuote(record, true), grant: null };
   if (!quoteIsAvailable(record)) return null;
   const token = (await cookies()).get(quoteCookieName(publicId))?.value;
   if (
@@ -91,7 +134,17 @@ export async function getAuthorizedQuote(publicId: string, preview = false) {
     !verifyQuoteSession(token, publicId, record.passwordHash!, quoteSecret())
   )
     return null;
-  return { record, quote: toPublicQuote(record) };
+  const grant = grantDigest(token);
+  const payload = await getPayload({ config });
+  const active = await payload.db.pool.query(
+    `SELECT 1 FROM quote_grants g JOIN quotes q ON q.id = g.quote_id
+     WHERE g.token_digest = $1 AND q.id = $2 AND g.expires_at > CURRENT_TIMESTAMP
+       AND q.password_hash = $3 AND q.revision = $4 AND q._status = 'published' AND q.access_enabled
+       AND (q.access_expires_at IS NULL OR q.access_expires_at > CURRENT_TIMESTAMP)`,
+    [grant, record.id, record.passwordHash, record.revision],
+  );
+  if (!active.rowCount) return null;
+  return { record, quote: toPublicQuote(record), grant };
 }
 
 export async function getQuotePage(
@@ -131,35 +184,10 @@ export async function getQuotePage(
     : { kind: "unavailable" };
 }
 
-/** An atomic, durable limit. Keys are global or known quote IDs, never IPs. */
-export async function consumeQuoteAttempt(key: string, maximum: number) {
-  const payload = await getPayload({ config });
-  const result = await payload.db.pool.query<{
-    attempts: number;
-    reset_at: Date;
-  }>(
-    `INSERT INTO quote_rate_limits (key, attempts, reset_at)
-     VALUES ($1, 1, CURRENT_TIMESTAMP + INTERVAL '15 minutes')
-     ON CONFLICT (key) DO UPDATE SET
-       attempts = CASE WHEN quote_rate_limits.reset_at <= CURRENT_TIMESTAMP
-         THEN 1 ELSE quote_rate_limits.attempts + 1 END,
-       reset_at = CASE WHEN quote_rate_limits.reset_at <= CURRENT_TIMESTAMP
-         THEN CURRENT_TIMESTAMP + INTERVAL '15 minutes' ELSE quote_rate_limits.reset_at END
-     RETURNING attempts, reset_at`,
-    [key],
-  );
-  return {
-    allowed: result.rows[0].attempts <= maximum,
-    retryAfter: Math.max(
-      1,
-      Math.ceil((result.rows[0].reset_at.getTime() - Date.now()) / 1000),
-    ),
-  };
-}
-
 export async function recordQuoteAcceptance(
   record: QuoteRecord,
   quote: PublicQuote,
+  grant: string,
   selection: QuoteSelection,
   identity: { name: string; email: string },
 ): Promise<QuoteAcceptance | null> {
@@ -179,8 +207,13 @@ export async function recordQuoteAcceptance(
   // password rotation and prior acceptance are checked again under the row lock.
   // The companion DB trigger prevents changing accepted content afterwards.
   const result = await payload.db.pool.query(
-    `UPDATE quotes SET acceptance = $1::jsonb, updated_at = CURRENT_TIMESTAMP
+    `WITH active_grant AS MATERIALIZED (
+       SELECT 1 FROM quote_grants WHERE token_digest = $5 AND quote_id = $2
+         AND expires_at > clock_timestamp() FOR UPDATE
+     )
+     UPDATE quotes SET acceptance = $1::jsonb, updated_at = CURRENT_TIMESTAMP
      WHERE id = $2 AND revision = $3 AND password_hash = $4
+       AND EXISTS (SELECT 1 FROM active_grant)
        AND _status = 'published' AND access_enabled = true
        AND allow_acceptance = true AND acceptance IS NULL
        AND valid_until > CURRENT_TIMESTAMP
@@ -191,6 +224,7 @@ export async function recordQuoteAcceptance(
       record.id,
       quote.revision,
       record.passwordHash,
+      grant,
     ],
   );
   return result.rowCount === 1 ? acceptance : null;

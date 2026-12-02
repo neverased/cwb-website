@@ -61,7 +61,7 @@ const passwordFingerprint = (hash: string) =>
   createHash("sha256").update(hash).digest("hex");
 const signature = (body: string, secret: string) =>
   createHmac("sha256", secret)
-    .update(`quote-session-v1.${body}`)
+    .update(`quote-session-v2.${body}`)
     .digest("base64url");
 
 export function createQuoteSession(
@@ -81,6 +81,7 @@ export function createQuoteSession(
   const body = Buffer.from(
     JSON.stringify({
       id: publicId,
+      nonce: randomBytes(16).toString("hex"),
       pwd: passwordFingerprint(passwordHash),
       iat: issuedAt,
       exp: issuedAt + QUOTE_SESSION_SECONDS,

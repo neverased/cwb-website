@@ -110,8 +110,11 @@ Open **Wyceny → Create New** in Payload to prepare a private, branded offer:
 Saving a new draft leaves the published version visible. Publishing revised
 conditions invalidates an older acceptance form. Changing the password and
 publishing it invalidates existing access sessions. Disabling sharing and
-publishing the change revokes page and PDF access. Sessions last eight hours;
-password attempts are limited persistently in PostgreSQL.
+publishing the change revokes page and PDF access. Sessions last eight hours.
+**Close access** revokes the current browser's grant in PostgreSQL. Other
+recipients keep their sessions. Each quote permits ten unlock attempts per
+client IP per 15 minutes. Recipients sharing a public IP share that allowance.
+A separate limit bounds concurrent password checks across all app instances.
 
 Online acceptance records the client's entered name/email, the time, selected
 items, totals and the exact offer revision. It does not verify ownership of the
@@ -123,9 +126,11 @@ publishing. Access can still be revoked for an accepted offer.
 Quotes and their version history require CMS authentication through the REST
 API. Client access is checked on the server for both the page and PDF; private
 responses are not cached or indexed. Keep `PAYLOAD_SECRET` stable and configure
-`PAYLOAD_PUBLIC_SERVER_URL` to the exact HTTPS origin clients use. The quote
-feature uses migration `20260925_193029_client_quotes`, including its rate-limit
-table and acceptance-protection trigger. Back up PostgreSQL before deploying it.
+`PAYLOAD_PUBLIC_SERVER_URL` to the exact HTTPS origin clients use. The public
+edge must overwrite client-supplied forwarding headers with the actual client
+address. Migration `20261202_000000_quote_grants` adds per-session revocation
+and password-check slots to the existing quote schema. On upgrade, recipients
+with old cookies must unlock once more. Back up PostgreSQL before deployment.
 No confidential attachments are stored in the existing public media library.
 
 ## Persistence and schema changes
@@ -296,7 +301,9 @@ CMS_TEST_ALLOW_WRITES=1 CMS_TEST_URL=http://127.0.0.1:3100 \
 
 It checks draft/API/page/PDF privacy, password changes and expiry, selected
 totals, duplicate reset, concurrent acceptance, immutable accepted content and
-durable login limits. The script refuses remote hosts and cleans up its own
+durable login limits and session revocation. Pass `--browser` with Chromium
+installed to check that a recipient can retry a busy verifier and open the
+quote. The script refuses remote hosts and cleans up its own
 quotes. Use the production server for the cache-header checks; for development
 only, `CMS_TEST_DEV=1` allows Next.js's development `no-cache` header.
 

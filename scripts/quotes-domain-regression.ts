@@ -203,6 +203,11 @@ const publicId = "a".repeat(32);
 const secret = "test-secret-with-at-least-32-characters";
 const now = 1_790_336_000_000;
 const session = createQuoteSession(publicId, hash, secret, now);
+assert.notEqual(
+  createQuoteSession(publicId, hash, secret, now),
+  session,
+  "Two clients unlocking in the same second must receive distinct grants",
+);
 assert.equal(verifyQuoteSession(session, publicId, hash, secret, now), true);
 assert.equal(
   verifyQuoteSession(session, "b".repeat(32), hash, secret, now),

@@ -28,11 +28,17 @@ export function QuoteAccess({ publicId }: { publicId: string }) {
         },
       );
       if (!response.ok) {
-        setError(
-          response.status === 429
-            ? "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie."
-            : "Nie udało się otworzyć oferty. Sprawdź hasło lub skontaktuj się z osobą, która ją przygotowała.",
-        );
+        if (response.status === 503) {
+          setError(
+            "Weryfikacja hasła jest chwilowo zajęta. Spróbuj ponownie za chwilę.",
+          );
+        } else if (response.status === 429) {
+          setError("Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.");
+        } else {
+          setError(
+            "Nie udało się otworzyć oferty. Sprawdź hasło lub skontaktuj się z osobą, która ją przygotowała.",
+          );
+        }
         setPending(false);
         return;
       }

@@ -18,7 +18,7 @@ export async function POST(request: NextRequest, context: QuoteRouteContext) {
     return quoteJson({ error: "Niedozwolone żądanie." }, 403);
   const { publicId } = await context.params;
   const authorized = await getAuthorizedQuote(publicId);
-  if (!authorized)
+  if (!authorized?.grant)
     return quoteJson({ error: "Odblokuj ofertę ponownie." }, 401);
   const { record, quote } = authorized;
   let body: Record<string, unknown>;
@@ -74,10 +74,16 @@ export async function POST(request: NextRequest, context: QuoteRouteContext) {
       400,
     );
   }
-  const acceptance = await recordQuoteAcceptance(record, quote, selection, {
-    name: body.name.trim(),
-    email: body.email.trim(),
-  });
+  const acceptance = await recordQuoteAcceptance(
+    record,
+    quote,
+    authorized.grant,
+    selection,
+    {
+      name: body.name.trim(),
+      email: body.email.trim(),
+    },
+  );
   if (!acceptance)
     return quoteJson(
       {

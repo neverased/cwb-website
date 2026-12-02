@@ -91,8 +91,27 @@ after(async () => {
   if (directory) await rm(directory, { recursive: true, force: true });
 });
 
-test(`${source}: Git excludes generated capabilities and retains shared configuration`, () => {
-  const names = [...sensitive, ...Object.keys(retained)];
+test(`${source}: Git excludes local Impeccable installations and project state`, () => {
+  const external = [
+    ...sensitive,
+    ".impeccable/live/config.json",
+    ".impeccable/design.json",
+    ".impeccable/critique/example.md",
+    ".agents/skills/impeccable/scripts/impeccable",
+    ".claude/skills/impeccable/scripts/live-browser.js",
+    ".github/skills/impeccable/SKILL.md",
+    ".claude/agents/impeccable-documenter.md",
+    ".github/agents/impeccable-documenter.agent.md",
+    ".github/hooks/impeccable.json",
+    ".codex/hooks.json",
+  ];
+  const projectFiles = [
+    "src/page.html",
+    ".agents/skills/brandkit/SKILL.md",
+    ".github/hooks/project-check.json",
+    ".codex/agents/project.toml",
+  ];
+  const names = [...external, ...projectFiles];
   const ignored = new Set(
     command(
       "git",
@@ -105,16 +124,16 @@ test(`${source}: Git excludes generated capabilities and retains shared configur
       .split("\0")
       .filter(Boolean),
   );
-  for (const name of Object.keys(retained)) {
+  for (const name of projectFiles) {
     assert.ok(
       !ignored.has(name),
       `Shared file was incorrectly ignored: ${name}`,
     );
   }
   assert.deepEqual(
-    sensitive.filter((name) => !ignored.has(name)),
+    external.filter((name) => !ignored.has(name)),
     [],
-    "Generated capabilities and session data must not be eligible for Git staging",
+    "Impeccable files must not be eligible for Git staging",
   );
 });
 

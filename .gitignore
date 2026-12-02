@@ -42,8 +42,15 @@ firebase-debug.log
 # local brainstorming artifacts
 .superpowers/
 
-# Local live capabilities, journals and screenshots; retain shared setup.
-/.impeccable/live/*
-!/.impeccable/live/config.json
+# Local installations and project state for the external Impeccable package.
+/.agents/skills/impeccable/
+/.claude/skills/impeccable/
+/.github/skills/impeccable/
+/.claude/agents/impeccable-*.md
+/.github/agents/impeccable-*.agent.md
+/.github/hooks/impeccable.json
+# This local file registers the Impeccable edit and stop hooks.
+/.codex/hooks.json
+/.impeccable/
 /.impeccable-live.json
 /.impeccable-live/

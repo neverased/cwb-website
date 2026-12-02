@@ -196,10 +196,9 @@ the production container uses its own media volume.
 
 ## Design tooling
 
-Use the separately installed global Impeccable skill or plugin. This repository
-does not vendor its implementation or register project-local Impeccable hooks.
-The `.impeccable/` design settings and historical critiques remain project data;
-generated live-session state is excluded from Git and Docker build contexts.
+Use the separately installed Impeccable skill or plugin. Git ignores its local
+copies, agent definitions, hooks and `.impeccable/` project state. Generated
+live-session data is also excluded from the Docker build context.
 
 ## Runtime configuration
 

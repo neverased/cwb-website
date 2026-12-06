@@ -41,8 +41,8 @@
     "highlight.js": "^11.12.0",
     "jquery": "^4.1.0",
     "monaco-editor": "0.58.0",
-    "next": "^16.4.6",
-    "nodemailer": "^10.6.2",
+    "next": "^16.5.0",
+    "nodemailer": "^10.6.4",
     "payload": "3.94.2",
     "pdfkit": "^0.21.0",
     "react": "^19.3.1",
@@ -62,8 +62,8 @@
     "jsdom": "^31.0.1",
     "oxlint": "1.96.0",
     "playwright": "^1.65.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15"
   },
-  "packageManager": "pnpm@12.25.1"
+  "packageManager": "pnpm@12.26.0"
 }

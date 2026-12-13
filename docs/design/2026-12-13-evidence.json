@@ -1,0 +1,3764 @@
+{
+  "date": "2026-12-13",
+  "site": "https://wojciechbajer.com",
+  "source": "9cc7b079ff78a4152491e1fdb6f41c82e91b59a2",
+  "environment": {
+    "browser": "159.0.8154.59",
+    "screen": "CSS pixels, 1x, touch + mobile below 900, reduced motion for layout matrix",
+    "axe": "4.14.0",
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice"
+    ],
+    "lighthouse": "13.5.0",
+    "lab": "mobile simulator, default throttling, Chrome headless, independent runs. In the 3 control runs the browser blocked the 3D module, no production changes."
+  },
+  "routes": [
+    {
+      "path": "/",
+      "title": "Wojciech Bajer | Software, Architecture & AI Consulting",
+      "description": "Independent software, architecture, multimedia and AI consulting by Wojciech Bajer. Technical audits, hands-on delivery and fractional technical leadership.",
+      "canonical": "https://wojciechbajer.com/",
+      "openGraph": "https://wojciechbajer.com/opengraph-image/",
+      "types": ["WebSite", "Person", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 5340,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [
+            [
+              "label-content-name-mismatch",
+              "serious",
+              1,
+              [
+                [
+                  [".FxmiBG_motionButton"],
+                  "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                ]
+              ]
+            ]
+          ],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Clear decisions.\nCleaner delivery.",
+          "homeChoiceTop": 2446,
+          "homeMainContactTop": 526
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 3680,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [
+            [
+              "label-content-name-mismatch",
+              "serious",
+              1,
+              [
+                [
+                  [".FxmiBG_motionButton"],
+                  "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+                ]
+              ]
+            ]
+          ],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Clear decisions.\nCleaner delivery.",
+          "homeChoiceTop": 1672,
+          "homeMainContactTop": 688
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 5839,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Clear decisions.\nCleaner delivery.",
+          "homeChoiceTop": 2622,
+          "homeMainContactTop": 616
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 4755,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Clear decisions.\nCleaner delivery.",
+          "homeChoiceTop": 2220,
+          "homeMainContactTop": 562
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 3320,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Clear decisions.\nCleaner delivery.",
+          "homeChoiceTop": 1493,
+          "homeMainContactTop": 584
+        }
+      ]
+    },
+    {
+      "path": "/profile/",
+      "title": "About Wojciech Bajer | Independent Technical Consultant",
+      "description": "Meet Wojciech Bajer, an independent technical consultant based in Poland. Software, architecture, multimedia and AI expertise for teams worldwide.",
+      "canonical": "https://wojciechbajer.com/profile/",
+      "openGraph": "https://wojciechbajer.com/profile/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "ProfilePage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3562,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "A thinking partner.\nA hands-on specialist."
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2316,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "A thinking partner.\nA hands-on specialist."
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3830,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A thinking partner.\nA hands-on specialist."
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2718,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A thinking partner.\nA hands-on specialist."
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2273,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A thinking partner.\nA hands-on specialist."
+        }
+      ]
+    },
+    {
+      "path": "/services/",
+      "title": "Software, AI & Technical Audit Services | Wojciech Bajer",
+      "description": "Explore software engineering, architecture reviews, technical audits, multimedia, fractional CTO support and AI integrations with Wojciech Bajer.",
+      "canonical": "https://wojciechbajer.com/services/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "ItemList",
+        "CollectionPage"
+      ],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 5142,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Technical consulting.\nClear ways to help."
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 3848,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Technical consulting.\nClear ways to help."
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 5512,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical consulting.\nClear ways to help."
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 4186,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical consulting.\nClear ways to help."
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 3749,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical consulting.\nClear ways to help."
+        }
+      ]
+    },
+    {
+      "path": "/process/",
+      "title": "Technical Consulting Process | Wojciech Bajer",
+      "description": "How technical consulting works: understand the context, review risks, agree on priorities and deliver a practical handoff. Explore Wojciech Bajer's process.",
+      "canonical": "https://wojciechbajer.com/process/",
+      "openGraph": "https://wojciechbajer.com/process/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "ItemList", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3093,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "A clear path.\nUseful at every step."
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 1887,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "A clear path.\nUseful at every step."
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3487,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A clear path.\nUseful at every step."
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2416,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A clear path.\nUseful at every step."
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 1777,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "A clear path.\nUseful at every step."
+        }
+      ]
+    },
+    {
+      "path": "/notes/",
+      "title": "Software & Architecture Notes | Wojciech Bajer",
+      "description": "Notes on architecture, multimedia systems, software delivery, and independent technical reviews.",
+      "canonical": "https://wojciechbajer.com/notes/",
+      "openGraph": "https://wojciechbajer.com/notes/opengraph-image/",
+      "types": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "ItemList",
+        "CollectionPage"
+      ],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 2346,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "Ideas, observations\nand useful questions."
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2072,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "Ideas, observations\nand useful questions."
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 2571,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Ideas, observations\nand useful questions."
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 1985,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Ideas, observations\nand useful questions."
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 1906,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Ideas, observations\nand useful questions."
+        }
+      ]
+    },
+    {
+      "path": "/contact/",
+      "title": "Contact Wojciech Bajer | Discuss Your Technical Project",
+      "description": "Direct contact page for consulting, multimedia systems work, software delivery, architecture reviews, and independent audits.",
+      "canonical": "https://wojciechbajer.com/contact/",
+      "openGraph": "https://wojciechbajer.com/contact/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "ContactPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 1676,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "What are you\nworking on?"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 1293,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "What are you working on?"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 1722,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "What are you\nworking on?"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 1320,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "What are you working on?"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 1263,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "What are you working on?"
+        }
+      ]
+    },
+    {
+      "path": "/services/multimedia-consulting/",
+      "title": "Multimedia Systems Consulting | Wojciech Bajer",
+      "description": "Multimedia consulting for launches, showrooms and branded experiences. Plan media workflows, coordinate production and review delivery quality with Wojciech Bajer.",
+      "canonical": "https://wojciechbajer.com/services/multimedia-consulting/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3365,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Multimedia systems consulting"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2407,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Multimedia systems consulting"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3703,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Multimedia systems consulting"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2754,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Multimedia systems consulting"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2412,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Multimedia systems consulting"
+        }
+      ]
+    },
+    {
+      "path": "/services/software-engineering/",
+      "title": "Software Engineering Consulting | Wojciech Bajer",
+      "description": "Hands-on software engineering for frontend systems, internal tools and integrations. Turn product goals into maintainable delivery with Wojciech Bajer.",
+      "canonical": "https://wojciechbajer.com/services/software-engineering/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3459,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Software engineering consulting"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2412,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Software engineering consulting"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3755,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software engineering consulting"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2731,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software engineering consulting"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2438,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software engineering consulting"
+        }
+      ]
+    },
+    {
+      "path": "/services/software-architecture/",
+      "title": "Software Architecture Reviews | Wojciech Bajer",
+      "description": "Independent software architecture reviews covering system boundaries, dependencies and technical tradeoffs. Get clear priorities and practical direction.",
+      "canonical": "https://wojciechbajer.com/services/software-architecture/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3459,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Software architecture reviews"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2433,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Software architecture reviews"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3781,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software architecture reviews"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2731,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software architecture reviews"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2412,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Software architecture reviews"
+        }
+      ]
+    },
+    {
+      "path": "/services/technical-audits/",
+      "title": "Technical Audits & Code Reviews | Wojciech Bajer",
+      "description": "Independent technical audits and code reviews for software products and delivery teams. Understand risks, prioritize findings and decide what to fix first.",
+      "canonical": "https://wojciechbajer.com/services/technical-audits/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3416,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Technical audits and code reviews"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2433,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Technical audits and code reviews"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3755,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical audits and code reviews"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2706,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical audits and code reviews"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2438,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Technical audits and code reviews"
+        }
+      ]
+    },
+    {
+      "path": "/services/fractional-cto/",
+      "title": "Fractional CTO & Technical Leadership | Wojciech Bajer",
+      "description": "Fractional technical leadership for teams needing senior direction without a full-time hire. Technical strategy, delivery oversight and decision support.",
+      "canonical": "https://wojciechbajer.com/services/fractional-cto/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3442,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Fractional CTO and technical leadership"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2536,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "Fractional CTO and technical leadership"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3807,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Fractional CTO and technical leadership"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2778,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Fractional CTO and technical leadership"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2495,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Fractional CTO and technical leadership"
+        }
+      ]
+    },
+    {
+      "path": "/services/ai-llm-engineering/",
+      "title": "AI Engineering & LLM Integration | Wojciech Bajer",
+      "description": "AI engineering and LLM integration for product teams. Review prototypes, build agent systems and evaluation workflows, and understand quality and cost tradeoffs.",
+      "canonical": "https://wojciechbajer.com/services/ai-llm-engineering/",
+      "openGraph": "https://wojciechbajer.com/services/opengraph-image/",
+      "types": ["WebSite", "Person", "BreadcrumbList", "Service", "WebPage"],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 3417,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "AI engineering and LLM integration"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 2511,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": ["color-contrast"],
+          "firstHeading": "AI engineering and LLM integration"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 3730,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "AI engineering and LLM integration"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 2750,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "AI engineering and LLM integration"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 2495,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "AI engineering and LLM integration"
+        }
+      ]
+    },
+    {
+      "path": "/notes/jellyfin-qnap-hardware-acceleration-rockchip-rkmpp/",
+      "title": "Jellyfin on QNAP: How I Enabled Hardware Acceleration on the Rockchip RK3588 | Wojciech Bajer",
+      "description": "From identifying devices in /dev to testing FFmpeg. My Jellyfin setup on a QNAP TS-AI642, including RKMPP, RGA, and the renderD129 trap.",
+      "canonical": "https://wojciechbajer.com/notes/jellyfin-qnap-hardware-acceleration-rockchip-rkmpp/",
+      "openGraph": "https://wojciechbajer.com/notes/jellyfin-qnap-hardware-acceleration-rockchip-rkmpp/opengraph-image/",
+      "types": [
+        "WebSite",
+        "Person",
+        "BreadcrumbList",
+        "WebPage",
+        "BlogPosting"
+      ],
+      "views": [
+        {
+          "width": 390,
+          "height": 844,
+          "status": 200,
+          "documentHeight": 14470,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "Jellyfin on QNAP: How I Enabled Hardware Accelera"
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "status": 200,
+          "documentHeight": 9252,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "axeViolations": [],
+          "incompleteRules": [],
+          "firstHeading": "Jellyfin on QNAP: How I Enabled Hardware Accelera"
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "status": 200,
+          "documentHeight": 17512,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Jellyfin on QNAP: How I Enabled Hardware Accelera"
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "status": 200,
+          "documentHeight": 9490,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Jellyfin on QNAP: How I Enabled Hardware Accelera"
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "status": 200,
+          "documentHeight": 9010,
+          "horizontalOverflow": 0,
+          "brokenLoadedImages": [],
+          "scriptErrors": [],
+          "firstHeading": "Jellyfin on QNAP: How I Enabled Hardware Accelera"
+        }
+      ]
+    }
+  ],
+  "contactRoutes": [
+    {
+      "path": "/services/multimedia-consulting/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=multimedia"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "multimedia",
+      "bottom": ""
+    },
+    {
+      "path": "/services/software-engineering/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=software"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "software",
+      "bottom": ""
+    },
+    {
+      "path": "/services/software-architecture/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=architecture"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "architecture",
+      "bottom": ""
+    },
+    {
+      "path": "/services/technical-audits/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=audits"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "audits",
+      "bottom": ""
+    },
+    {
+      "path": "/services/fractional-cto/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=fractional"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "fractional",
+      "bottom": ""
+    },
+    {
+      "path": "/services/ai-llm-engineering/",
+      "links": [
+        ["Discuss your project\n↗", "/contact/?service=ai"],
+        ["Or send a brief\n↗", "/contact/"]
+      ],
+      "top": "ai",
+      "bottom": ""
+    }
+  ],
+  "checks": {
+    "skip": "Skip to content",
+    "main": "main-content",
+    "escape": ["SUMMARY", false],
+    "explorer": ["#service-explorer", 2301, 144.140625],
+    "selection": [
+      "https://wojciechbajer.com/?service=ai#service-explorer",
+      "Move AI features from promising demo to dependable product.",
+      "/contact/?service=ai"
+    ],
+    "back": [
+      "https://wojciechbajer.com/?service=software#service-explorer",
+      "Build product interfaces that stay fast, legible, and maintainable."
+    ],
+    "forward": [
+      "https://wojciechbajer.com/?service=ai#service-explorer",
+      "Move AI features from promising demo to dependable product."
+    ],
+    "ai_contact": ["https://wojciechbajer.com/contact/?service=ai", "ai"],
+    "return": ["https://wojciechbajer.com/?service=ai#service-explorer", 2975],
+    "noJsHome": [
+      "/services/#audits",
+      "/services/#software",
+      "/services/#fractional",
+      "/services/#multimedia",
+      "/services/#software",
+      "/services/#architecture",
+      "/services/#audits",
+      "/services/#fractional",
+      "/services/#ai",
+      "/services/technical-audits/",
+      "/contact/?service=audits"
+    ],
+    "noJsContact": [
+      "ai",
+      "mailto:mail@wojciechbajer.com",
+      "CONTACT / START A CONVERSATION\n\nWhat are you\nworking on?\n\nTell me what is blocked, what needs to change, or what you want to build.\n\n01 / DIRECT EMAIL\n\nmail@wojciechbajer.com\nCopy email\n⧉\n\n02 / SEND A BRIEF\n\nAll fields are required unless marked optional.\n\nThe form needs JavaScript. You can always reach me using the direct email above.\n\nName\nEmail\nService (optional)\nNot sure yet — let’s work it out\nMultimedia\nSoftware\nArchitecture\nAudit",
+      "nsitive data.\nPreparing the secure form…\nWebsiteCompanyFull name confirm\n\nYour details are used to reply to this inquiry.\n\nSend brief\n↗"
+    ],
+    "before": [
+      "enabled",
+      "interactive",
+      "false",
+      ["Motion", "Pause motion"],
+      ["Pause", "Pause card animation"]
+    ],
+    "flip": [
+      "enabled",
+      "interactive",
+      "true",
+      ["Motion", "Pause motion"],
+      ["Pause", "Pause card animation"]
+    ],
+    "pauseCycle": [
+      "enabled",
+      "static",
+      null,
+      ["Motion", "Pause motion"],
+      ["Animate", "Enable card animation"]
+    ],
+    "reduce": [
+      "paused",
+      "static",
+      null,
+      ["Motion", "Motion limited by your device setting"],
+      ["Static", "Card animation disabled"]
+    ],
+    "resume": [
+      "enabled",
+      "static",
+      null,
+      ["Motion", "Pause motion"],
+      ["Animate", "Enable card animation"]
+    ]
+  },
+  "fallback": {
+    "blocked3d": ["static", 169.890625, "Pause"],
+    "formBootstrapUnavailable": ["audits", "mailto:mail@wojciechbajer.com"],
+    "simulated422": {
+      "requestsIntercepted": 1,
+      "selectionKept": "architecture",
+      "messagePreserved": true
+    }
+  },
+  "fontScalingAt320": [
+    ["/", [320, 320]],
+    ["/services/", [320, 320]],
+    ["/contact/", [320, 320]],
+    ["/services/technical-audits/", [320, 320]],
+    ["/notes/jellyfin-qnap-hardware-acceleration-rockchip-rkmpp/", [320, 320]]
+  ],
+  "resourceTiming390": [
+    {
+      "reduced": false,
+      "total": 738875,
+      "longTasks": [106],
+      "js": [
+        ["2r_dzzbl4qmgx.js", 72547],
+        ["1kboilonir67z.js", 151079]
+      ],
+      "state": "interactive"
+    },
+    {
+      "reduced": true,
+      "total": 552557,
+      "longTasks": [],
+      "js": [["2r_dzzbl4qmgx.js", 72547]],
+      "state": "static"
+    },
+    {
+      "reduced": true,
+      "total": 552557,
+      "longTasks": [],
+      "js": [["2r_dzzbl4qmgx.js", 72547]],
+      "state": "static"
+    },
+    {
+      "reduced": false,
+      "total": 738873,
+      "longTasks": [91],
+      "js": [
+        ["2r_dzzbl4qmgx.js", 72547],
+        ["1kboilonir67z.js", 151079]
+      ],
+      "state": "interactive"
+    }
+  ],
+  "lighthouseRuns": [
+    {
+      "id": 1,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 66,
+      "lcpMs": 2874,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 2930,
+      "cls": 0,
+      "bytes": 754883
+    },
+    {
+      "id": 2,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 47,
+      "lcpMs": 5730,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 3956,
+      "cls": 0,
+      "bytes": 754915
+    },
+    {
+      "id": 3,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 95,
+      "lcpMs": 2783,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 103,
+      "cls": 0,
+      "bytes": 754867
+    },
+    {
+      "id": 4,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 98,
+      "lcpMs": 1974,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 138,
+      "cls": 0,
+      "bytes": 754858
+    },
+    {
+      "id": 5,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": true,
+      "performance": 96,
+      "lcpMs": 2839,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 20,
+      "cls": 0,
+      "bytes": 570391
+    },
+    {
+      "id": 6,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": true,
+      "performance": 95,
+      "lcpMs": 2839,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 106,
+      "cls": 0,
+      "bytes": 570362
+    },
+    {
+      "id": 7,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 49,
+      "lcpMs": 5416,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 3359,
+      "cls": 0,
+      "bytes": 754923
+    },
+    {
+      "id": 8,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": false,
+      "performance": 94,
+      "lcpMs": 2786,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 153,
+      "cls": 0,
+      "bytes": 754866
+    },
+    {
+      "id": 9,
+      "url": "https://wojciechbajer.com/",
+      "blocked3d": true,
+      "performance": 96,
+      "lcpMs": 2826,
+      "lcpSelector": "section.W-57bW_hero > div.W-57bW_heroCopy > div > p.W-57bW_description",
+      "tbtMs": 15,
+      "cls": 0,
+      "bytes": 570402
+    },
+    {
+      "id": "audit",
+      "url": "https://wojciechbajer.com/services/technical-audits/",
+      "blocked3d": false,
+      "performance": 99,
+      "lcpMs": 2192,
+      "lcpSelector": "div._9Wsghq_shell > main#main-content > section._1B_BXG_lead > p._1B_BXG_description",
+      "tbtMs": 27,
+      "cls": 0,
+      "bytes": 315371
+    },
+    {
+      "id": "contact",
+      "url": "https://wojciechbajer.com/contact/",
+      "blocked3d": false,
+      "performance": 99,
+      "lcpMs": 2274,
+      "lcpSelector": "div._9Wsghq_shell > main#main-content > section._1B_BXG_contactLead > h1._1B_BXG_title",
+      "tbtMs": 18,
+      "cls": 0,
+      "bytes": 310997
+    }
+  ],
+  "detector": {
+    "src": [
+      {
+        "file": "src/app/(frontend)/notes/[slug]/post.module.css",
+        "line": 11,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(2.2rem, 5vw, 4rem) has fluid endpoint 2.2rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/notes/[slug]/post.module.css",
+        "line": 41,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 2rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/notes/[slug]/post.module.css",
+        "line": 44,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 1.5rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/page.module.css",
+        "line": 115,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(3.5rem, 9vw, 5.5rem) has fluid endpoint 5.5rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 5,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(2.6rem, 5.3vw, 4.6rem) has fluid endpoints 2.6rem and 4.6rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 56,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(1.8rem, 3vw, 2.5rem) has fluid endpoints 1.8rem and 2.5rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 61,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 1.5rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 161,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(1.6rem, 3vw, 2.5rem) has fluid endpoints 1.6rem and 2.5rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 217,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(2.6rem, 4.5vw, 4rem) has fluid endpoint 2.6rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 286,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(1.5rem, 3vw, 2.1rem) has fluid endpoints 1.5rem and 2.1rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 302,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(2.5rem, 5vw, 4rem) has fluid endpoint 2.5rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 333,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: clamp(2.5rem, 9vw, 3.4rem) has fluid endpoints 2.5rem and 3.4rem off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 347,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 1.3rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/app/(frontend)/subpage.module.css",
+        "line": 382,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 2.55rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/components/contact_panel.module.css",
+        "line": 165,
+        "antipattern": "design-system-color",
+        "snippet": "Undocumented color #152a20 is outside DESIGN.md colors"
+      },
+      {
+        "file": "src/components/contact_panel.module.css",
+        "line": 169,
+        "antipattern": "design-system-color",
+        "snippet": "Undocumented color #291d17 is outside DESIGN.md colors"
+      },
+      {
+        "file": "src/components/contact_panel.module.css",
+        "line": 170,
+        "antipattern": "design-system-color",
+        "snippet": "Undocumented color #a77960 is outside DESIGN.md colors"
+      },
+      {
+        "file": "src/components/lanyard/lanyard.tsx",
+        "line": 348,
+        "antipattern": "design-system-color",
+        "snippet": "Undocumented color #e4b965 is outside DESIGN.md colors"
+      },
+      {
+        "file": "src/components/lanyard/lanyard.tsx",
+        "line": 349,
+        "antipattern": "design-system-color",
+        "snippet": "Undocumented color #4d4f55 is outside DESIGN.md colors"
+      },
+      {
+        "file": "src/components/service_explorer.module.css",
+        "line": 53,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 1.5rem is off the DESIGN.md type ramp"
+      },
+      {
+        "file": "src/components/service_explorer.module.css",
+        "line": 269,
+        "antipattern": "design-system-font-size",
+        "snippet": "font-size: 1.5rem is off the DESIGN.md type ramp"
+      }
+    ],
+    "390x844": [
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "overused-font",
+        "snippet": "Primary font: space grotesk (79% of text)"
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"Independent technical consultant\" above h1 \"Clear decisions.Cleaner delivery.\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"A better starting point\" above h2 \"What needs tomove forward?\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"From context to a working system\" above h2 \"Understand it.Improve it. Hand it over.\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"The next step is a conversation\" above h2 \"Start with your context.\""
+      }
+    ],
+    "1440x900": [
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "hero-eyebrow-chip",
+        "snippet": "eyebrow chip (tracked-caps) \"Independent technical consultant\" above h1 \"Clear decisions.Cleaner delivery.\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "overused-font",
+        "snippet": "Primary font: space grotesk (79% of text)"
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"A better starting point\" above h2 \"What needs tomove forward?\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"From context to a working system\" above h2 \"Understand it.Improve it. Hand it over.\""
+      },
+      {
+        "file": "https://wojciechbajer.com/",
+        "line": 0,
+        "antipattern": "kicker-above-heading",
+        "snippet": "kicker \"The next step is a conversation\" above h2 \"Start with your context.\""
+      }
+    ]
+  },
+  "prototype": {
+    "allLayouts": {
+      "rows": [
+        {
+          "w": 390,
+          "h": 4377,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 2851,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 1778,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 2849,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 1991,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 1725,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3178,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3263,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3225,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3081,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3144,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3109,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3362,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 3872,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B",
+          "axe": []
+        },
+        {
+          "w": 390,
+          "h": 4772,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 3700,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2538,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 1919,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2305,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 1856,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 1155,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2725,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2801,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2834,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2686,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2741,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 2713,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 3035,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 3322,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B",
+          "axe": []
+        },
+        {
+          "w": 1440,
+          "h": 3982,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C",
+          "axe": []
+        },
+        {
+          "w": 320,
+          "h": 4461,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 2853,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 1908,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 2998,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 2033,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 1761,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3435,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3510,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3526,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3278,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3397,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3307,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3789,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A"
+        },
+        {
+          "w": 320,
+          "h": 3979,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B"
+        },
+        {
+          "w": 320,
+          "h": 4849,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C"
+        },
+        {
+          "w": 768,
+          "h": 3902,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2336,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 1651,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2690,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 1838,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 1723,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2777,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2826,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2881,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2712,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2677,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2732,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 2878,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A"
+        },
+        {
+          "w": 768,
+          "h": 3383,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B"
+        },
+        {
+          "w": 768,
+          "h": 4027,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C"
+        },
+        {
+          "w": 834,
+          "h": 3357,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2216,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 1734,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2097,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 1606,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 1298,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2683,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2787,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2728,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2645,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2672,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 2645,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 3260,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A"
+        },
+        {
+          "w": 834,
+          "h": 3027,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B"
+        },
+        {
+          "w": 834,
+          "h": 3592,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C"
+        },
+        {
+          "w": 1024,
+          "h": 3372,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2215,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 1723,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2121,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 1647,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 1255,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2556,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2608,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2565,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2491,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2570,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 2517,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 3033,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A"
+        },
+        {
+          "w": 1024,
+          "h": 3022,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B"
+        },
+        {
+          "w": 1024,
+          "h": 3589,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C"
+        },
+        {
+          "w": 1280,
+          "h": 3521,
+          "overflow": 0,
+          "h1": "Know what to fix. Build what’s next.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 0,
+          "view": "home",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2368,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 1,
+          "view": "profile",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 1838,
+          "overflow": 0,
+          "h1": "What do you need?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 2,
+          "view": "catalog",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2197,
+          "overflow": 0,
+          "h1": "How we’ll work together.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 3,
+          "view": "method",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 1754,
+          "overflow": 0,
+          "h1": "Technical notes.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 4,
+          "view": "library",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 1155,
+          "overflow": 0,
+          "h1": "Tell me about your project.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 5,
+          "view": "contact/",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2638,
+          "overflow": 0,
+          "h1": "Multimedia systems consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 6,
+          "view": "service/multimedia",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2724,
+          "overflow": 0,
+          "h1": "Software engineering consulting",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 7,
+          "view": "service/software",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2708,
+          "overflow": 0,
+          "h1": "Software architecture reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 8,
+          "view": "service/architecture",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2610,
+          "overflow": 0,
+          "h1": "Technical audits and code reviews",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 9,
+          "view": "service/audits",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2624,
+          "overflow": 0,
+          "h1": "Fractional CTO and technical leadership",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 10,
+          "view": "service/fractional",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 2624,
+          "overflow": 0,
+          "h1": "AI engineering and LLM integration",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 11,
+          "view": "service/ai",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 3034,
+          "overflow": 0,
+          "h1": "Jellyfin on QNAP. What my hardware test confirmed.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 12,
+          "view": "article",
+          "variant": "A"
+        },
+        {
+          "w": 1280,
+          "h": 3145,
+          "overflow": 0,
+          "h1": "What’s in a technical audit?",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 13,
+          "view": "home",
+          "variant": "B"
+        },
+        {
+          "w": 1280,
+          "h": 3753,
+          "overflow": 0,
+          "h1": "I’m Wojciech Bajer.",
+          "broken": 0,
+          "inside": [],
+          "splitSteps": false,
+          "noText": [],
+          "n": 14,
+          "view": "home",
+          "variant": "C"
+        }
+      ],
+      "errors": [],
+      "requests": []
+    },
+    "screens": [
+      {
+        "n": "A",
+        "w": 1440,
+        "overflow": 0,
+        "h": 3700,
+        "headline": [148, 315],
+        "choice": [463, 539],
+        "cta": [723, 775],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 1440,
+        "overflow": 0,
+        "h": 3322,
+        "headline": [290, 440],
+        "choice": [944, 1020],
+        "cta": [587, 639],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 1440,
+        "overflow": 0,
+        "h": 3982,
+        "headline": [166, 350],
+        "choice": [792, 868],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 1440,
+        "overflow": 0,
+        "h": 2686,
+        "headline": [276, 501],
+        "choice": [1560, 1625],
+        "cta": [618, 670],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 1440,
+        "overflow": 0,
+        "h": 1155,
+        "headline": [220, 378],
+        "choice": [],
+        "cta": [792, 844],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 390,
+        "overflow": 0,
+        "h": 4377,
+        "headline": [106, 185],
+        "choice": [364, 441],
+        "cta": [620, 672],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 390,
+        "overflow": 0,
+        "h": 3872,
+        "headline": [108, 187],
+        "choice": [1099, 1176],
+        "cta": [305, 357],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 390,
+        "overflow": 0,
+        "h": 4772,
+        "headline": [379, 484],
+        "choice": [880, 957],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 390,
+        "overflow": 0,
+        "h": 3081,
+        "headline": [158, 237],
+        "choice": [1919, 2009],
+        "cta": [329, 381],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 390,
+        "overflow": 0,
+        "h": 1725,
+        "headline": [158, 237],
+        "choice": [],
+        "cta": [1239, 1291],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 320,
+        "overflow": 0,
+        "h": 4461,
+        "headline": [95, 159],
+        "choice": [333, 404],
+        "cta": [565, 617],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 320,
+        "overflow": 0,
+        "h": 3979,
+        "headline": [108, 175],
+        "choice": [1133, 1204],
+        "cta": [319, 371],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 320,
+        "overflow": 0,
+        "h": 4849,
+        "headline": [328, 415],
+        "choice": [836, 907],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 320,
+        "overflow": 0,
+        "h": 3278,
+        "headline": [158, 225],
+        "choice": [2091, 2206],
+        "cta": [343, 395],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 320,
+        "overflow": 0,
+        "h": 1761,
+        "headline": [158, 225],
+        "choice": [],
+        "cta": [1276, 1328],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 768,
+        "overflow": 0,
+        "h": 3902,
+        "headline": [120, 261],
+        "choice": [458, 540],
+        "cta": [736, 788],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 768,
+        "overflow": 0,
+        "h": 3383,
+        "headline": [132, 273],
+        "choice": [1063, 1145],
+        "cta": [379, 431],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 768,
+        "overflow": 0,
+        "h": 4027,
+        "headline": [130, 232],
+        "choice": [659, 741],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 768,
+        "overflow": 0,
+        "h": 2712,
+        "headline": [182, 323],
+        "choice": [1653, 1718],
+        "cta": [429, 481],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 768,
+        "overflow": 0,
+        "h": 1723,
+        "headline": [166, 307],
+        "choice": [],
+        "cta": [1299, 1351],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 1024,
+        "overflow": 0,
+        "h": 3372,
+        "headline": [126, 247],
+        "choice": [384, 466],
+        "cta": [662, 714],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 1024,
+        "overflow": 0,
+        "h": 3022,
+        "headline": [262, 368],
+        "choice": [818, 900],
+        "cta": [509, 561],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 1024,
+        "overflow": 0,
+        "h": 3589,
+        "headline": [130, 261],
+        "choice": [668, 750],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 1024,
+        "overflow": 0,
+        "h": 2491,
+        "headline": [312, 418],
+        "choice": [1486, 1576],
+        "cta": [531, 583],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 1024,
+        "overflow": 0,
+        "h": 1255,
+        "headline": [210, 323],
+        "choice": [],
+        "cta": [892, 944],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 1280,
+        "overflow": 0,
+        "h": 3521,
+        "headline": [142, 290],
+        "choice": [431, 507],
+        "cta": [691, 743],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 1280,
+        "overflow": 0,
+        "h": 3145,
+        "headline": [276, 409],
+        "choice": [881, 957],
+        "cta": [550, 602],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 1280,
+        "overflow": 0,
+        "h": 3753,
+        "headline": [147, 310],
+        "choice": [714, 790],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 1280,
+        "overflow": 0,
+        "h": 2610,
+        "headline": [276, 476],
+        "choice": [1540, 1605],
+        "cta": [589, 641],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 1280,
+        "overflow": 0,
+        "h": 1155,
+        "headline": [220, 361],
+        "choice": [],
+        "cta": [792, 844],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "A",
+        "w": 834,
+        "overflow": 0,
+        "h": 3357,
+        "headline": [126, 225],
+        "choice": [362, 444],
+        "cta": [640, 692],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "B",
+        "w": 834,
+        "overflow": 0,
+        "h": 3027,
+        "headline": [216, 372],
+        "choice": [801, 883],
+        "cta": [540, 592],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "C",
+        "w": 834,
+        "overflow": 0,
+        "h": 3592,
+        "headline": [130, 237],
+        "choice": [667, 749],
+        "cta": [],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "service",
+        "w": 834,
+        "overflow": 0,
+        "h": 2645,
+        "headline": [279, 435],
+        "choice": [1611, 1701],
+        "cta": [576, 628],
+        "broken": 0,
+        "control": []
+      },
+      {
+        "n": "contact",
+        "w": 834,
+        "overflow": 0,
+        "h": 1298,
+        "headline": [210, 322],
+        "choice": [],
+        "cta": [913, 965],
+        "broken": 0,
+        "control": []
+      }
+    ],
+    "controls": {
+      "logs": [
+        {
+          "w": 390,
+          "v": "A",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 390,
+          "v": "B",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 390,
+          "v": "C",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 390,
+          "v": "A",
+          "h": "service/audits",
+          "a": []
+        },
+        {
+          "w": 390,
+          "v": "A",
+          "h": "contact/ai",
+          "a": []
+        },
+        {
+          "w": 1440,
+          "v": "A",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 1440,
+          "v": "B",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 1440,
+          "v": "C",
+          "h": "home",
+          "a": []
+        },
+        {
+          "w": 1440,
+          "v": "A",
+          "h": "service/audits",
+          "a": []
+        },
+        {
+          "w": 1440,
+          "v": "A",
+          "h": "contact/ai",
+          "a": []
+        }
+      ],
+      "errors": [],
+      "requests": []
+    },
+    "linkTests": [
+      {
+        "width": 390,
+        "id": "audits",
+        "source": ".sHero .primary",
+        "scope": "audits",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "audits",
+        "source": ".ending .soft",
+        "scope": "audits",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "architecture",
+        "source": ".sHero .primary",
+        "scope": "architecture",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "architecture",
+        "source": ".ending .soft",
+        "scope": "architecture",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "software",
+        "source": ".sHero .primary",
+        "scope": "software",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "software",
+        "source": ".ending .soft",
+        "scope": "software",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "multimedia",
+        "source": ".sHero .primary",
+        "scope": "multimedia",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "multimedia",
+        "source": ".ending .soft",
+        "scope": "multimedia",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "ai",
+        "source": ".sHero .primary",
+        "scope": "ai",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "ai",
+        "source": ".ending .soft",
+        "scope": "ai",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "fractional",
+        "source": ".sHero .primary",
+        "scope": "fractional",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 390,
+        "id": "fractional",
+        "source": ".ending .soft",
+        "scope": "fractional",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "audits",
+        "source": ".sHero .primary",
+        "scope": "audits",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "audits",
+        "source": ".ending .soft",
+        "scope": "audits",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "architecture",
+        "source": ".sHero .primary",
+        "scope": "architecture",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "architecture",
+        "source": ".ending .soft",
+        "scope": "architecture",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "software",
+        "source": ".sHero .primary",
+        "scope": "software",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "software",
+        "source": ".ending .soft",
+        "scope": "software",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "multimedia",
+        "source": ".sHero .primary",
+        "scope": "multimedia",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "multimedia",
+        "source": ".ending .soft",
+        "scope": "multimedia",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "ai",
+        "source": ".sHero .primary",
+        "scope": "ai",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "ai",
+        "source": ".ending .soft",
+        "scope": "ai",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "fractional",
+        "source": ".sHero .primary",
+        "scope": "fractional",
+        "cleared": "",
+        "returned": true
+      },
+      {
+        "width": 1440,
+        "id": "fractional",
+        "source": ".ending .soft",
+        "scope": "fractional",
+        "cleared": "",
+        "returned": true
+      }
+    ],
+    "editorial": {
+      "rows": [
+        {
+          "n": "#article",
+          "w": 390,
+          "h": 3362,
+          "overflow": 0,
+          "broken": 0,
+          "inside": [],
+          "axe": []
+        },
+        {
+          "n": "#profile",
+          "w": 390,
+          "h": 2851,
+          "overflow": 0,
+          "broken": 0,
+          "inside": [],
+          "axe": []
+        },
+        {
+          "n": "#article",
+          "w": 1440,
+          "h": 3035,
+          "overflow": 0,
+          "broken": 0,
+          "inside": [],
+          "axe": []
+        },
+        {
+          "n": "#profile",
+          "w": 1440,
+          "h": 2538,
+          "overflow": 0,
+          "broken": 0,
+          "inside": [],
+          "axe": []
+        },
+        {
+          "n": "#article",
+          "w": 320,
+          "h": 3789,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#profile",
+          "w": 320,
+          "h": 2853,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#article",
+          "w": 768,
+          "h": 2878,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#profile",
+          "w": 768,
+          "h": 2336,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#article",
+          "w": 834,
+          "h": 3260,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#profile",
+          "w": 834,
+          "h": 2216,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#article",
+          "w": 1024,
+          "h": 3033,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#profile",
+          "w": 1024,
+          "h": 2215,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#article",
+          "w": 1280,
+          "h": 3034,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        },
+        {
+          "n": "#profile",
+          "w": 1280,
+          "h": 2368,
+          "overflow": 0,
+          "broken": 0,
+          "inside": []
+        }
+      ],
+      "errors": [],
+      "requests": []
+    },
+    "crossBrowser": [
+      {
+        "engine": "WebKit",
+        "version": "27.2",
+        "rows": [
+          {
+            "n": "A",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Know what to fix.\nBuild what’s next."
+          },
+          {
+            "n": "B",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "What’s in a\ntechnical audit?"
+          },
+          {
+            "n": "C",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "I’m Wojciech\nBajer."
+          },
+          {
+            "n": "article",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Jellyfin on QNAP.\nWhat my hardware test confirmed."
+          },
+          {
+            "n": "multimedia",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Multimedia systems consulting"
+          },
+          {
+            "n": "contact",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Tell me about\nyour project."
+          },
+          {
+            "n": "A",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Know what to fix.\nBuild what’s next."
+          },
+          {
+            "n": "B",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "What’s in a\ntechnical audit?"
+          },
+          {
+            "n": "C",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "I’m Wojciech\nBajer."
+          },
+          {
+            "n": "article",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Jellyfin on QNAP.\nWhat my hardware test confirmed."
+          },
+          {
+            "n": "multimedia",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Multimedia systems consulting"
+          },
+          {
+            "n": "contact",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Tell me about\nyour project."
+          }
+        ],
+        "errors": [],
+        "requests": []
+      },
+      {
+        "engine": "Firefox",
+        "version": "159.0",
+        "rows": [
+          {
+            "n": "A",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Know what to fix.\nBuild what’s next."
+          },
+          {
+            "n": "B",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "What’s in a\ntechnical audit?"
+          },
+          {
+            "n": "C",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "I’m Wojciech\nBajer."
+          },
+          {
+            "n": "article",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Jellyfin on QNAP.\nWhat my hardware test confirmed."
+          },
+          {
+            "n": "multimedia",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Multimedia systems consulting"
+          },
+          {
+            "n": "contact",
+            "w": 390,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Tell me about\nyour project."
+          },
+          {
+            "n": "A",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Know what to fix.\nBuild what’s next."
+          },
+          {
+            "n": "B",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "What’s in a\ntechnical audit?"
+          },
+          {
+            "n": "C",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "I’m Wojciech\nBajer."
+          },
+          {
+            "n": "article",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Jellyfin on QNAP.\nWhat my hardware test confirmed."
+          },
+          {
+            "n": "multimedia",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Multimedia systems consulting"
+          },
+          {
+            "n": "contact",
+            "w": 1440,
+            "overflow": 0,
+            "broken": 0,
+            "h1": "Tell me about\nyour project."
+          }
+        ],
+        "errors": [],
+        "requests": []
+      }
+    ]
+  }
+}

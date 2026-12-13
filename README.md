@@ -10,8 +10,8 @@ This repository contains the code for my personal website, which serves as my on
 
 Next.js 16 serves the website, Payload 3 admin panel and CMS REST API from one
 Node.js 26 container. PostgreSQL 17 runs alongside it in the same Docker Compose
-project. The frontend retains the existing design under the `(frontend)` route
-group; `(payload)` has its own root layout and styles.
+project. Public pages use the `(frontend)` route group. The `(payload)` group
+has its own root layout and styles.
 
 Use Node.js 26 and the pnpm version from `package.json`:
 
@@ -77,7 +77,16 @@ settings, proxy reload steps, and certificate renewal deadline.
 Posts retain up to 50 versions. Anonymous readers only see published content,
 including through the REST API. The website always queries the published
 version, even when the visitor is signed in to the CMS. The notes list is
-paginated, with 12 entries per page. Existing conversation topics remain below it.
+paginated, with 12 entries per page. Questions below the list link to services.
+
+The homepage, profile and multimedia service check the publication status of
+the featured note at request time. If Payload fails or takes over 300 ms, the
+page renders without the optional link. This limits rendering time without
+cancelling a database query already in progress. The article and list still
+read the published version directly. The editorial context and fallback graphic
+in `src/lib/jellyfin_note.ts` apply only to that slug. When changing the article,
+review its summary, test limitations and diagram together. A CMS cover takes
+precedence over the diagram.
 
 Password reset emails use the same `SMTP_*` settings as the contact form and
 require `PAYLOAD_PUBLIC_SERVER_URL` for a usable reset link. Without SMTP,
@@ -260,15 +269,54 @@ checks also verify generated metadata, structured data, image privacy and a real
 paginated list of published posts. Against a running production build with its
 CMS database, run `SEO_TEST_URL=http://127.0.0.1:3100 pnpm test:seo:http` for
 read-only checks of sitemap URLs, metadata, service discovery, links and images.
-The [SEO audit from 2026-10-09](docs/seo/2026-10-09-audit.md) records the current
-public baseline, service expansion, article images and local verification.
+The [December UX audit](docs/design/2026-12-13-audit.md) and
+[SEO audit](docs/seo/2026-12-13-audit.md) describe the public site before this
+revision. [DESIGN.md](DESIGN.md) records the layout and interaction rules.
+The [SEO audit from 2026-10-09](docs/seo/2026-10-09-audit.md) records the
+service expansion, article images and earlier verification.
 The [SEO audit from 2026-09-19](docs/seo/2026-09-19-audit.md) records findings,
 prepared changes, production follow-ups and verification limitations.
 
 The [Signal redesign verification](docs/design/2026-10-09-signal.md) records the
 public-page layout, service navigation, motion controls and browser checks.
 `pnpm test:services` covers all six specialty mappings, deep links and contact
-destinations; it also runs in the build-check workflow.
+destinations. It also runs in the build-check workflow.
+
+### Public browser checks
+
+Use a local build with its test database. The suite checks all six service
+pages, the mobile layout, Back and reload, motion controls, keyboard order,
+404 recovery and the contact form. It intercepts all form submissions before
+they can reach the server. It also follows the Jellyfin note if published.
+
+```bash
+pnpm exec playwright install chromium --only-shell
+CWB_TEST_URL=http://127.0.0.1:3100 pnpm test:site:browser
+```
+
+Set `CWB_TEST_CHANNEL=chrome` to use an installed Chrome. To check the other
+engines, install them with `pnpm exec playwright install firefox webkit` and
+run the same command with `CWB_TEST_ENGINE=firefox` or `CWB_TEST_ENGINE=webkit`.
+The default test URL is `http://127.0.0.1:3100`. Only loopback URLs are accepted.
+
+Next.js 16.5.1 returns HTTP 404, a missing-page title and `noindex` for unknown
+services, missing articles and invalid pagination. On these dynamic errors the
+recovery links appear after hydration. The framework returns an empty body to
+visitors without JavaScript. Completely unmatched paths have a separate HTML
+fallback. The browser suite checks the links and the HTTP suite checks status
+and indexing directives separately.
+
+### Local interaction events
+
+Public pages emit `cwb:interaction` on `window`. The detail contains only
+`action`, a page category (`source`) and a validated service ID or `null`.
+The site does not store or transmit these events. A listener can distinguish
+`home_service_select`, `article_to_service`, `start_contact`, `email_link` and
+`brief_accepted`. The last event means the API returned a successful response
+with status `sent`. It cannot confirm delivery or a new client. Opening a
+mail link is a separate action. Form contents and full URLs are excluded.
+
+### CMS checks
 
 Run the CMS regression checks against a disposable local stack. The test writes
 and removes its own records; bootstrap mode is only for an empty test database:

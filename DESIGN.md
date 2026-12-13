@@ -19,6 +19,11 @@ colors:
   rule-soft: "#283438"
   rule-strong: "#526c70"
   logo-light: "#e8ede8"
+  sheet: "#e8ede8"
+  sheet-link: "#145356"
+  sheet-muted: "#345354"
+  sheet-rule: "#a9b8b8"
+  trace-line: "#385257"
   brand-navy: "#172572"
   brand-magenta: "#a02483"
   print-accent: "#006b70"
@@ -28,10 +33,10 @@ colors:
 typography:
   display:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(3.5rem, 6.4vw, 6.5rem)"
-    fontWeight: 400
-    lineHeight: 1.06
-    letterSpacing: "-0.065em"
+    fontSize: "clamp(3rem, 5.55vw, 5.5rem)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(2.25rem, 4.2vw, 4rem)"
@@ -40,31 +45,33 @@ typography:
     letterSpacing: "-0.04em"
   title:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(1.2rem, 2vw, 1.65rem)"
+    fontSize: "clamp(1.25rem, 1.58vw, 1.5rem)"
     fontWeight: 500
-    lineHeight: 1.3
+    lineHeight: 1.32
+    letterSpacing: "-0.016em"
   display-mobile:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(2.3rem, 10.7vw, 4.5rem)"
-    fontWeight: 400
-    lineHeight: 1.06
+    fontSize: "clamp(2rem, 9.7vw, 4.25rem)"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
   title-output:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(1.7rem, 2.65vw, 2.35rem)"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "-0.045em"
+    fontSize: "clamp(2.25rem, 3.8vw, 3.5rem)"
+    fontWeight: 500
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
   title-output-mobile:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 400
-    lineHeight: 1.15
+    fontSize: "2rem"
+    fontWeight: 500
+    lineHeight: 1.05
   title-process:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(1.2rem, 1.8vw, 1.55rem)"
+    fontSize: "clamp(1.375rem, 1.85vw, 1.75rem)"
     fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: "-0.035em"
+    lineHeight: 1.12
+    letterSpacing: "-0.025em"
   title-compact:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1.4rem"
@@ -74,7 +81,7 @@ typography:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
   quote-display:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(3rem, 5.4vw, 4.95rem)"
@@ -89,16 +96,16 @@ typography:
     lineHeight: 1.06
   contact-email:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(1rem, 1.4vw, 1.25rem)"
-    lineHeight: 1.6
+    fontSize: "clamp(1.25rem, 2vw, 1.875rem)"
+    lineHeight: 1.4
   lead:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "1.125rem"
-    lineHeight: 1.75
+    fontSize: "clamp(1.125rem, 1.35vw, 1.3125rem)"
+    lineHeight: 1.53
   lead-mobile:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1.0625rem"
-    lineHeight: 1.75
+    lineHeight: 1.53
   supporting:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.9375rem"
@@ -113,8 +120,8 @@ typography:
     lineHeight: 1.55
   step-label:
     fontFamily: "Fira Code, ui-monospace, monospace"
-    fontSize: "0.72rem"
-    lineHeight: 1.5
+    fontSize: "0.9375rem"
+    lineHeight: 1.8
     letterSpacing: "0"
   label:
     fontFamily: "Fira Code, ui-monospace, monospace"
@@ -133,19 +140,19 @@ rounded:
   quote-panel: "0.35rem"
   lanyard-clip-edge: "0.15rem"
   lanyard-clip: "0.65rem"
-  lanyard-card: "0.9rem"
+  lanyard-card: "0.9375rem"
 spacing:
-  section-gap: "clamp(4rem, 7vw, 7rem)"
-  page-x: "clamp(1.25rem, 6.6vw, 6rem)"
+  section-gap: "clamp(3rem, 6vw, 6.25rem)"
+  page-x: "min(6.5vw, 6.25rem)"
   mobile-x: "1.25rem"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.action-ink}"
-    typography: "{typography.small}"
+    typography: "{typography.supporting}"
     rounded: "{rounded.control}"
     padding: "0.8rem 1.2rem"
-    height: "3rem"
+    height: "3.25rem"
   button-secondary:
     textColor: "{colors.page-foreground}"
     typography: "{typography.small}"
@@ -157,21 +164,26 @@ components:
     textColor: "{colors.page-foreground}"
     typography: "{typography.body}"
     rounded: "{rounded.field}"
-    padding: "0.7rem 0.85rem"
+    padding: "0.75rem"
     height: "48px"
   navigation:
     textColor: "{colors.text-muted}"
-    typography: "{typography.small}"
+    typography: "{typography.supporting}"
     height: "44px"
   service-panel:
     backgroundColor: "{colors.surface-panel}"
     textColor: "{colors.page-foreground}"
-    padding: "clamp(1.25rem, 2.7vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem) 0"
+    padding: "0 1.25rem"
   service-choice:
     textColor: "{colors.page-foreground}"
     typography: "{typography.title}"
-    padding: "1.25rem 1.2rem 1.25rem 0"
-    height: "7.5rem"
+    padding: "0.75rem 0"
+    height: "4.75rem"
+  example-sheet:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.page-background}"
+    typography: "{typography.title-output}"
+    padding: "clamp(1.625rem, 3vw, 3rem)"
   process-stage:
     textColor: "{colors.page-foreground}"
     typography: "{typography.title-process}"
@@ -183,13 +195,13 @@ components:
 
 **Creative North Star: "Signal"**
 
-Signal layout approved on 9 October 2026. Original-logo restoration and turquoise accents approved on 12 October 2026. This replaces the historical boot/HUD styling description; older specs remain historical context. PRODUCT.md continues to define the business, audiences and truthful content requirements.
+The public pages follow the [13 December 2026 audit](docs/design/2026-12-13-audit.md). The homepage uses option A, the examples use B and the personal profile uses C. Keep the graphite palette and original marks from October. PRODUCT.md defines the audiences, business and evidence needed for public claims.
 
 Wojciech is the visible, accountable specialist. Preserve graphite, muted turquoise, Space Grotesk hierarchy, Fira Code metadata, the original Consulting Wojciech Bajer logo and the real portrait. The interface communicates technical precision through thin connections, clear outcomes and deliberate timing. Body copy speaks to founders and product teams in plain language.
 
-Use the supplied logo in the shared header and footer, quotes, PDF and sharing images. The compact original symbol belongs in the mobile header, favicon and physical ID card. Never substitute typed initials for the artwork. The supplied PNGs in public/ remain the source of truth; public/brand/ contains lossless crops with transparent exterior margins removed. Keep the original cyan, navy and magenta unchanged. On paper and in PDFs use the positive version with navy lettering.
+Use the supplied logo in the shared header and footer, quotes, PDF and sharing images. The compact original symbol belongs in the mobile header and footer, favicon and physical ID card. Never substitute typed initials for the artwork. The supplied PNGs in public/ remain the source of truth; public/brand/ contains lossless crops with transparent exterior margins removed. Keep the original cyan, navy and magenta unchanged. On paper and in PDFs use the positive version with navy lettering.
 
-Public content uses a maximum 1536px outer shell with fluid horizontal padding. Homepage section gaps are 4–7rem on desktop and 3.5rem on phone. The composition alternates the large personal introduction, quiet proof, one decision interface and an ordered process.
+The public shell tops out at 1536px. Side padding is `min(6.5vw, 6.25rem)`, then 5vw up to 1050px, 20px up to 720px and 16px up to 370px. Section padding scales from 3rem to 6.25rem. Visitors choose a service before seeing the full list of collaborations. The homepage also links to sample documents, the process, notes and contact.
 
 **Key Characteristics:**
 - A visible, accountable specialist with a real portrait and direct contact.
@@ -216,7 +228,7 @@ The palette carries technical precision through quiet graphite surfaces and rest
 - **Foreground** (#edf2ef): headings and essential copy.
 - **Muted and Subtle Text** (#adb9bc, #8f9fa3): descriptive text and short metadata.
 - **Structural Rules** (#283438, #526c70): quiet borders and stronger boundaries between meaningful controls.
-- **Logo Light** (#e8ede8): a shared surface for original dark partner marks.
+- **Logo Light** (#e8ede8) gives original dark marks room on a shared surface. The same tone is used for work samples with dark text, teal links (#145356) and a darker focus outline.
 
 The base is graphite #0b0f10. Panels step up to #111819 or #192223. Turquoise #00e5e5 marks selection, action and a signal arriving at its outcome. Use quiet 1px rules and occasional small corner markers. Controls are almost square with a 0.2rem radius. Large decorative glass pills, thick neon outlines and unrelated purple gradients are outside this direction.
 
@@ -234,68 +246,49 @@ Logo surfaces must preserve each original mark's contrast and proportions. Group
 
 ### Hierarchy
 
-- **Display** (400, `clamp(3.5rem, 6.4vw, 6.5rem)`, line-height 1.06): the personal hero statement.
-- **Headline** (500, `clamp(2.25rem, 4.2vw, 4rem)`, line-height 1.08): major section claims.
-- **Title** (500, `clamp(1.2rem, 2vw, 1.65rem)`, line-height 1.3): service choice and supporting hierarchy; dedicated output/process variants live in the frontmatter.
-- **Body** (400, `1rem`, line-height 1.6–1.75): readable descriptive copy, normally bounded to 40–60ch.
-- **Label** (400, `0.75rem`, line-height 1.6): short mono labels; smaller metadata never carries the essential message.
-
-The hero uses two clear lines, with the second in soft turquoise #80e7e7. Desktop display scales up to 6.5rem; mobile uses a fluid 2.3–4.5rem range, preserving readable complete words. Section titles use 2.25–4rem. Panel titles may use 1.7–2.35rem; process and supporting headings use 1.2–1.65rem. These component-specific fluid sizes are intentional, not arbitrary replacements for the display hierarchy.
-
-Body text is normally 1rem with 1.6–1.75 line height. Hero description uses 1.125rem (1.0625rem on phone). Supporting copy may use 0.875–0.9375rem. Mono is reserved for short labels (0.72–0.75rem), coordinates of the interface such as service IDs, and short secondary metadata (0.6875rem). Do not reproduce the tiny captions from the study as essential product copy. Existing long-form Notes remain a reading surface.
-
-The frontmatter records recurring component roles rather than every historical size. The service output has its own desktop fluid title and 1.875rem phone title; process stages use the title-process role and a 1.4rem compact title. Phone service descriptions and specialty choices use 0.8125rem, while normal supporting copy uses 0.875rem or 0.9375rem. Existing subpage and long-form typography remains valid in its own reading context; a future typographic migration should be deliberate, not a mechanical response to a detector.
+- The opening statement uses Space Grotesk 500 at `clamp(3rem, 5.55vw, 5.5rem)` with 1.04 line height. The second line uses soft turquoise (#80e7e7). Use `max(2.875rem, 5.7vw)` between 831px and 1050px. Below that, switch to the mobile scale in the frontmatter and keep a 1.875rem minimum at 370px and below.
+- Major section headings use `clamp(2.25rem, 4.2vw, 4rem)`. Service choices use 1.25–1.5rem. A sample document has its own 2.25–3.5rem heading, reduced to 2rem on phones.
+- Start body text at 1rem with a line height of 1.6 and a measure of about 40–60 characters. Introductory copy is 1.125–1.3125rem on desktop, 1.0625rem on phones and 1rem on the narrowest phones. Use 0.875–0.9375rem for supporting information and a minimum of 0.8125rem for the short specialty lists.
+- Fira Code is reserved for step numbers, short labels, publication dates and code. Essential instructions use the body face and remain visible while typing.
 
 **The Readable Outcome Rule.** Essential copy is visible immediately; animation never controls access to the words. Preserve complete words on narrow phones and keep body lines bounded.
 
 ## Elevation
 
-The public interface is flat at rest. Depth comes from tonal surfaces, thin rules and a restrained pointer spotlight on the active service panel. The spotlight exists only for a precise pointer with motion enabled; keyboard focus uses a clear turquoise border.
-
-The physical Lanyard is an intentional exception: a rounded identity card, metal clip, material highlights and a bounded physical shadow. Its 0.9rem card and 0.65rem clip radii match the established object, not general UI panels. Original artwork, partner logos and credibility marks keep their authentic colors.
-
-### Shadow Vocabulary
-- **Physical card shadow** (`0 22px 35px -18px #0009`): limited to the portrait card fallback, matching the physical Lanyard object.
-- **Process marker ring** (`0 0 0 1px var(--accent)`): a thin structural edge around an actual process node, not elevation.
-
-**The Object Boundary Rule.** Physical material effects belong to the Lanyard. Do not spread its rounded card shape or cast shadow to ordinary service panels.
+Use thin rules to separate adjacent choices. The light document surface distinguishes an illustrative handover from the dark service description. Keep the physical card shadow (`0 25px 42px -17px #000b`), clip and rounded corners local to the ID card.
 
 ## Components
 
-- **Hero:** large two-line statement, plain-language introduction, direct contact action, expertise anchor, real Lanyard. Main content is in the initial HTML.
-- **Service explorer:** one module with three needs: review, build, and ongoing direction. All six specialties remain selectable. The selected `?service=` determines the group, result, and exact contact URL. Browser history, modified clicks and no-JavaScript links remain meaningful.
-- **Signal path:** connects a chosen need to its result. It is decorative and does not carry exclusive information. The active choice also has text, border and `aria-current` feedback.
-- **Process:** four ordered steps, with a horizontal trace on desktop and a vertical one on mobile. Step numbers identify an actual sequence. Service choice numbers identify their corresponding output; neither is a default decorative section marker.
-- **Collaboration evidence:** retain the accurate label “Selected collaborations”. Add case studies only with verified scope, materials and results. No invented metrics or project screenshots.
-- **Contact:** clear direct email plus the existing protected form. Preserve selected service, input names, validation, recovery and anti-spam behavior.
-- **Brand sizing:** full header logo is 285px at the default text size; below 720px use the 88px original symbol with its own proportions and a minimum 44px link target. The desktop navigation collapses at 1200px. Full logos in the footer and quotes remain bounded by their container, including at 200% text size.
-- **Navigation:** simple horizontal header with a named operator and direct contact action. Responsive native details menu supports keyboard, Escape, outside click and no JS. Do not rename collaborations to “Work” until actual case studies exist.
-- **Credibility and private quotes:** keep factual claims, legal content, certificate links and private-client behavior unchanged.
+- **Homepage.** The opening statement, consultant identity, three choices and a contact link belong in the initial document. Use the real photograph for the phone byline and the profile. The wider homepage has a static ID card beside the text.
+- **Service explorer.** Review opens two specialties and Build opens three. Technical direction goes straight to the fractional CTO page. Label the current specialty with an underline, color and `aria-current`. Retain the six URLs, `#service-explorer` and the catalog anchors. Back and reload must preserve a valid `?service=` choice. Clearing the choice keeps the brief neutral.
+- **Examples.** Use real fragment links and put all six choices before the documents in reading order. Label each sample “Illustrative example”. Show the context, risk and next step. Describe actual client work only when scope, materials and results are verified.
+- **Process.** Show four steps in order, each with a concrete outcome. Use a vertical list at every width. On wide screens the explanation sits to its left.
+- **Collaborations.** Keep “Selected collaborations” and the original roles. Show the first five marks on graphite and the six remaining ones on a shared light surface under “More collaborations”.
+- **Contact.** Keep email visible. The header, main actions and footer retain an explicit choice on the homepage and the service being read on a detail page. The visitor can still change it. Place the closing invitation after service questions and before related services.
+- **Brand sizing.** The full header logo is at most 242px at the default font size. At 720px and below, the header and footer use the original 88px symbol. The narrowest header allows 68px. Keep the 44px link target, original proportions and the full positive logo in print.
+- **Navigation.** Collapse when the available header width is at most 64rem. Use native disclosures, keyboard access, Escape, outside click and a functional menu without JavaScript. If the logo and contact button no longer fit, keep contact in the menu.
+- **Notes.** Distinguish dated publications from suggested questions. Preserve the author's wording and technical caveats. Use a supplied cover before any note-specific diagram. Keep the section index usable without JavaScript.
+- **Credibility and private quotes.** Preserve factual claims, certificate destinations, legal content and private-client behavior.
 
 ### Buttons and fields
 
-Primary actions use a solid turquoise fill, dark text, a quiet 0.2rem corner and stable 48px minimum height. Secondary buttons keep a transparent graphite surface and a stronger rule. Arrows may move 2–3px inside the fixed target. Keyboard focus is a 2px turquoise outline with offset.
+Primary actions use solid turquoise, dark text, a 0.2rem corner and a minimum height of 3.25rem. Secondary text links and navigation targets have a minimum height of 44px. Inline links inside prose follow their text line. Use 1rem form text, a 0.25rem field radius and inputs at least 48px high.
 
-Existing contact inputs remain 48px high, with a 0.25rem field radius, 1px stronger rule, panel background and 1rem input text. Keep native validation, visible placeholders, warning borders and disabled states. Existing profile portrait geometry may use the 0.4rem portrait radius; it is not the general control radius.
+Keep labels and hints visible. Pair inline errors with the affected controls. Preserve the draft after failed requests and refresh the single-use check. Offer email when JavaScript or the protected form is unavailable.
 
 For white quote/PDF surfaces, use dark teal #006b70 for text and pale cyan #e6f6f7 for emphasis. Use the original positive logo, not a filtered negative image. Existing quote panel corners remain 0.35rem.
 
 ### Motion contract
 
-One coherent motion language: context, connection, outcome. Existing React Bits Lanyard supplies the physical signature. Small reveals and transitions use native CSS/Web Animations; no second 3D engine or animation runtime is required.
-
-- Hero line entrances: finite 600ms transform/opacity with short offsets, using cubic-bezier(0.22, 1, 0.36, 1).
-- Selection feedback: about 180–260ms; signal travel may finish around 600ms without delaying usable content.
-- Reveals: use only at major headings and the final invitation, observe once and disconnect. All copy is visible by default and remains present when JavaScript fails.
-- Process: each signal segment advances once when its step appears. No scrolling capture, fake progress or timed content gates.
-- Buttons: 2–3px internal arrow movement, stable click targets, visible focus. Keyboard and touch users get equivalent functionality.
-- The public motion toggle persists an explicit pause for the tab session and honors live `prefers-reduced-motion`. Storage failures cannot prevent pausing. Pausing resolves reveals to visible content and unmounts the optional Lanyard renderer.
-- Card pause remains an independent preference. Global resume must not undo a deliberate local card pause. Static portrait, keyboard flip, GPU cleanup and offscreen/hidden-document suspension remain in place.
-- Do not add endless background sweeps, text scrambling, pointer replacement, a boot screen, or a second dominant shader.
+- Show the opening text immediately. The short line drawing behind the static ID is decorative. The process and document examples require no animation to read.
+- A 180–260ms color or arrow transition can clarify an interaction. Keep the target stationary and the keyboard focus visible.
+- Respect live `prefers-reduced-motion` and a visitor’s tab-level pause. Keep the card’s own pause independent of the global switch.
+- Load the WebGL scene only after “Animate card”. Show loading, then “Pause card” once the scene is ready. The static card remains usable on a failed or stalled request. Allow keyboard flipping, release GPU resources and suspend rendering offscreen.
+- Keep visible words in the accessible name of every motion control. Use status text for states in which an action is unavailable.
 
 ### Responsive and verification requirements
 
-Use a single-column hero below 900px and a 340px Lanyard stage on narrow phones. Preserve the real portrait proportions; do not distort the texture. At narrow widths the service choices precede the result, and the process is a normal vertical list. All important controls meet a 44px target and have visible keyboard focus.
+Use one column up to 830px. Show the small portrait byline on those screens and omit the card textures. At the default text size, fit all three choices and the first contact action in 320 × 640 and 390 × 844. At larger text sizes let the content wrap and scroll vertically. Keep the full set of actions accessible.
 
 Before delivery verify 320/390/768/1024/1440px, initial and live reduced motion, global/local pause interaction, no-JavaScript content and routes, query/deep links, Back/Forward, service-to-contact selection and Lanyard fallback. Check semantic headings, contrast and real rendering, then lint, typecheck, relevant regressions and the standalone build. Physical-device performance remains a separate claim requiring measurement.
 
@@ -307,7 +300,7 @@ Before delivery verify 320/390/768/1024/1440px, initial and live reduced motion,
 - **Do** keep direct email visible and preserve the protected form's routes and recovery.
 - **Do** retain original partner marks and add case studies only with verified scope, materials and results.
 - **Do** treat process numbers as a real ordered sequence, not decorative section markers.
-- **Do** make motion finite, honor live reduced motion and resolve paused reveals to readable content.
+- **Do** make motion finite and honor live reduced motion.
 - **Do** verify keyboard access, no-JavaScript content, mobile layouts and real rendering before delivery.
 
 ### Don't:

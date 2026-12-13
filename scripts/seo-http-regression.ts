@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 
+import { JSDOM } from "jsdom";
+
+import { jellyfinNote } from "../src/lib/jellyfin_note";
 import { absoluteUrl, SITE_URL } from "../src/lib/seo";
 import { servicePages, servicePath } from "../src/lib/service_pages";
 
@@ -242,6 +245,61 @@ for (const { id } of servicePages) {
     `Profile must link to ${id} in server HTML`,
   );
 }
+const mainLinks = (path: string) => {
+  const main = htmlByPath
+    .get(path)
+    ?.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main, `Missing page content for ${path}`);
+  return new Set(tags(main, "a").map(({ href }) => href));
+};
+const home = mainLinks("/");
+assert.ok(
+  home.has("/profile/") && home.has("/notes/"),
+  "Feature both the consultant and the notes in the page content",
+);
+for (const { id } of servicePages) {
+  assert.ok(home.has(servicePath(id)), `Home needs a real link to ${id}`);
+  assert.ok(
+    mainLinks("/process/").has(servicePath(id)),
+    `Process example for ${id} needs a service link`,
+  );
+}
+
+const article = `/notes/${jellyfinNote.slug}/`;
+const published = htmlByPath.has(article);
+for (const path of ["/", "/profile/", servicePath("multimedia")]) {
+  assert.equal(
+    mainLinks(path).has(article),
+    published,
+    `${path} should only feature the published Jellyfin note`,
+  );
+}
+const notes = htmlByPath.get("/notes/")!;
+if (
+  urls.some(
+    (url) =>
+      new URL(url).pathname.startsWith("/notes/") &&
+      new URL(url).pathname !== "/notes/",
+  )
+) {
+  const firstArticle = JSDOM.fragment(notes).querySelector("main article");
+  assert.match(
+    firstArticle?.textContent ?? "",
+    /^\s*01/,
+    "Even a single published note should be numbered.",
+  );
+}
+if (published) {
+  assert.ok(
+    mainLinks(article).has(servicePath("multimedia")),
+    "Connect the Jellyfin test to its service",
+  );
+  assert.ok(
+    mainLinks(article).has("/profile/"),
+    "The byline must link to the author",
+  );
+}
+
 for (const path of links) {
   const response = await fetchPath(path);
   assert.equal(response.status, 200, `Broken internal link: ${path}`);

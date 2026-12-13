@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ServiceLink } from "@/components/service_link";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
 import {
@@ -10,18 +11,14 @@ import {
   buildWebPageNode,
   PERSON_ID,
   personGraphNode,
+  SERVICES_DESCRIPTION,
+  SERVICES_TITLE,
   websiteGraphNode,
 } from "@/lib/seo";
-import { servicePages, servicePath } from "@/lib/service_pages";
-import { contactHref } from "@/lib/services";
-import { services } from "@/static/siteContent";
+import { serviceIntents, serviceOrder } from "@/lib/service_intents";
+import { servicePageById, servicePath } from "@/lib/service_pages";
 
 import styles from "../subpage.module.css";
-
-const SERVICES_TITLE =
-  "Software, AI & Technical Audit Services | Wojciech Bajer";
-const SERVICES_DESCRIPTION =
-  "Explore software engineering, architecture reviews, technical audits, multimedia, fractional CTO support and AI integrations with Wojciech Bajer.";
 
 export const metadata = buildMetadata({
   title: SERVICES_TITLE,
@@ -47,20 +44,22 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 const servicesListJsonLd = {
   "@type": "ItemList",
   "@id": absoluteUrl("/services/#list"),
-  itemListElement: servicePages.map(({ id, heading, description }, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Service",
-      "@id": absoluteUrl(`${servicePath(id)}#service`),
-      url: absoluteUrl(servicePath(id)),
-      name: heading,
-      description,
-      provider: {
-        "@id": PERSON_ID,
+  itemListElement: serviceOrder
+    .map(servicePageById)
+    .map(({ id, heading, description }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Service",
+        "@id": absoluteUrl(`${servicePath(id)}#service`),
+        url: absoluteUrl(servicePath(id)),
+        name: heading,
+        description,
+        provider: {
+          "@id": PERSON_ID,
+        },
       },
-    },
-  })),
+    })),
 };
 
 const servicesPageJsonLd = buildJsonLdGraph([
@@ -89,85 +88,29 @@ export default function ServicesPage() {
   return (
     <SiteShell currentPath="/services">
       <StructuredData data={servicesPageJsonLd} />
-      <section className={styles.lead}>
-        <p className="eyebrow">Services / Find your starting point</p>
+      <section className={styles.catalogLead}>
         <h1 className={styles.title}>
-          Technical consulting.
-          <br />
-          <span>Clear ways to help.</span>
+          What do you <span>need?</span>
         </h1>
         <p className={styles.description}>
-          Software engineering, architecture reviews, technical audits,
-          multimedia and AI integrations. Choose the support your team needs,
-          from a focused review to fractional technical leadership.
+          Choose the closest match. If two options fit,{" "}
+          <Link href="/contact/">tell me about the decision</Link> and we’ll
+          narrow it down.
         </p>
-        <nav className={styles.jumpLinks} aria-label="Service sections">
-          {services.map(({ id, label }) => (
-            <a key={id} href={`#${id}`}>
-              {label}
-              <span aria-hidden="true">↓</span>
-            </a>
-          ))}
-        </nav>
       </section>
-      <div className={styles.serviceList}>
-        {services.map((service, index) => (
-          <section
-            id={service.id}
-            key={service.id}
-            className={styles.service}
-            aria-labelledby={`${service.id}-title`}
-          >
-            <div className={styles.serviceIdentity}>
-              <p className="eyebrow">
-                0{index + 1} / {service.status}
-              </p>
-              <h2 id={`${service.id}-title`}>{service.label}</h2>
-              <Link className="text-link" href={contactHref(service.id)}>
-                Discuss {service.label.toLowerCase()}{" "}
-                <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-            <div className={styles.serviceDetails}>
-              <h3>{service.headline}</h3>
-              <p>{service.intro}</p>
-              <p className={styles.outputLabel}>What you take away</p>
-              <ul className={styles.deliverables}>
-                {service.deliverables.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <Link className="text-link" href={servicePath(service.id)}>
-                Explore{" "}
-                {servicePages
-                  .find(({ id }) => id === service.id)!
-                  .heading.toLowerCase()}{" "}
-                <span aria-hidden="true">→</span>
-              </Link>
-              <details className={styles.disclosure}>
-                <summary>
-                  How the work happens <span aria-hidden="true">+</span>
-                </summary>
-                <dl>
-                  {service.stages.map(({ label, value }) => (
-                    <div key={label}>
-                      <dt>
-                        {label === "signal in"
-                          ? "Starting point"
-                          : label === "signal out"
-                            ? "Result"
-                            : "The work"}
-                      </dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p>{service.fit}</p>
-              </details>
-            </div>
-          </section>
-        ))}
-      </div>
+      {serviceIntents.map(({ id, label, description, serviceIds }) => (
+        <section key={id} className={styles.catalogGroup} aria-labelledby={id}>
+          <div>
+            <h2 id={id}>{label}</h2>
+            <p>{description}</p>
+          </div>
+          <div>
+            {serviceIds.map((serviceId) => (
+              <ServiceLink key={serviceId} id={serviceId} anchor />
+            ))}
+          </div>
+        </section>
+      ))}
       <ContactCallout />
     </SiteShell>
   );

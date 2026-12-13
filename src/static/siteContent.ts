@@ -3,254 +3,112 @@ export const services = [
     id: "multimedia",
     contactLabel: "Discuss a multimedia project",
     label: "Multimedia systems",
-    status: "signal routing",
-    headline: "Turn complex media delivery into a controlled system.",
     intro:
       "Plan the workflow and check what visitors will see and hear on launch day.",
-    stages: [
-      {
-        label: "signal in",
-        value: "brief, assets, runtime constraints",
-      },
-      {
-        label: "operation",
-        value: "pipeline design, production logic, coordination",
-      },
-      {
-        label: "signal out",
-        value: "launch-ready surface with less chaos",
-      },
-    ],
     deliverables: [
       "workflow map",
       "production supervision",
       "quality control",
-      "interactive surface alignment",
+      "screen and playback checks",
     ],
-    fit: "Best when media work carries product pressure and real deadlines.",
-    command: "$ inspect surface=media goal=launch-ready signal=clean",
   },
   {
     id: "software",
     contactLabel: "Discuss a software project",
     label: "Software engineering",
-    status: "runtime execution",
-    headline:
-      "Build product interfaces that stay fast, legible, and maintainable.",
     intro:
       "Build an interface, an internal tool or an integration your team can maintain.",
-    stages: [
-      {
-        label: "signal in",
-        value: "product goals, stack state, delivery bottlenecks",
-      },
-      {
-        label: "operation",
-        value: "implementation, integration, workflow cleanup",
-      },
-      {
-        label: "signal out",
-        value: "working software with fewer hidden liabilities",
-      },
-    ],
     deliverables: [
       "frontend systems",
       "internal tooling",
-      "integration paths",
+      "system integrations",
       "developer workflow cleanup",
     ],
-    fit: "Best when execution matters as much as the architectural call.",
-    command: "$ deploy surface=product mode=engineering risk=visible",
   },
   {
     id: "architecture",
     contactLabel: "Discuss an architecture review",
     label: "Architecture reviews",
-    status: "system mapping",
-    headline:
-      "Expose structural weak points before scale turns them into cost.",
     intro: "See how a change will affect the rest of your system.",
-    stages: [
-      {
-        label: "signal in",
-        value: "current system shape, product pressure, team constraints",
-      },
-      {
-        label: "operation",
-        value: "mapping, tradeoff analysis, boundary design",
-      },
-      {
-        label: "signal out",
-        value: "clear technical direction and fewer blind spots",
-      },
-    ],
     deliverables: [
       "architecture map",
       "dependency review",
-      "tradeoff framing",
-      "handoff-ready direction",
+      "comparison of options",
+      "decision notes",
     ],
-    fit: "Best when teams feel momentum, but the system underneath is still blurry.",
-    command: "$ map surface=architecture trace=dependencies expose=debt",
   },
   {
     id: "audits",
     contactLabel: "Discuss a technical audit",
     label: "Technical audits",
-    status: "diagnostic mode",
-    headline:
-      "Get an independent read on product, process, and technical reality.",
     intro:
       "I review your code and release process to help you decide what to fix first.",
-    stages: [
-      {
-        label: "signal in",
-        value: "stack, process, ownership, roadmap pressure",
-      },
-      {
-        label: "operation",
-        value: "diagnosis, interviews, risk reading, evidence gathering",
-      },
-      {
-        label: "signal out",
-        value: "prioritized findings and concrete next decisions",
-      },
-    ],
     deliverables: [
       "risk register",
-      "delivery diagnosis",
-      "priority map",
+      "release review",
+      "prioritized fixes",
       "recommended next steps",
     ],
-    fit: "Best when the team is busy, but nobody fully trusts the picture.",
-    command: "$ audit surface=company mode=product-tech output=signal",
   },
   {
     id: "fractional",
     contactLabel: "Discuss technical leadership",
     label: "Fractional CTO",
-    status: "ongoing direction",
-    headline:
-      "Keep senior technical direction in the room without a full-time hire.",
     intro: "Get ongoing help with technical priorities, hiring and delivery.",
-    stages: [
-      {
-        label: "signal in",
-        value: "roadmap, team shape, standing technical questions",
-      },
-      {
-        label: "operation",
-        value: "direction, delivery oversight, decision support",
-      },
-      {
-        label: "signal out",
-        value: "steady technical calls with a named owner",
-      },
-    ],
     deliverables: [
       "technical strategy",
       "delivery oversight",
       "hiring support",
       "decision log",
     ],
-    fit: "Best when the company has outgrown ad hoc advice, but a full-time hire is premature.",
-    command: "$ retain surface=leadership cadence=ongoing owner=named",
   },
   {
     id: "ai",
     contactLabel: "Discuss an AI feature",
     label: "AI and LLM integration",
-    status: "applied ai",
-    headline: "Move AI features from promising demo to dependable product.",
     intro:
       "Test how your prototype handles real requests before customers rely on it.",
-    stages: [
-      {
-        label: "signal in",
-        value: "use case, data reality, prototype state",
-      },
-      {
-        label: "operation",
-        value: "integration, evaluation, agent and pipeline engineering",
-      },
-      {
-        label: "signal out",
-        value: "ai behavior your product can rely on",
-      },
-    ],
     deliverables: [
-      "llm integrations",
-      "agent systems",
-      "evaluation harness",
-      "model and vendor read",
+      "LLM integrations",
+      "agent workflows",
+      "repeatable quality checks",
+      "model comparison",
     ],
-    fit: "Best when the demo already works, but nobody trusts it in production yet.",
-    command: "$ ship surface=ai from=prototype to=production risk=measured",
   },
 ] as const;
 
 export const processFlow = [
   {
     step: "01",
-    title: "Inspect the signal",
-    summary:
-      "Start with reality, not assumptions: stack, process, team friction, goals, and delivery risk.",
-    input: "brief, context, stack state",
-    operation: "read constraints, pressure, ownership, and weak links",
-    output: "clean picture of what is actually happening",
-    markers: ["stack", "friction", "risk"],
+    title: "Define the question",
+    summary: "Which decision is on hold? What would help you make it?",
+    detail:
+      "Tell me which decision is on hold. We agree what to check, where to look and who can fill in the gaps.",
+    output: "A review brief",
   },
   {
     step: "02",
     title: "Map the system",
-    summary:
-      "Turn observations into a working model with boundaries, dependencies, priorities, and decision points.",
-    input: "observations, constraints, dependencies",
-    operation: "structure the logic, sequence, and tradeoffs",
-    output: "clear operating model for the next moves",
-    markers: ["boundaries", "dependencies", "priorities"],
+    summary: "I trace the dependencies and identify risks.",
+    detail:
+      "I follow the workflow across the systems it touches and discuss the risks with the people who run them.",
+    output: "An architecture map",
   },
   {
     step: "03",
-    title: "Build or correct",
-    summary:
-      "Execute the important corrections: implementation, direction, workflow cleanup, or sharper delivery.",
-    input: "mapped system, chosen priorities",
-    operation: "reduce waste, correct weak points, ship usable change",
-    output: "cleaner system state and less delivery noise",
-    markers: ["implementation", "cleanup", "correction"],
+    title: "Agree on the changes",
+    summary: "We decide what to fix, what to build and what can wait.",
+    detail:
+      "We rank the risks, pick the first changes and decide how to tell if they work. I can help implement them.",
+    output: "A prioritized action plan",
   },
   {
     step: "04",
-    title: "Leave a durable setup",
-    summary:
-      "Make the work survive handoff through clear artifacts, documented logic, and fewer hidden liabilities.",
-    input: "working outputs, team context",
-    operation: "package decisions, artifacts, and next actions",
-    output: "durable handoff instead of temporary relief",
-    markers: ["artifacts", "handoff", "durability"],
-  },
-] as const;
-
-export const processArtifacts = [
-  {
-    label: "Architecture map",
+    title: "Hand over the work",
+    summary: "I walk your team through the findings and what to check next.",
     detail:
-      "Boundaries, dependencies, and the shape teams should keep building on.",
-  },
-  {
-    label: "Risk register",
-    detail:
-      "Visible weak points, hidden liabilities, and where complexity gets expensive.",
-  },
-  {
-    label: "Execution route",
-    detail: "Priority sequence, decision logic, and what should happen next.",
-  },
-  {
-    label: "Review notes",
-    detail:
-      "Plain-language findings teams can reuse after the engagement ends.",
+      "We walk through the findings together. I document what changed, what remains open and who will follow up.",
+    output: "Review notes and next steps",
   },
 ] as const;
 

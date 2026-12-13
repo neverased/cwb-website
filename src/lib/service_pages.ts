@@ -10,6 +10,7 @@ type ServicePage = {
   heading: string;
   introduction: string;
   fit: string;
+  scopeTitle: string;
   scope: readonly string[];
   preparation: string;
   questions: readonly { question: string; answer: string }[];
@@ -20,29 +21,30 @@ export const servicePages: readonly ServicePage[] = [
   {
     id: "multimedia",
     slug: serviceSlugs.multimedia,
-    title: "Multimedia Systems Consulting | Wojciech Bajer",
+    title: "Multimedia Consulting for Launches & Showrooms",
     description:
-      "Multimedia consulting for launches, showrooms and branded experiences. Plan media workflows, coordinate production and review delivery quality with Wojciech Bajer.",
+      "I help studios and agencies plan media delivery, coordinate production and check how content works on the screens and systems that will run it.",
     heading: "Multimedia systems consulting",
     introduction:
-      "I help teams turn a multimedia brief into a workable delivery plan. The focus is the complete system: assets, production workflows, interactive surfaces and the people responsible for getting them ready. That matters when a launch or physical experience depends on several parts working together.",
-    fit: "This work suits agencies, studios and companies preparing launches, showrooms, branded experiences or ongoing content operations. It is useful when ownership is unclear, production handoffs cause repeated rework, or the experience needs to be checked as a whole before delivery. We start with the constraints of the actual project.",
+      "I help production teams check what visitors will see and hear before the showroom opens or the event goes live.",
+    fit: "When several suppliers work on the same experience, a file can pass review on a laptop and still fail on the day.",
+    scopeTitle: "What I check before a launch.",
     scope: [
-      "I map how material moves from the brief through production to its intended destination. That includes asset requirements, dependencies, review points and the relationship between media content and the software or interactive surface that presents it.",
-      "Depending on the brief, the work can include pipeline design, production supervision, coordination and quality control. The aim is to make the next action and its owner clear, while keeping timing and presentation quality connected to the requirements of the experience.",
+      "I follow the files from the production brief to the screens and playback devices. We agree who supplies each asset, which formats the equipment supports and when we can test the whole setup.",
+      "I can coordinate production and run quality checks with your team. We use the rehearsal to catch problems with timing, playback and interaction while there’s still time to fix them.",
     ],
     preparation:
-      "Share the brief, the intended experience, existing assets, the delivery date and any runtime constraints. Explain which teams or suppliers are involved and where work currently gets stuck. Incomplete material is still useful: identifying the missing decisions can be the first part of the engagement.",
+      "Send the brief, launch date and a list of the screens or players. Share a sample file if you have one. Tell me when the team can get access to the equipment.",
     questions: [
       {
         question: "Can you join an existing production?",
         answer:
-          "Yes. We can begin by reviewing the current workflow, assets and delivery risks, then agree where specialist support is most useful. The scope should reflect the stage of the project and the responsibilities already held by your team.",
+          "Yes. I start with the materials you already have and the work each supplier has agreed to do. Then we decide which gaps need attention before rehearsal.",
       },
       {
         question: "What happens when media and software overlap?",
         answer:
-          "We examine the handoff between content and the product that uses it, including how changes are reviewed and delivered. Where implementation or architectural decisions are needed, the work can connect with my software engineering and architecture services.",
+          "I check how the software loads, triggers and updates the content. If playback fails, we can test the file, the player and the application separately to narrow down the cause.",
       },
     ],
     relatedServiceIds: ["software", "architecture"],
@@ -50,59 +52,61 @@ export const servicePages: readonly ServicePage[] = [
   {
     id: "software",
     slug: serviceSlugs.software,
-    title: "Software Engineering Consulting | Wojciech Bajer",
+    title: "Software Engineering & Integrations | Wojciech Bajer",
     description:
-      "Hands-on software engineering for frontend systems, internal tools and integrations. Turn product goals into maintainable delivery with Wojciech Bajer.",
-    heading: "Software engineering consulting",
+      "I build product interfaces, internal tools and integrations. Bring the workflow that slows your team down and the systems it needs to connect.",
+    heading: "Software engineering and integrations",
     introduction:
-      "I build and improve product interfaces, internal tools and integration layers. The work connects a practical product goal with the code, dependencies and delivery workflow needed to support it. You work directly with the specialist making the technical decisions and implementing the agreed changes.",
-    fit: "This is a useful starting point when a team needs hands-on delivery, an existing interface has become difficult to change, or manual work needs a dependable internal tool. It also suits agencies that need specialist implementation support for a defined part of a larger project.",
+      "Show me the work your team still does by hand. I build interfaces, internal tools and integrations around that workflow.",
+    fit: "A useful starting point is a task that makes people copy data between systems, repeat a check or work around a missing feature.",
+    scopeTitle: "What I build and test.",
     scope: [
-      "We first clarify who needs the software, which task it must support and how it fits the current system. I review the relevant code and constraints before recommending an implementation route. This helps separate the immediate delivery need from wider architectural questions.",
-      "The scope can cover frontend implementation, integration work, internal tooling and developer workflow improvements. Alongside the feature itself, we consider maintainability, understandable behavior and a handoff your team can use. The specific checks and supporting documentation depend on the change and its risks.",
+      "I walk through the task with the people who do it and check the existing code. We choose a change small enough to test in the product and agree what has to keep working.",
+      "For an integration, we decide which system owns each record and how to handle missing or repeated updates. I implement the change and show your team how to check it.",
     ],
     preparation:
-      "Bring the product goal, the current stack, a description of the users and the main delivery obstacle. Existing designs, repository context and examples of problematic behavior help define the first step. If the requirement is still unclear, we can begin with a focused review before committing to a build.",
+      "Bring a walkthrough of the task, an example of the input and the result you expect. Existing designs, API documentation and a description of your stack help me estimate the work.",
     questions: [
       {
         question: "Do you work with an existing codebase?",
         answer:
-          "Yes. Existing software and its constraints are part of the starting point. I look at how the relevant parts work today, what the team needs to preserve and where a bounded change can deliver a useful improvement.",
+          "Yes. I start with the parts that the change touches, including the tests and the release process. I can also work on one part of a larger project with your agency.",
       },
       {
         question: "Should we start with development or a review?",
         answer:
-          "A clear, understood requirement can lead directly to scoped implementation. If the obstacle involves uncertain dependencies, repeated failures or conflicting technical direction, an audit or architecture review can clarify what should be built or corrected first.",
+          "If we can describe the change and how to test it, we can start there. If the team disagrees about why a feature keeps breaking, I’d first review the affected code and dependencies.",
       },
     ],
-    relatedServiceIds: ["architecture", "audits"],
+    relatedServiceIds: ["ai", "architecture", "audits"],
   },
   {
     id: "architecture",
     slug: serviceSlugs.architecture,
     title: "Software Architecture Reviews | Wojciech Bajer",
     description:
-      "Independent software architecture reviews covering system boundaries, dependencies and technical tradeoffs. Get clear priorities and practical direction.",
+      "Before a major change, see which dependencies matter. I map the relevant parts of your system and compare the costs and risks of each option.",
     heading: "Software architecture reviews",
     introduction:
-      "I help teams understand the structure of their software before making decisions that are difficult to reverse. An architecture review connects system boundaries and dependencies with product goals, team constraints and delivery risk. The result is a clearer basis for deciding what to keep, change or investigate.",
-    fit: "Consider a review when a product is becoming harder to extend, dependencies make changes unpredictable, or the team is weighing a significant technical decision. It is also useful before a new build when the proposed structure needs an independent challenge and the alternatives are not yet clear.",
+      "Before you split a service or change a shared database, I trace which parts of the product depend on it and who needs to be involved.",
+    fit: "An architecture review helps when the team has a specific change in mind. If you’re still trying to find the cause of repeated delays, a technical audit may be a better starting point.",
+    scopeTitle: "Which systems will the change affect?",
     scope: [
-      "I examine the parts relevant to the decision: how responsibilities are divided, where components depend on each other and which assumptions shape the design. The review combines the current system with the way the team actually develops and operates it.",
-      "We compare possible changes through their consequences for complexity, ownership and future delivery. Recommendations are tied to the constraints we can establish, with uncertainties made explicit. The handoff can include an architecture map, a dependency review and a sequence of decisions or corrections.",
+      "I follow the relevant data through your code and diagrams. I check with the team where responsibilities overlap and which assumptions still need a test.",
+      "We compare the cost and risks of keeping the current design, changing one part or separating the work into stages. I map the dependencies and record which decisions have to come first.",
     ],
     preparation:
-      "Share the decision you need to make, a description of the system and the problems the team encounters. Diagrams, repository context and examples of difficult changes are helpful. Existing documentation does not need to be complete: discrepancies between the diagram and the working system are useful evidence.",
+      "Describe the change you’re considering and one recent change that was harder than expected. Send any diagrams you already use. It’s useful to see where they differ from the code.",
     questions: [
       {
         question: "Does an architecture review mean a rewrite?",
         answer:
-          "No. The purpose is to understand the system and compare the available choices. Keeping the current structure, correcting a boundary or sequencing smaller changes can all be reasonable outcomes. A larger change needs a reason grounded in the product and delivery constraints.",
+          "No. Sometimes it’s enough to clarify who owns a shared table or change how two components communicate. I’ll explain which risks a larger change would address and what it would cost to leave things as they are.",
       },
       {
         question: "How is this different from a technical audit?",
         answer:
-          "Architecture work concentrates on structure, dependencies and design decisions. A technical audit can look more broadly at code, process, ownership and delivery. If the problem is not yet well defined, the initial discussion helps choose the more useful starting point.",
+          "Here we compare design options for one decision. An audit can cover a wider problem across code, ownership and the way the team releases software.",
       },
     ],
     relatedServiceIds: ["audits", "software"],
@@ -112,27 +116,28 @@ export const servicePages: readonly ServicePage[] = [
     slug: serviceSlugs.audits,
     title: "Technical Audits & Code Reviews | Wojciech Bajer",
     description:
-      "Independent technical audits and code reviews for software products and delivery teams. Understand risks, prioritize findings and decide what to fix first.",
+      "Find out why releases keep slipping. I review code and delivery practices, explain the risks and help your team prioritize fixes.",
     heading: "Technical audits and code reviews",
     introduction:
-      "I provide an independent review of a product, codebase, delivery process or technology decision. The aim is to establish what is happening, where the material risks are and which actions deserve attention first. Findings should help the team make decisions, with evidence and consequences explained in plain language.",
-    fit: "An audit is useful when delivery feels fragile, technical explanations conflict or a company needs a clearer view before investing more effort. Founders, product leaders and agencies can use it to examine a defined concern without assuming in advance that the answer is a new tool, a rewrite or a larger team.",
+      "When releases keep slipping or a bug keeps coming back, I review the code and the release process to help you decide what to fix first.",
+    fit: "An audit can focus on one feature, a codebase or the path from a change request to a release. We agree on the question and what falls outside the review.",
+    scopeTitle: "What I check in an audit.",
     scope: [
-      "We agree the question the audit should answer and the evidence needed to examine it. Depending on that scope, I review code and architecture, delivery practices, ownership, existing documentation and the constraints described by the people doing the work.",
-      "The output separates observations from uncertainty and turns the findings into priorities. A risk register, delivery diagnosis and recommended next steps give the team a practical route forward. The review can focus on one product area or connect technical issues with wider process and coordination problems.",
+      "I trace a recent change or incident through the relevant code, tests and release steps. I ask the people involved where work stalled and check their explanations against the evidence.",
+      "For each finding I record what I saw, who it could affect and how to check the proposed fix. I flag the questions I couldn’t answer with the information available.",
     ],
     preparation:
-      "Start with the concern, the decision it affects and any examples that make it concrete. Useful material includes repository context, incident descriptions, delivery bottlenecks and existing technical documentation. We can then define a scope that matches the question and identify any information the review still needs.",
+      "Start with one incident, a delayed release or a decision you’re struggling to make. A short timeline and the relevant code or documentation help me narrow the review.",
     questions: [
       {
-        question: "Can the review focus on a specific codebase or feature?",
+        question: "Can the review focus on a single feature?",
         answer:
-          "Yes. A focused code review can examine a particular implementation and its surrounding dependencies. The scope should name the question being answered, so the findings remain useful and the review does not imply coverage of parts that were not examined.",
+          "Yes. We identify the feature, the failure you’re concerned about and the dependencies worth checking. The report names the parts I reviewed so you know where the findings apply.",
       },
       {
         question: "Can you help implement the recommendations?",
         answer:
-          "Hands-on software work and ongoing technical direction are also available. We can agree follow-up work after reviewing the findings. The audit itself should leave you with understandable priorities and next steps that your team can use to make that decision.",
+          "Yes. Your team can take the prioritized fixes and work through them independently. If you want help implementing a change, we can agree on that work after the review.",
       },
     ],
     relatedServiceIds: ["architecture", "fractional"],
@@ -140,29 +145,30 @@ export const servicePages: readonly ServicePage[] = [
   {
     id: "fractional",
     slug: serviceSlugs.fractional,
-    title: "Fractional CTO & Technical Leadership | Wojciech Bajer",
+    title: "Fractional CTO for Product Teams | Wojciech Bajer",
     description:
-      "Fractional technical leadership for teams needing senior direction without a full-time hire. Technical strategy, delivery oversight and decision support.",
-    heading: "Fractional CTO and technical leadership",
+      "Get ongoing help with architecture, hiring and delivery priorities. I work with founders and teams that need technical leadership on a part-time basis.",
+    heading: "Fractional CTO for product teams",
     introduction:
-      "I provide ongoing technical direction for companies that need senior judgment and clear ownership without a full-time leadership hire. The engagement connects product priorities, delivery realities and technical decisions. It is a continuing working relationship shaped around the decisions your company needs help making.",
-    fit: "This fits founders and product teams that have outgrown occasional advice but are not ready for a full-time technical leader. It can also help when a team needs continuity across projects, someone to challenge technical proposals or a clearer connection between the roadmap and the work being delivered.",
+      "I work with founders and product teams who need a technical lead for recurring decisions about architecture, hiring and delivery.",
+    fit: "This works well when the team needs someone to stay involved as priorities change, but a full-time CTO would be an early hire.",
+    scopeTitle: "Which decisions will I own?",
     scope: [
-      "We establish the current priorities, team responsibilities and recurring decisions that need senior attention. From there, the work can include technical strategy, delivery oversight, architectural direction, hiring support and discussion of risks or tradeoffs with the people responsible for the business.",
-      "Decisions need to remain understandable after a meeting. A decision log and explicit next steps help the team preserve context and follow through. The cadence, responsibilities and involvement in implementation are agreed around the company’s needs and the roles already held by its team.",
+      "We agree which decisions I can make, which ones stay with you and how often we’ll review progress. That may include assessing a technical proposal, setting release priorities or helping you decide whom to hire.",
+      "I keep a record of what we decided and why. When the team learns something new, we can revisit the assumption behind a decision and check how it affects the roadmap.",
     ],
     preparation:
-      "Describe the company’s current stage, who owns technical decisions and where the team needs support. Share the roadmap, standing technical questions and any delivery concerns. This gives us a basis for deciding which responsibilities belong in the engagement and how ongoing work should connect with your existing team.",
+      "Tell me who makes technical decisions today. Bring the roadmap and a recent decision that took too long, or one you expect to face again.",
     questions: [
       {
         question: "How does this differ from a one-off consultation?",
         answer:
-          "A consultation can address an individual question. Fractional leadership keeps context across decisions and follows delivery over time. It suits situations where the company needs continuing involvement in priorities and technical direction, rather than an isolated recommendation.",
+          "A consultation can settle one question. As a fractional CTO, I stay involved after the decision, follow the work and help the team adjust when the facts change.",
       },
       {
         question: "Does this include hands-on engineering?",
         answer:
-          "It can connect with implementation work, but the responsibilities should be explicit. Some engagements need direction and review; others also need a defined build or correction. We agree how those activities fit together so leadership duties and delivery work have clear ownership.",
+          "It can. We agree which implementation tasks I’ll take on and how much time to reserve for technical leadership.",
       },
     ],
     relatedServiceIds: ["audits", "architecture"],
@@ -170,29 +176,30 @@ export const servicePages: readonly ServicePage[] = [
   {
     id: "ai",
     slug: serviceSlugs.ai,
-    title: "AI Engineering & LLM Integration | Wojciech Bajer",
+    title: "LLM Integration & Evaluation | Wojciech Bajer",
     description:
-      "AI engineering and LLM integration for product teams. Review prototypes, build agent systems and evaluation workflows, and understand quality and cost tradeoffs.",
-    heading: "AI engineering and LLM integration",
+      "Test an AI prototype against real tasks. I build integrations and repeatable checks for answer quality, failure cases and running costs.",
+    heading: "AI and LLM integration",
     introduction:
-      "I help product teams build LLM integrations, agent systems and AI-dependent features with a clear view of their behavior. The work connects the use case and available data with implementation, evaluation and operating constraints. A promising demonstration is a starting point for investigating what the product can reliably support.",
-    fit: "This service suits teams moving from an idea or prototype into a product, or improving an integration whose quality or cost is difficult to understand. It is useful when the demo works but the team needs evidence about real inputs, failure cases and the consequences of model or workflow changes.",
+      "I test how an AI prototype handles real requests, including questions it should pass to a person. Then I help your team integrate it into the product.",
+    fit: "A useful test includes cases where the model has too little information to answer. We agree when it should ask for more detail, stop or hand the task to a person.",
+    scopeTitle: "How I test an AI feature.",
     scope: [
-      "We begin with the task the feature should perform, the data it can use and the expectations of its users. I review the current approach and help define the behavior that needs to be evaluated before choosing an integration or agent design.",
-      "The scope can include LLM integration, agent and pipeline engineering, an evaluation harness and model or vendor assessment. Quality, usage cost and runtime constraints are considered together. The goal is to give the team a working implementation and a repeatable way to examine its strengths and limitations.",
+      "We collect representative requests, expected answers and examples of mistakes that matter to your users. I trace failures through the model, the available data and the surrounding application.",
+      "I can build the integration or agent workflow and set up checks your team can repeat after changing a prompt, model or data source. We compare answer quality, response time and cost on the same tasks.",
     ],
     preparation:
-      "Bring the use case, representative inputs, expected outputs and any existing prototype. Explain where the current behavior succeeds or fails, which data is available and what cost or response-time constraints matter. Examples from the intended workflow are more useful than a demonstration built only around ideal inputs.",
+      "Bring a few real questions with sensitive details removed. Include an answer you’d accept, a difficult case and an example where the system should ask for help. Share any limits on cost or response time.",
     questions: [
       {
         question: "Can you review an existing AI prototype?",
         answer:
-          "Yes. We can examine the integration and use representative examples to identify what needs further evaluation or engineering. This helps distinguish a model limitation from a problem in the surrounding data, prompts, workflow or application behavior.",
+          "Yes. We start with the requests it already handles well and those it gets wrong. I check which failures come from missing context, the integration or the model itself.",
       },
       {
         question: "Do we need a particular model or vendor?",
         answer:
-          "The choice should follow the task, data and operating constraints. A model or vendor review can compare the relevant options against useful examples and tradeoffs. The evaluation should make the reasoning visible and give the team a basis for revisiting the choice later.",
+          "No. I can compare the options on your test cases and show how the choice affects cost, response time and the answers customers receive.",
       },
     ],
     relatedServiceIds: ["software", "architecture"],
@@ -201,3 +208,6 @@ export const servicePages: readonly ServicePage[] = [
 
 export const findServicePage = (slug: string) =>
   servicePages.find((page) => page.slug === slug);
+
+export const servicePageById = (id: ServiceId) =>
+  servicePages.find((page) => page.id === id)!;

@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Arrow } from "@/components/arrow";
+import { FeaturedNote } from "@/components/featured_note";
+import { ServiceLink } from "@/components/service_link";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
+import { WorkExample } from "@/components/work_examples";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -19,6 +23,7 @@ import {
   servicePath,
 } from "@/lib/service_pages";
 import { contactHref, findService } from "@/lib/services";
+import { workExamples } from "@/lib/work_examples";
 
 import styles from "../../subpage.module.css";
 
@@ -79,101 +84,95 @@ export default async function ServicePage({ params }: Args) {
           }),
         ])}
       />
-      <section className={styles.lead}>
-        <nav className="eyebrow" aria-label="Breadcrumb">
-          <Link href="/services/">Services</Link> / {service.label}
-        </nav>
-        <h1 className={styles.title}>{page.heading}</h1>
-        <p className={styles.description}>{page.introduction}</p>
-        <nav className={styles.jumpLinks} aria-label="Service next steps">
-          <Link href={contactHref(page.id)}>
-            Discuss your project <span aria-hidden="true">↗</span>
+      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+        <Link className="text-link" href="/services/">
+          <Arrow direction="left" size={18} /> All services
+        </Link>
+      </nav>
+      <section className={styles.serviceLead}>
+        <div>
+          <h1 className={styles.title}>{page.heading}</h1>
+          <p className={styles.description}>{page.introduction}</p>
+          <Link className="button" href={contactHref(page.id)}>
+            {service.contactLabel} <Arrow direction="up-right" />
           </Link>
-          <a href="#scope">
-            Explore the scope <span aria-hidden="true">↓</span>
-          </a>
-        </nav>
-      </section>
-      <section className={styles.service} aria-labelledby="fit-title">
-        <div className={styles.serviceIdentity}>
-          <p className="eyebrow">01 / The starting point</p>
-          <h2 id="fit-title">When this helps</h2>
         </div>
-        <div className={styles.serviceDetails}>
-          <p>{page.fit}</p>
-        </div>
+        <WorkExample serviceId={page.id} onServicePage />
       </section>
       <section
         id="scope"
         className={styles.service}
         aria-labelledby="scope-title"
       >
-        <div className={styles.serviceIdentity}>
-          <p className="eyebrow">02 / The work</p>
-          <h2 id="scope-title">What the work covers</h2>
-          <Link className="text-link" href="/process/">
-            How the consulting process works <span aria-hidden="true">→</span>
+        <div>
+          <h2 id="scope-title">{page.scopeTitle}</h2>
+          <Link
+            className="text-link"
+            href={`/process/#${workExamples[page.id].slug}`}
+          >
+            See the process and examples <Arrow />
           </Link>
         </div>
-        <div className={styles.serviceDetails}>
+        <div>
+          <p>{page.fit}</p>
           {page.scope.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <p className={styles.outputLabel}>Possible deliverables</p>
-          <ul className={styles.deliverables}>
+          <ul
+            className={styles.deliverables}
+            aria-label="Possible deliverables"
+          >
             {service.deliverables.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {page.id === "multimedia" && <FeaturedNote compact />}
+          {page.id === "software" && (
+            <Link className="text-link" href={servicePath("ai")}>
+              How I evaluate an AI prototype <Arrow />
+            </Link>
+          )}
         </div>
       </section>
       <section className={styles.service} aria-labelledby="preparation-title">
-        <div className={styles.serviceIdentity}>
-          <p className="eyebrow">03 / Before we start</p>
-          <h2 id="preparation-title">Bring your context</h2>
+        <div>
+          <h2 id="preparation-title">What to bring.</h2>
           <Link className="text-link" href="/profile/">
-            About Wojciech Bajer <span aria-hidden="true">→</span>
+            About Wojciech Bajer <Arrow />
           </Link>
         </div>
-        <div className={styles.serviceDetails}>
+        <div>
           <p>{page.preparation}</p>
-        </div>
-      </section>
-      <section className={styles.service} aria-labelledby="questions-title">
-        <div className={styles.serviceIdentity}>
-          <p className="eyebrow">04 / Useful questions</p>
-          <h2 id="questions-title">Before choosing a route</h2>
-        </div>
-        <div className={styles.serviceDetails}>
           {page.questions.map(({ question, answer }) => (
             <details key={question} className={styles.disclosure}>
               <summary>
                 {question}
-                <span aria-hidden="true">+</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16M12 4v16" />
+                </svg>
               </summary>
               <p>{answer}</p>
             </details>
           ))}
         </div>
       </section>
-      <section className={styles.expertise} aria-labelledby="related-title">
-        <p className="eyebrow">Connected work</p>
-        <h2 id="related-title" className="section-title">
-          Related services
-        </h2>
-        <nav className={styles.expertiseLinks} aria-label="Related services">
+      <ContactCallout serviceId={page.id} />
+      <section className={styles.service} aria-labelledby="related-title">
+        <h2 id="related-title">Related services.</h2>
+        <nav aria-label="Related services">
           {page.relatedServiceIds.map((id) => (
-            <Link key={id} href={servicePath(id)}>
-              {servicePages.find((item) => item.id === id)!.heading}
-              <span aria-hidden="true">↗</span>
-            </Link>
+            <ServiceLink key={id} id={id} />
           ))}
-          <Link href="/services/">
-            All consulting services <span aria-hidden="true">↗</span>
-          </Link>
         </nav>
       </section>
-      <ContactCallout />
     </SiteShell>
   );
 }

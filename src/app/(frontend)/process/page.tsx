@@ -1,6 +1,8 @@
+import { Arrow } from "@/components/arrow";
 import { ProcessTimeline } from "@/components/process_timeline";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
+import { WorkExamples } from "@/components/work_examples";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -9,15 +11,13 @@ import {
   buildWebPageNode,
   PERSON_ID,
   personGraphNode,
+  PROCESS_DESCRIPTION,
+  PROCESS_TITLE,
   websiteGraphNode,
 } from "@/lib/seo";
-import { processArtifacts, processFlow } from "@/static/siteContent";
+import { processFlow } from "@/static/siteContent";
 
 import styles from "../subpage.module.css";
-
-const PROCESS_TITLE = "Technical Consulting Process | Wojciech Bajer";
-const PROCESS_DESCRIPTION =
-  "How technical consulting works: understand the context, review risks, agree on priorities and deliver a practical handoff. Explore Wojciech Bajer's process.";
 
 export const metadata = buildMetadata({
   title: PROCESS_TITLE,
@@ -75,31 +75,22 @@ export default function ProcessPage() {
   return (
     <SiteShell currentPath="/process">
       <StructuredData data={processPageJsonLd} />
-      <section className={styles.lead}>
-        <p className="eyebrow">Process / From context to action</p>
-        <h1 className={styles.title}>
-          A clear path.
-          <br />
-          <span>Useful at every step.</span>
-        </h1>
-        <p className={styles.description}>
-          Understand the situation, make the important decisions, and leave your
-          team with work it can use. Here is how we get there.
-        </p>
-      </section>
-      <ProcessTimeline detailed />
-      <section className={styles.artifacts}>
-        <p className="eyebrow">The handoff</p>
-        <h2 className="section-title">The work stays useful.</h2>
-        <div className={styles.artifactGrid}>
-          {processArtifacts.map(({ label, detail }) => (
-            <article key={label}>
-              <h3>{label}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
+      <section className={styles.processLead}>
+        <div>
+          <h1 className={styles.title}>
+            How we’ll work <span>together.</span>
+          </h1>
+          <p className={styles.description}>
+            Start with the decision you need to make. Here’s how I review a
+            system and what you can expect at each step.
+          </p>
+          <a className="text-link" href="#sample">
+            Explore examples <Arrow direction="down" />
+          </a>
         </div>
+        <ProcessTimeline detailed />
       </section>
+      <WorkExamples />
       <ContactCallout />
     </SiteShell>
   );

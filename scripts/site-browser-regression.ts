@@ -1,0 +1,408 @@
+import assert from "node:assert/strict";
+
+import {
+  base,
+  collectInteractions,
+  launchBrowser,
+  phone,
+} from "./site-browser-helpers";
+
+const routes = {
+  audits: "technical-audits",
+  architecture: "software-architecture",
+  software: "software-engineering",
+  multimedia: "multimedia-consulting",
+  ai: "ai-llm-engineering",
+  fractional: "fractional-cto",
+};
+const browser = await launchBrowser();
+try {
+  const page = await browser.newPage({ baseURL: base.href, viewport: phone });
+  page.setDefaultTimeout(5000);
+  const interactions = await collectInteractions(page);
+  const main = page.getByRole("main");
+  for (const [id, slug] of Object.entries(routes)) {
+    await page.goto(`/services/${slug}/`);
+    await main.getByRole("heading", { level: 1 }).waitFor();
+    const contacts = page.locator(
+      'header a[href^="/contact/"], main a[href^="/contact/"]',
+    );
+    const hrefs = await contacts.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")),
+    );
+    assert.ok(hrefs.length >= 3, `Header, opening and final CTA for ${id}`);
+    for (const href of hrefs) {
+      assert.equal(
+        href,
+        `/contact/?service=${id}`,
+        `Contact link from ${slug}`,
+      );
+    }
+    await main.locator('a[href^="/contact/"]').last().click();
+    await page.getByRole("combobox").waitFor();
+    assert.equal(await page.getByRole("combobox").inputValue(), id);
+    assert.deepEqual(interactions.pop(), {
+      action: "start_contact",
+      source: "service",
+      service: id,
+    });
+  }
+  console.log(
+    "PASS: header and both service CTAs preserve the selected brief on all six routes",
+  );
+
+  await page.goto("/");
+  const choices = main.getByRole("navigation", { name: "Choose a service" });
+  const review = choices.getByText("Review a system", { exact: true });
+  await review.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const reviewBox = await review.boundingBox();
+  assert.ok(
+    reviewBox && reviewBox.y < 500,
+    `Review should be in the first screen (y=${reviewBox?.y})`,
+  );
+  for (const viewport of [phone, { width: 320, height: 640 }]) {
+    await page.setViewportSize(viewport);
+    const action = await main
+      .getByRole("link", { name: "Discuss your project" })
+      .first()
+      .boundingBox();
+    assert.ok(
+      action && action.y + action.height <= viewport.height,
+      `First CTA should fit at ${viewport.width}px (bottom=${action && action.y + action.height})`,
+    );
+  }
+  await page.setViewportSize(phone);
+  await choices
+    .locator("summary")
+    .filter({ hasText: "Build a product" })
+    .click();
+  await choices.getByRole("link", { name: /AI and LLM integration/ }).click();
+  await page.waitForURL("**/services/ai-llm-engineering/");
+  assert.deepEqual(interactions.pop(), {
+    action: "home_service_select",
+    source: "home",
+    service: "ai",
+  });
+  await page.goBack();
+  await page.waitForURL("**/?service=ai#service-explorer");
+  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  const assertHomeContact = async (target: string) => {
+    const links = await page
+      .locator('a[href^="/contact/"]')
+      .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href")));
+    assert.ok(links.length >= 4);
+    assert.deepEqual(
+      [...new Set(links)],
+      [target],
+      "All home contact links agree on a service",
+    );
+  };
+  await assertHomeContact("/contact/?service=ai");
+  await page.reload();
+  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  await assertHomeContact("/contact/?service=ai");
+  await review.click();
+  await choices.getByRole("link", { name: /Technical audits/ }).waitFor();
+  await page.waitForURL((url) => !url.searchParams.has("service"));
+  await assertHomeContact("/contact/");
+  await page.goBack();
+  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  await assertHomeContact("/contact/?service=ai");
+  await choices.getByRole("link", { name: /Get technical direction/ }).click();
+  await page.waitForURL("**/services/fractional-cto/");
+  console.log(
+    "PASS: first screen, service selection, deep links, Back, reload and direct CTO route",
+  );
+
+  const article = await page.goto(
+    "/notes/jellyfin-qnap-hardware-acceleration-rockchip-rkmpp/",
+  );
+  const contents = main.getByRole("navigation", { name: "On this page" });
+  if (article?.status() === 200) {
+    await contents.locator("summary").click();
+    const firstSection = contents.getByRole("link").first();
+    await firstSection.click();
+    await page.waitForURL("**/#section-1");
+    const multimedia = main
+      .locator('article a[href="/services/multimedia-consulting/"]')
+      .first();
+    assert.ok(
+      await multimedia.evaluate((link) =>
+        [...link.getClientRects()].some((box) => box.height >= 44),
+      ),
+      "The article’s service invitation needs a full 44px touch target",
+    );
+    await multimedia.click();
+    await page.waitForURL("**/services/multimedia-consulting/");
+    assert.deepEqual(interactions.pop(), {
+      action: "article_to_service",
+      source: "article",
+      service: "multimedia",
+    });
+    console.log("PASS: note section links and the multimedia link");
+  } else {
+    assert.equal(article?.status(), 404);
+    console.log("SKIP: the Jellyfin note is not published in this CMS");
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const motion = page.getByRole("button", {
+    name: "Pause motion",
+    exact: true,
+  });
+  await motion.waitFor();
+  const animate = page.getByRole("button", {
+    name: "Animate card",
+    exact: true,
+  });
+  assert.ok(
+    await animate.isVisible(),
+    "A static card is the default even when motion is allowed",
+  );
+  assert.equal(await page.locator("canvas").count(), 0);
+  const flip = page.getByRole("button", { name: "Flip card", exact: true });
+  await flip.press("Enter");
+  assert.equal(await flip.getAttribute("aria-pressed"), "true");
+  await page
+    .getByRole("img", { name: /wojciechbajer\.com/ })
+    .evaluate((card) =>
+      Promise.all(card.getAnimations().map((animation) => animation.finished)),
+    );
+  await flip.press("Enter");
+  const portrait = page.getByRole("img", {
+    name: /independent technical consultant/i,
+  });
+  assert.match(
+    await portrait.evaluate(
+      (card) => getComputedStyle(card, "::after").backgroundImage,
+    ),
+    /reverse\.svg/,
+    "Keep the reverse visible until the front rotates into view",
+  );
+  await motion.click();
+  await page.getByText("Site motion is paused.").waitFor();
+  assert.ok(!(await animate.isVisible()));
+  await page.reload();
+  await page.getByRole("button", { name: "Resume motion" }).click();
+  await animate.waitFor();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByText("Reduced motion is on.").waitFor();
+  assert.ok(!(await animate.isVisible()));
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await animate.waitFor();
+  const blocked = await browser.newPage({
+    baseURL: base.href,
+    viewport: { width: 1440, height: 900 },
+  });
+  await blocked.goto("/");
+  const blockedAnimate = blocked.getByRole("button", { name: "Animate card" });
+  await blockedAnimate.waitFor();
+  await blocked.route("**/_next/static/chunks/**", (route) =>
+    route.request().resourceType() === "script"
+      ? route.abort()
+      : route.continue(),
+  );
+  await blockedAnimate.click();
+  await blocked
+    .getByText("Card animation is unavailable.")
+    .waitFor({ timeout: 10000 });
+  assert.equal(
+    await blocked.getByRole("button", { name: "Pause card" }).count(),
+    0,
+  );
+  await blocked.getByRole("button", { name: "Flip card" }).click();
+  await blocked.close();
+
+  const stalled = await browser.newPage({ baseURL: base.href });
+  await stalled.clock.install();
+  await stalled.goto("/");
+  const start = stalled.getByRole("button", { name: "Animate card" });
+  await start.waitFor();
+  await stalled.route("**/_next/static/chunks/**", (route) => {
+    // Leave the script pending until this isolated page is closed.
+    if (route.request().resourceType() !== "script") return route.continue();
+  });
+  await start.click();
+  await stalled.getByText("Loading card…").waitFor();
+  await stalled.clock.fastForward(15_000);
+  await stalled
+    .getByRole("button", { name: "Retry card animation" })
+    .waitFor({ timeout: 3000 });
+  await stalled.getByRole("button", { name: "Flip card" }).click();
+  await stalled.close();
+  console.log(
+    "PASS: keyboard flip, motion preference, session pause, stalled and failed 3D requests",
+  );
+
+  for (const path of [
+    "/notes/unknown-seo-test-note/",
+    "/notes/?page=invalid",
+    "/services/unknown-service/",
+    "/unknown-seo-test-page/",
+  ]) {
+    assert.equal((await page.goto(path))?.status(), 404);
+    await main.getByRole("link", { name: "Browse notes" }).waitFor();
+    assert.equal(
+      await main
+        .getByRole("link", { name: "Back to home" })
+        .getAttribute("href"),
+      "/",
+    );
+  }
+  console.log("PASS: missing pages offer routes back to Notes and home");
+
+  const html = await browser.newPage({
+    baseURL: base.href,
+    viewport: phone,
+    javaScriptEnabled: false,
+  });
+  html.setDefaultTimeout(5000);
+  await html.goto("/");
+  await html.getByRole("link", { name: "See a sample audit" }).click();
+  const example = html
+    .getByRole("article")
+    .filter({ hasText: "Illustrative example" });
+  assert.equal(
+    await example.count(),
+    1,
+    "The selected example must be visible without JS",
+  );
+  assert.ok(
+    await example.getByText("Risk register", { exact: true }).isVisible(),
+  );
+  assert.ok(await example.getByText("Priority", { exact: true }).isVisible());
+  await html
+    .getByRole("link", { name: "Architecture map", exact: true })
+    .click();
+  await example.getByRole("img", { name: /Orders and invoices/ }).waitFor();
+  await example.getByRole("link", { name: /architecture/i }).click();
+  await html.waitForURL("**/services/software-architecture/");
+  await html.goto("/process/#architecture-map");
+  await example.getByRole("heading", { name: "Architecture map" }).waitFor();
+  for (const [id, slug] of Object.entries(routes)) {
+    await html.goto(`/services/${slug}/`);
+    assert.ok(await example.isVisible(), `Sample for ${id}`);
+    assert.equal(
+      await example.getByRole("link").getAttribute("href"),
+      "#scope",
+    );
+  }
+
+  await html.goto("/process/");
+  await html.getByRole("link", { name: "Risk register", exact: true }).focus();
+  // WebKit on macOS uses Option + Tab to include links in keyboard navigation.
+  const linkTab =
+    browser.browserType().name() === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab";
+  await html.keyboard.press(linkTab);
+  assert.ok(
+    await html
+      .getByRole("link", { name: "Architecture map", exact: true })
+      .evaluate((element) => element === document.activeElement),
+    "Keyboard focus must follow the visual order of sample links",
+  );
+  const steps = html.locator("#steps");
+  assert.deepEqual(await steps.getByRole("heading").allTextContents(), [
+    "Define the question",
+    "Map the system",
+    "Agree on the changes",
+    "Hand over the work",
+  ]);
+  assert.equal(await steps.getByText("A prioritized action plan").count(), 1);
+  assert.equal(await steps.getByText("Working artifact").count(), 0);
+  console.log("PASS: four review steps describe a concrete handover");
+
+  await html.goto("/services/");
+  const catalog = html.getByRole("main");
+  for (const [name, ids] of [
+    ["Review a system", ["audits", "architecture"]],
+    ["Build a product", ["software", "multimedia", "ai"]],
+    ["Get technical direction", ["fractional"]],
+  ] as const) {
+    const group = catalog.getByRole("region", { name });
+    assert.equal(await group.count(), 1, `Group ${name}`);
+    assert.deepEqual(
+      await group
+        .getByRole("link")
+        .evaluateAll((links) => links.map((link) => link.id)),
+      ids,
+    );
+    for (const id of ids) {
+      assert.equal(
+        await group.locator(`#${id}`).getAttribute("href"),
+        `/services/${routes[id]}/`,
+      );
+    }
+  }
+  console.log(
+    "PASS: grouped catalog preserves all six legacy anchors and direct links",
+  );
+
+  for (const path of ["/", "/profile/"]) {
+    await html.goto(path);
+    const list = html.locator("#work");
+    assert.equal(
+      await list.getByRole("listitem").count(),
+      5,
+      "Start with five collaborations",
+    );
+    await list.getByText("More collaborations").click();
+    assert.equal(await list.getByRole("listitem").count(), 11);
+    assert.ok(await list.getByText("Co-founder / CTO").isVisible());
+    assert.ok(await list.getByText("QA Lead · current").isVisible());
+  }
+  assert.match(
+    await html.locator("h1").innerText(),
+    /Wojciech Bajer[\s\S]*technical consultant/i,
+  );
+  assert.ok(
+    await html
+      .getByRole("img", { name: "Wojciech Bajer", exact: true })
+      .isVisible(),
+  );
+  assert.ok(await html.locator('main a[href^="mailto:"]').first().isVisible());
+  console.log(
+    "PASS: named consultant, real photo, direct email and eleven original roles",
+  );
+
+  for (const [id, slug] of Object.entries(routes)) {
+    await html.goto(`/services/${slug}/`);
+    const scope = html.locator("#scope");
+    const exampleId = await example.getAttribute("id");
+    assert.ok(
+      await scope.locator(`a[href="/process/#${exampleId}"]`).count(),
+      `${id} links to its process example`,
+    );
+    const back = await html
+      .getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("link")
+      .boundingBox();
+    assert.ok(back && back.height >= 44, `Breadcrumb tap target for ${id}`);
+    assert.ok((await html.locator("main details summary").count()) >= 2);
+    const lastBrief = await html
+      .locator('main a[href^="/contact/"]')
+      .last()
+      .boundingBox();
+    const related = await html.locator("#related-title").boundingBox();
+    assert.ok(lastBrief && related && lastBrief.y < related.y);
+  }
+  await html.goto("/services/software-engineering/");
+  assert.ok(
+    await html
+      .locator('main a[href="/services/ai-llm-engineering/"]')
+      .first()
+      .isVisible(),
+  );
+  console.log(
+    "PASS: contextual internal links, breadcrumb target and brief after FAQ",
+  );
+  await html.close();
+  console.log(
+    "PASS: real sample links and all six examples work without JavaScript",
+  );
+} finally {
+  await browser.close();
+}

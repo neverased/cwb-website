@@ -12,6 +12,7 @@
     "test:dependencies": "tsx scripts/dependency-security-regression.ts",
     "test:seo": "tsx scripts/seo-regression.ts && tsx scripts/service-pages-regression.ts && tsx scripts/post-seo-regression.ts && tsx scripts/notes-ux-regression.ts",
     "test:seo:http": "tsx scripts/seo-http-regression.ts",
+    "test:site:browser": "tsx scripts/site-browser-regression.ts && tsx scripts/contact-browser-regression.ts",
     "test:contact": "tsx scripts/contact-antispam-regression.ts",
     "test:cms": "tsx scripts/cms-regression.ts",
     "test:cms:browser": "node scripts/cms-browser-regression.ts",

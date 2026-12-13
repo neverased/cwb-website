@@ -22,10 +22,12 @@ const logoPresentation: Record<
 };
 
 // Keep each supplied mark on its intended surface without recoloring it.
-const featured = selectedCollaborations.filter(
+const onGraphite = selectedCollaborations.filter(
   ({ surface }) => surface === "dark",
 );
-const more = selectedCollaborations.filter(({ surface }) => surface !== "dark");
+const onPanels = selectedCollaborations.filter(
+  ({ surface }) => surface !== "dark",
+);
 
 function Collaborations({
   items,
@@ -72,23 +74,7 @@ export const SelectedWork = () => (
       <h2 id="work-title">Selected collaborations.</h2>
       <p>Based in Poland. Working worldwide.</p>
     </div>
-    <Collaborations items={featured} />
-    <details>
-      <summary>
-        More collaborations
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          aria-hidden="true"
-        >
-          <path d="M4 12h16M12 4v16" />
-        </svg>
-      </summary>
-      <Collaborations items={more} />
-    </details>
+    <Collaborations items={onGraphite} />
+    <Collaborations items={onPanels} />
   </section>
 );

@@ -414,11 +414,10 @@ try {
     const list = html.locator("#work");
     assert.equal(
       await list.getByRole("listitem").count(),
-      5,
-      "Start with five collaborations",
+      11,
+      `All collaborations should be visible on ${path} without expanding a list`,
     );
-    await list.getByText("More collaborations").click();
-    assert.equal(await list.getByRole("listitem").count(), 11);
+    assert.equal(await list.getByText("More collaborations").count(), 0);
     assert.ok(await list.getByText("Co-founder / CTO").isVisible());
     assert.ok(await list.getByText("QA Lead · current").isVisible());
   }

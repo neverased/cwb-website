@@ -23,10 +23,14 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   row-gap: 1.5rem;
   list-style: none;
-  margin-block: 0.75rem 1.5rem;
 }
-.work details .logos {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+.logos + .logos {
+  margin-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+@media (min-width: 961px) {
+  .logos + .logos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 .logos li {
   text-align: center;
@@ -68,31 +72,6 @@
   max-height: 3.375rem;
   object-fit: contain;
 }
-.work details {
-  border-block: 1px solid var(--rule-soft);
-}
-.work summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding-block: 0.875rem;
-  color: var(--accent-soft);
-  list-style: none;
-}
-.work summary::-webkit-details-marker {
-  display: none;
-}
-.work summary svg {
-  transition: transform 220ms var(--ease-out);
-}
-.work details[open] svg {
-  transform: rotate(45deg);
-}
-.work summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
 .dolby {
   --logo-width: 8.1rem;
 }
@@ -127,17 +106,15 @@
   --logo-width: 9.4rem;
 }
 @media (max-width: 960px) {
-  .logos,
-  .work details .logos {
+  .logos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 600px) {
-  .logos,
-  .work details .logos {
+  .logos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .work > .logos li:last-child {
+  .logos li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
   .heading p {

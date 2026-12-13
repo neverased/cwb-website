@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 
 import {
   resolveServiceIntent,
-  serviceExplorerHref,
   serviceIntents,
   serviceSelectionUrl,
 } from "../src/lib/service_intents";
@@ -19,7 +18,9 @@ const expectedIntents = {
 } as const;
 
 for (const [serviceId, intentId] of Object.entries(expectedIntents)) {
-  const { service, intent } = resolveServiceIntent(serviceId);
+  const selected = resolveServiceIntent(serviceId);
+  assert.ok(selected);
+  const { service, intent } = selected;
   assert.equal(
     service.id,
     serviceId,
@@ -28,13 +29,14 @@ for (const [serviceId, intentId] of Object.entries(expectedIntents)) {
   assert.equal(intent.id, intentId, "Every service opens its matching need");
   assert.ok(intent.serviceIds.includes(service.id));
   assert.equal(contactHref(service.id), `/contact/?service=${serviceId}`);
+  const link = serviceSelectionUrl("https://example.com/", service.id);
   assert.equal(
-    serviceExplorerHref(service.id, true),
+    link.pathname + link.search + link.hash,
     `/?service=${serviceId}#service-explorer`,
   );
   assert.equal(
-    serviceExplorerHref(service.id, false),
-    `/services/#${serviceId}`,
+    resolveServiceIntent(link.searchParams.getAll("service"))?.service.id,
+    serviceId,
   );
 }
 
@@ -48,19 +50,22 @@ assert.equal(
   services.length,
   "No specialty is mapped twice",
 );
-assert.deepEqual(
-  serviceIntents.map(({ defaultServiceId }) => defaultServiceId),
-  ["audits", "software", "fractional"],
-);
-
-for (const value of [null, undefined, "", "unknown", "AI", "<script>"]) {
-  const { service, intent } = resolveServiceIntent(value);
+for (const value of [
+  null,
+  undefined,
+  "",
+  "unknown",
+  "AI",
+  "<script>",
+  ["ai", "audits"],
+  [],
+]) {
+  const selected = resolveServiceIntent(value);
   assert.equal(
-    service.id,
-    "audits",
-    "Missing or invalid selections use the review default",
+    contactHref(selected?.service.id),
+    "/contact/",
+    "Unclear or invalid selections must leave the contact topic open.",
   );
-  assert.equal(intent.id, "review");
 }
 
 const selection = serviceSelectionUrl(
@@ -72,10 +77,10 @@ assert.equal(selection.searchParams.get("utm_source"), "referral");
 assert.deepEqual(selection.searchParams.getAll("service"), ["ai"]);
 assert.equal(selection.hash, "#service-explorer");
 assert.equal(
-  resolveServiceIntent(selection.searchParams.get("service")).intent.id,
+  resolveServiceIntent(selection.searchParams.get("service"))?.intent.id,
   "build",
 );
 
 console.log(
-  "Service intent regressions passed: all six specialties, defaults, contact and explorer URLs.",
+  "Service intent regressions passed: all six specialties, neutral state, contact and explorer URLs.",
 );

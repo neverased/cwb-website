@@ -2,11 +2,11 @@ export const services = [
   {
     id: "multimedia",
     contactLabel: "Discuss a multimedia project",
-    label: "Multimedia",
+    label: "Multimedia systems",
     status: "signal routing",
     headline: "Turn complex media delivery into a controlled system.",
     intro:
-      "For launches, showrooms, branded experiences, and content operations where timing and quality cannot drift.",
+      "Plan the workflow and check what visitors will see and hear on launch day.",
     stages: [
       {
         label: "signal in",
@@ -33,12 +33,12 @@ export const services = [
   {
     id: "software",
     contactLabel: "Discuss a software project",
-    label: "Software",
+    label: "Software engineering",
     status: "runtime execution",
     headline:
       "Build product interfaces that stay fast, legible, and maintainable.",
     intro:
-      "Frontend systems, internal tools, and integration layers where fast delivery still needs technical discipline.",
+      "Build an interface, an internal tool or an integration your team can maintain.",
     stages: [
       {
         label: "signal in",
@@ -65,12 +65,11 @@ export const services = [
   {
     id: "architecture",
     contactLabel: "Discuss an architecture review",
-    label: "Architecture",
+    label: "Architecture reviews",
     status: "system mapping",
     headline:
       "Expose structural weak points before scale turns them into cost.",
-    intro:
-      "Architecture work is about boundaries, coupling, dependencies, and the logic that teams will build on later.",
+    intro: "See how a change will affect the rest of your system.",
     stages: [
       {
         label: "signal in",
@@ -97,12 +96,12 @@ export const services = [
   {
     id: "audits",
     contactLabel: "Discuss a technical audit",
-    label: "Audits",
+    label: "Technical audits",
     status: "diagnostic mode",
     headline:
       "Get an independent read on product, process, and technical reality.",
     intro:
-      "Audits are for companies that need signal, not ceremony: what is working, what is fragile, and what needs correction first.",
+      "I review your code and release process to help you decide what to fix first.",
     stages: [
       {
         label: "signal in",
@@ -129,12 +128,11 @@ export const services = [
   {
     id: "fractional",
     contactLabel: "Discuss technical leadership",
-    label: "Fractional lead",
+    label: "Fractional CTO",
     status: "ongoing direction",
     headline:
       "Keep senior technical direction in the room without a full-time hire.",
-    intro:
-      "A continuing engagement for companies that need decisions owned, delivery watched, and technical risk managed between builds.",
+    intro: "Get ongoing help with technical priorities, hiring and delivery.",
     stages: [
       {
         label: "signal in",
@@ -161,11 +159,11 @@ export const services = [
   {
     id: "ai",
     contactLabel: "Discuss an AI feature",
-    label: "AI / LLM",
+    label: "AI and LLM integration",
     status: "applied ai",
     headline: "Move AI features from promising demo to dependable product.",
     intro:
-      "LLM integrations, agent systems, and AI-dependent features engineered to behave predictably under real usage, cost, and quality constraints.",
+      "Test how your prototype handles real requests before customers rely on it.",
     stages: [
       {
         label: "signal in",

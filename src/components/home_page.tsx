@@ -1,97 +1,54 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import type { ReactNode } from "react";
 
 import styles from "@/app/(frontend)/page.module.css";
-import { ProcessTimeline } from "@/components/process_timeline";
 import { ProfileLanyard } from "@/components/profile_lanyard";
-import { SelectedWork } from "@/components/selected_work";
 import { ServiceExplorer } from "@/components/service_explorer";
-import { MotionReveal } from "@/components/site_motion";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
+import { resolveServiceIntent } from "@/lib/service_intents";
 
-export const HomePage = () => (
-  <SiteShell currentPath="/">
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}>
-        <MotionReveal>
-          <p className="eyebrow">Independent technical consultant</p>
-        </MotionReveal>
-        <h1 id="hero-title">
-          <span className={styles.titleLine}>
-            <MotionReveal as="span" delay={70}>
-              Clear decisions.
-            </MotionReveal>
-          </span>
-          <span className={`${styles.titleLine} ${styles.accent}`}>
-            <MotionReveal as="span" delay={140}>
-              Cleaner delivery.
-            </MotionReveal>
-          </span>
-        </h1>
-        <MotionReveal delay={180}>
-          <p className={styles.description}>
-            I’m Wojciech Bajer, an independent consultant for software,
-            architecture, multimedia and AI. I help founders, product teams and
-            agencies with technical audits, hands-on delivery and fractional
-            technical leadership.
-          </p>
-          <p className={styles.disciplines}>
-            Software. Architecture. Multimedia. Applied AI.
-          </p>
-        </MotionReveal>
-        <MotionReveal delay={240} className={styles.actions}>
-          <Link href="/contact/" className="button">
-            Talk about your project <span aria-hidden="true">↗</span>
+export function HomePage({ children }: { children: ReactNode }) {
+  // Native history updates restore the query on Back without a new server render.
+  const selection = resolveServiceIntent(useSearchParams().getAll("service"));
+  const selected = selection?.service.id;
+  return (
+    <SiteShell currentPath="/" serviceId={selected}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroCopy}>
+          <h1 id="hero-title">
+            Know what to fix. <span>Build what’s next.</span>
+          </h1>
+          <Link className={styles.bio} href="/profile/">
+            <Image
+              src="/brand/wojciech-bajer.jpg"
+              width={64}
+              height={64}
+              alt=""
+              loading="eager"
+            />
+            <span>
+              Wojciech Bajer
+              <small>Independent technical consultant</small>
+            </span>
           </Link>
-          <a href="#service-explorer" className="text-link">
-            Explore expertise <span aria-hidden="true">→</span>
-          </a>
-        </MotionReveal>
-        <MotionReveal delay={300} className={styles.signature}>
-          <span aria-hidden="true">+</span>
-          <p>
-            Independent advice.
-            <br />
-            One accountable specialist.
+          <p className={styles.description}>
+            <span>
+              I’m <Link href="/profile/">Wojciech Bajer</Link>, an independent
+              technical consultant.{" "}
+            </span>
+            I help teams assess software risks, build products and make
+            technical decisions.
           </p>
-        </MotionReveal>
-      </div>
-      <ProfileLanyard />
-    </section>
-    <SelectedWork />
-    <section className={styles.services} aria-labelledby="services-title">
-      <MotionReveal className={styles.sectionHeading}>
-        <div>
-          <p className="eyebrow">A better starting point</p>
-          <h2 id="services-title" className="section-title">
-            What needs to
-            <br />
-            <span>move forward?</span>
-          </h2>
+          <ServiceExplorer selection={selection} />
         </div>
-        <p className="section-copy">
-          Start with the challenge.
-          <br />
-          We’ll connect the right expertise.
-        </p>
-      </MotionReveal>
-      <ServiceExplorer />
-    </section>
-    <section className={styles.process} aria-labelledby="process-title">
-      <MotionReveal className={styles.sectionHeading}>
-        <div>
-          <p className="eyebrow">From context to a working system</p>
-          <h2 id="process-title" className="section-title">
-            Understand it.
-            <br />
-            Improve it. Hand it over.
-          </h2>
-        </div>
-        <Link href="/process/" className="text-link">
-          How the work happens <span aria-hidden="true">→</span>
-        </Link>
-      </MotionReveal>
-      <ProcessTimeline />
-    </section>
-    <ContactCallout />
-  </SiteShell>
-);
+        <ProfileLanyard />
+      </section>
+      {children}
+      <ContactCallout serviceId={selected} />
+    </SiteShell>
+  );
+}

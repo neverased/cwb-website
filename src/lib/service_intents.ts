@@ -4,48 +4,52 @@ type ServiceIntent = {
   id: "review" | "build" | "direction";
   label: string;
   summary: string;
-  defaultServiceId: ServiceId;
+  description: string;
   serviceIds: readonly ServiceId[];
-  signalPath: string;
 };
 
 export const serviceIntents: readonly ServiceIntent[] = [
   {
     id: "review",
+    description:
+      "Find out why releases keep slipping or how a proposed change will affect your system.",
     label: "Review a system",
-    summary: "Understand the structure. Find the risks.",
-    defaultServiceId: "audits",
+    summary: "Technical audits and architecture",
     serviceIds: ["audits", "architecture"],
-    signalPath: "M0 56H28L54 82V168H90",
   },
   {
     id: "build",
+    description:
+      "Connect two systems, prepare a live experience or evaluate a new AI feature.",
     label: "Build a product",
-    summary: "Connect the idea to a working product.",
-    defaultServiceId: "software",
+    summary: "Software, multimedia and AI",
     serviceIds: ["software", "multimedia", "ai"],
-    signalPath: "M0 168H90",
   },
   {
     id: "direction",
+    description:
+      "Bring a technical lead into recurring decisions about the product and team.",
     label: "Get technical direction",
-    summary: "Keep decisions and delivery aligned.",
-    defaultServiceId: "fractional",
+    summary: "Fractional CTO support",
     serviceIds: ["fractional"],
-    signalPath: "M0 280H28L54 254V168H90",
   },
 ];
 
-export const resolveServiceIntent = (id: string | null | undefined) => {
-  const service = findService(id) ?? findService("audits")!;
+export const serviceOrder = serviceIntents.flatMap(
+  ({ serviceIds }) => serviceIds,
+);
+
+export function resolveServiceIntent(
+  value: string | string[] | null | undefined,
+) {
+  const values = Array.isArray(value) ? value : [value];
+  const service = values.length === 1 ? findService(values[0]) : undefined;
+  if (!service) return;
   const intent = serviceIntents.find(({ serviceIds }) =>
     serviceIds.includes(service.id),
-  )!;
-  return { service, intent };
-};
-
-export const serviceExplorerHref = (id: ServiceId, interactive: boolean) =>
-  interactive ? `/?service=${id}#service-explorer` : `/services/#${id}`;
+  );
+  if (intent) return { service, intent };
+}
 
 export const serviceSelectionUrl = (currentHref: string, id: ServiceId) => {
   const url = new URL(currentHref);

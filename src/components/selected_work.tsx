@@ -22,59 +22,73 @@ const logoPresentation: Record<
 };
 
 // Keep each supplied mark on its intended surface without recoloring it.
-const logoRows = [
-  selectedCollaborations.filter(({ surface }) => surface === "dark"),
-  selectedCollaborations.filter(({ surface }) => surface !== "dark"),
-];
+const featured = selectedCollaborations.filter(
+  ({ surface }) => surface === "dark",
+);
+const more = selectedCollaborations.filter(({ surface }) => surface !== "dark");
+
+function Collaborations({
+  items,
+}: {
+  items: readonly (typeof selectedCollaborations)[number][];
+}) {
+  return (
+    <ul className={styles.logos} role="list">
+      {items.map((collaboration) => {
+        const { name, src, width, height, role, surface } = collaboration;
+        const presentation = logoPresentation[name];
+        const content = (
+          <>
+            <span className={styles.artwork} data-surface={surface}>
+              <Image
+                src={src}
+                alt=""
+                width={presentation.width ?? width}
+                height={presentation.height ?? height}
+                sizes="(max-width: 480px) 105px, 150px"
+              />
+            </span>
+            <span>{name}</span>
+            <small>{role}</small>
+          </>
+        );
+        return (
+          <li key={name} className={presentation.className}>
+            {"href" in collaboration ? (
+              <a href={collaboration.href}>{content}</a>
+            ) : (
+              <div>{content}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export const SelectedWork = () => (
   <section id="work" className={styles.work} aria-labelledby="work-title">
     <div className={styles.heading}>
-      <h2 id="work-title" className="eyebrow">
-        Selected collaborations
-      </h2>
-      <p>Across multimedia, engineering and delivery.</p>
+      <h2 id="work-title">Selected collaborations.</h2>
+      <p>Based in Poland. Working worldwide.</p>
     </div>
-    <div className={styles.logoRows}>
-      {logoRows.map((logos, index) => (
-        <ul
-          key={index === 0 ? "dark" : "light"}
-          className={`${styles.logos} ${index === 1 ? styles.lightRow : styles.darkRow}`}
-          role="list"
+    <Collaborations items={featured} />
+    <details>
+      <summary>
+        More collaborations
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
         >
-          {logos.map((collaboration) => {
-            const { name, src, width, height, role } = collaboration;
-            const presentation = logoPresentation[name];
-            const content = (
-              <>
-                <Image
-                  src={src}
-                  alt={name}
-                  width={presentation.width ?? width}
-                  height={presentation.height ?? height}
-                  sizes="(max-width: 480px) 105px, 150px"
-                />
-                <span className={styles.role}>{role}</span>
-              </>
-            );
-
-            return (
-              <li key={name} className={presentation.className}>
-                {"href" in collaboration ? (
-                  <a
-                    href={collaboration.href}
-                    className={`${styles.collaboration} ${styles.collaborationLink}`}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div className={styles.collaboration}>{content}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ))}
-    </div>
+          <path d="M4 12h16M12 4v16" />
+        </svg>
+      </summary>
+      <Collaborations items={more} />
+    </details>
   </section>
 );

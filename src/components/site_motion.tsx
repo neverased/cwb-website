@@ -2,13 +2,11 @@
 
 import {
   createContext,
-  type PointerEvent,
   type ReactNode,
   useCallback,
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 
@@ -115,111 +113,5 @@ export const MotionToggle = () => {
       </svg>
       <span>Motion</span>
     </button>
-  );
-};
-
-export const MotionReveal = ({
-  children,
-  className,
-  as: Tag = "div",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  as?: "div" | "span";
-  delay?: number;
-}) => {
-  const { enabled } = useSiteMotion();
-  const element = useRef<HTMLDivElement>(null);
-  const played = useRef(false);
-
-  useEffect(() => {
-    const node = element.current;
-    if (!node || !enabled || played.current || !node.animate) return;
-    let animation: Animation | undefined;
-    const reveal = () => {
-      played.current = true;
-      animation = node.animate(
-        [
-          { opacity: 0.25, transform: "translateY(18px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration: 600,
-          delay,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          fill: "backwards",
-        },
-      );
-    };
-    if (!("IntersectionObserver" in window)) {
-      reveal();
-      return () => animation?.cancel();
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          reveal();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      animation?.cancel();
-    };
-  }, [enabled, delay]);
-
-  return (
-    <Tag ref={element} className={className}>
-      {children}
-    </Tag>
-  );
-};
-
-export const MotionSpotlight = ({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className: string;
-}) => {
-  const { enabled } = useSiteMotion();
-  const element = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
-
-  useEffect(() => {
-    if (!enabled) {
-      element.current?.style.removeProperty("--spotlight-x");
-      element.current?.style.removeProperty("--spotlight-y");
-    }
-    return () => cancelAnimationFrame(frame.current);
-  }, [enabled]);
-
-  const track = (event: PointerEvent<HTMLDivElement>) => {
-    if (
-      !enabled ||
-      event.pointerType !== "mouse" ||
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    )
-      return;
-
-    const node = event.currentTarget;
-    const { left, top } = node.getBoundingClientRect();
-    const x = event.clientX - left;
-    const y = event.clientY - top;
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      node.style.setProperty("--spotlight-x", `${x}px`);
-      node.style.setProperty("--spotlight-y", `${y}px`);
-    });
-  };
-
-  return (
-    <div ref={element} className={className} onPointerMove={track}>
-      {children}
-    </div>
   );
 };

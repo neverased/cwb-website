@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: Args) {
   ]);
 
   return (
-    <SiteShell currentPath="/services">
+    <SiteShell currentPath="/services" serviceId={page.id}>
       <StructuredData
         data={buildJsonLdGraph([
           websiteGraphNode,

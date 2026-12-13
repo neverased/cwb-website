@@ -1,6 +1,7 @@
 export const services = [
   {
     id: "multimedia",
+    contactLabel: "Discuss a multimedia project",
     label: "Multimedia",
     status: "signal routing",
     headline: "Turn complex media delivery into a controlled system.",
@@ -31,6 +32,7 @@ export const services = [
   },
   {
     id: "software",
+    contactLabel: "Discuss a software project",
     label: "Software",
     status: "runtime execution",
     headline:
@@ -62,6 +64,7 @@ export const services = [
   },
   {
     id: "architecture",
+    contactLabel: "Discuss an architecture review",
     label: "Architecture",
     status: "system mapping",
     headline:
@@ -93,6 +96,7 @@ export const services = [
   },
   {
     id: "audits",
+    contactLabel: "Discuss a technical audit",
     label: "Audits",
     status: "diagnostic mode",
     headline:
@@ -124,6 +128,7 @@ export const services = [
   },
   {
     id: "fractional",
+    contactLabel: "Discuss technical leadership",
     label: "Fractional lead",
     status: "ongoing direction",
     headline:
@@ -155,6 +160,7 @@ export const services = [
   },
   {
     id: "ai",
+    contactLabel: "Discuss an AI feature",
     label: "AI / LLM",
     status: "applied ai",
     headline: "Move AI features from promising demo to dependable product.",

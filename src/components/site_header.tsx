@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { contactHref, type ServiceId } from "@/lib/services";
+
+import { Arrow } from "./arrow";
 import { BrandLogo } from "./brand_logo";
 import { MobileNav } from "./mobile_nav";
 import styles from "./site_header.module.css";
@@ -7,13 +10,20 @@ import { MotionToggle } from "./site_motion";
 
 const NAV_ITEMS = [
   { href: "/services/", label: "Services" },
-  { href: "/#work", label: "Collaborations" },
-  { href: "/profile/", label: "About" },
+  { href: "/#work", label: "Experience" },
+  { href: "/profile/", label: "Profile" },
   { href: "/process/", label: "Process" },
   { href: "/notes/", label: "Notes" },
 ] as const;
 
-export const SiteHeader = ({ currentPath }: { currentPath: string }) => {
+export const SiteHeader = ({
+  currentPath,
+  serviceId,
+}: {
+  currentPath: string;
+  serviceId?: ServiceId;
+}) => {
+  const contact = contactHref(serviceId);
   const links = NAV_ITEMS.map(({ href, label }) => (
     <Link
       key={href}
@@ -36,22 +46,30 @@ export const SiteHeader = ({ currentPath }: { currentPath: string }) => {
       <Link
         href="/"
         className={styles.brandLockup}
-        aria-label="Wojciech Bajer — home"
+        aria-label="Wojciech Bajer, home"
       >
         <BrandLogo compactOnMobile />
       </Link>
       <nav className={styles.desktopNav} aria-label="Primary">
         {links}
       </nav>
-      <MotionToggle />
+      <div className={styles.desktopMotion}>
+        <MotionToggle />
+      </div>
       <Link
-        href="/contact/"
+        href={contact}
         className={styles.contactLink}
         aria-current={currentPath === "/contact" ? "page" : undefined}
       >
-        Let’s talk <span aria-hidden="true">↗</span>
+        Get in touch <Arrow direction="up-right" size={19} />
       </Link>
-      <MobileNav key={currentPath}>{links}</MobileNav>
+      <MobileNav key={currentPath}>
+        <Link href={contact} className={styles.menuContact}>
+          Get in touch
+        </Link>
+        {links}
+        <MotionToggle />
+      </MobileNav>
     </header>
   );
 };

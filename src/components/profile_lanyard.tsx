@@ -1,101 +1,108 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import styles from "./profile_lanyard.module.css";
 import { useSiteMotion } from "./site_motion";
 
-// The portrait remains visible if the optional WebGL chunk cannot be loaded.
-const Lanyard = dynamic(
-  () => import("./lanyard/lanyard").catch(() => () => null),
-  { ssr: false },
-);
+type Lanyard = typeof import("./lanyard/lanyard").default;
 
 export const ProfileLanyard = () => {
-  const figureRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [cardEnabled, setCardEnabled] = useState(true);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
   const { enabled, ready: preferencesReady, reduced } = useSiteMotion();
+  const [Scene, setScene] = useState<Lanyard>();
+  const [requested, setRequested] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failure, setFailure] = useState<"error" | "timeout">();
+  // Only request the back on the first flip. Keep it painted while turning back.
+  const [side, setSide] = useState<"front" | "back">();
+  const flipped = side === "back";
+  const [wide, setWide] = useState(false);
+  const active = wide && enabled && requested && !failure;
+  const interactive = active && ready;
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setInView(true);
-        observer.disconnect();
-      }
-    });
-    if (figureRef.current) observer.observe(figureRef.current);
+    const screen = window.matchMedia("(min-width: 831px)");
+    const update = () => setWide(screen.matches);
+    update();
+    screen.addEventListener("change", update);
+    return () => screen.removeEventListener("change", update);
+  }, []);
 
+  useEffect(() => {
+    if (!active) {
+      setReady(false);
+      return;
+    }
+    if (Scene) return;
+    let cancelled = false;
+    import("./lanyard/lanyard").then(
+      (module) => {
+        if (!cancelled) setScene(() => module.default);
+      },
+      () => {
+        if (!cancelled) setFailure("error");
+      },
+    );
     return () => {
-      observer.disconnect();
+      cancelled = true;
     };
-  }, []);
+  }, [active, Scene]);
 
-  const onReady = useCallback(() => setReady(true), []);
-  const onError = useCallback(() => {
-    setReady(false);
-    setFailed(true);
-  }, []);
-  const active = inView && enabled && cardEnabled && !failed;
   useEffect(() => {
-    if (!active) setReady(false);
-  }, [active]);
+    if (!active || ready) return;
+    // A stalled chunk or texture may never trigger an error. Allow a retry.
+    const timer = window.setTimeout(() => {
+      setRequested(false);
+      setFailure("timeout");
+    }, 12_000);
+    return () => window.clearTimeout(timer);
+  }, [active, ready]);
+
+  const status = failure
+    ? "Card animation is unavailable."
+    : reduced
+      ? "Reduced motion is on."
+      : !enabled
+        ? "Site motion is paused."
+        : "";
 
   return (
-    <figure ref={figureRef} className={styles.figure}>
-      <div className={styles.heading}>
-        <span>Human in the system</span>
-        <span className={styles.marker} aria-hidden="true">
-          <Image src="/brand/mark.png" width={1179} height={355} alt="" />
-        </span>
-      </div>
+    <figure className={styles.figure}>
       <div
         className={styles.stage}
-        data-lanyard-state={active && ready ? "interactive" : "static"}
+        data-lanyard-state={interactive ? "interactive" : "static"}
       >
         <svg
           className={styles.signal}
-          viewBox="0 0 640 610"
+          viewBox="0 0 600 610"
           fill="none"
           aria-hidden="true"
         >
+          <path d="M25 400h75l128-128h115l96-96h125M2 388h89l128-128h116l95-95h140M52 376h31l128-128h114l96-96h99M68 481h72l124-124h126l58-58h144M0 469h131l124-124h126l58-58h120M35 457h88l124-124h126l58-58h105M97 125h65l70 70h58M385 433h63l59 59h84" />
           <path
-            className={styles.signalBase}
-            d="M12 85H138L215 162H555 M34 525H105L188 442H610 M413 18V90L490 168V515 M3 285H99L156 342H586"
-          />
-          <path
-            className={styles.signalTrace}
+            className={styles.trace}
             pathLength="1"
-            d="M12 85H138L215 162H555"
+            d="M25 400h75l128-128h115l96-96h125M385 433h63l59 59h84"
           />
-          <path
-            className={styles.signalTrace}
-            pathLength="1"
-            d="M610 442H188L105 525H34"
-          />
-          <circle cx="555" cy="162" r="3" />
-          <circle cx="34" cy="525" r="3" />
+          <circle cx="25" cy="400" r="3" />
+          <circle cx="564" cy="176" r="3" />
+          <circle cx="591" cy="492" r="3" />
         </svg>
-        <div className={styles.fallback} hidden={active && ready}>
-          <div className={styles.strap} aria-hidden="true" />
-          <div className={styles.clip} aria-hidden="true" />
-          <Image
+        <div className={styles.hanger} hidden={interactive}>
+          <div
             className={styles.card}
-            src="/lanyard/wojciech-bajer.svg"
-            alt="Wojciech Bajer, independent technical consultant"
-            width={720}
-            height={1012}
-            loading="eager"
+            data-side={side}
+            role="img"
+            aria-label={
+              flipped
+                ? "Consulting Wojciech Bajer, wojciechbajer.com"
+                : "Wojciech Bajer, independent technical consultant"
+            }
           />
         </div>
-        {active && (
-          <div className={styles.scene} data-ready={ready}>
-            <Lanyard
+        {active && Scene && (
+          <div className={styles.scene} inert={!ready} data-ready={ready}>
+            <Scene
               frontImage="/lanyard/wojciech-bajer.svg"
               backImage="/lanyard/reverse.svg"
               strapImage="/lanyard/strap.svg"
@@ -109,49 +116,62 @@ export const ProfileLanyard = () => {
               damping={0.7}
               breeze={0}
               intro
-              onReady={onReady}
-              onError={onError}
+              onReady={() => setReady(true)}
+              onError={() => setFailure("error")}
             />
           </div>
         )}
       </div>
       <figcaption className={styles.caption}>
-        <div>
-          <p className={styles.hint}>
-            {active && ready
-              ? "Drag to move · Click to flip"
-              : "Your independent technical partner"}
-          </p>
-          <Link href="/profile/" className={styles.profileLink}>
-            More about me <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        {preferencesReady && !failed && (
-          <button
-            className={styles.motionButton}
-            type="button"
-            onClick={() => {
-              setReady(false);
-              setCardEnabled((value) => !value);
-            }}
-            disabled={!enabled}
-            title={
-              !enabled
-                ? reduced
-                  ? "Reduced motion follows your device setting"
-                  : "Enable site motion to animate the card"
-                : undefined
-            }
-            aria-label={
-              !enabled
-                ? "Card animation disabled"
-                : cardEnabled
-                  ? "Pause card animation"
-                  : "Enable card animation"
-            }
-          >
-            {!enabled ? "Static" : cardEnabled ? "Pause" : "Animate"}
-          </button>
+        {preferencesReady && (
+          <>
+            {interactive ? (
+              <span>Drag to move · Click to flip</span>
+            ) : (
+              <button
+                type="button"
+                className={styles.flip}
+                aria-pressed={flipped}
+                onClick={() => setSide(flipped ? "front" : "back")}
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  aria-hidden="true"
+                >
+                  <path d="M4 3v6h6M4 9a8 8 0 1 1 0 6" />
+                </svg>
+                Flip card
+              </button>
+            )}
+            <span role="status">{status}</span>
+            {enabled && failure !== "error" && (
+              <button
+                type="button"
+                className={styles.animate}
+                aria-live="polite"
+                aria-disabled={active && !ready}
+                onClick={() => {
+                  if (active && !ready) return;
+                  if (flipped) setSide("front");
+                  setFailure(undefined);
+                  setRequested(!requested);
+                }}
+              >
+                {interactive
+                  ? "Pause card"
+                  : active
+                    ? "Loading card…"
+                    : failure === "timeout"
+                      ? "Retry card animation"
+                      : "Animate card"}
+              </button>
+            )}
+          </>
         )}
       </figcaption>
     </figure>

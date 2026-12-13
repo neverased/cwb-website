@@ -1,200 +1,165 @@
 .figure {
-  min-width: 0;
   position: relative;
-}
-.heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--text-subtle);
-  font:
-    0.6875rem/1.5 var(--font-mono),
-    monospace;
-  padding-bottom: 0.75rem;
-}
-.marker {
-  display: inline-flex;
-  align-items: center;
-}
-.marker img {
-  display: block;
-  width: 3.375rem;
-  height: auto;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-self: start;
+  height: clamp(36.5rem, 52vw, 52rem);
+  padding-bottom: 1.75rem;
 }
 .stage {
   position: relative;
-  height: clamp(29rem, 40vw, 35rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   isolation: isolate;
-}
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: 1rem 0;
-  z-index: -2;
-  background-image: radial-gradient(var(--border-brand) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.45;
-  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
 }
 .signal {
   position: absolute;
   width: 100%;
-  height: 100%;
-  inset: 0;
+  top: 50%;
+  transform: translateY(-45%);
   z-index: -1;
-  pointer-events: none;
+  stroke: var(--trace-line);
 }
-.signal path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 1;
-}
-.signalBase {
-  stroke: var(--border-brand);
-}
-.signalTrace {
+.trace {
   stroke: var(--accent-soft);
   stroke-dasharray: 1;
-  opacity: 0.55;
 }
 .signal circle {
+  stroke: none;
   fill: var(--accent-soft);
-  opacity: 0.65;
 }
-:global([data-site-motion="enabled"]) .signalTrace {
+:global([data-site-motion="enabled"]) .trace {
   animation: signal-in 1000ms var(--ease-out) both;
-}
-:global([data-site-motion="enabled"]) .signalTrace:nth-of-type(3) {
-  animation-delay: 200ms;
 }
 @keyframes signal-in {
   from {
     stroke-dashoffset: 1;
-    opacity: 0;
   }
   to {
     stroke-dashoffset: 0;
-    opacity: 0.55;
   }
 }
-.scene,
-.fallback {
+.hanger {
+  position: relative;
+  width: min(56%, 19.5rem);
+  margin: 15% 0 0 3%;
+  transform: rotate(6deg);
+  perspective: 1200px;
+}
+.hanger::before,
+.hanger::after {
+  content: "";
+  position: absolute;
+}
+.hanger::before {
+  /* The strap rotates around its left edge and connects to the 26px clip. */
+  width: max(100%, 32rem);
+  height: 34px;
+  bottom: calc(100% + 15px);
+  left: 50%;
+  transform-origin: 0 50%;
+  transform: rotate(-90deg);
+}
+.hanger::after {
+  box-sizing: border-box;
+  width: 26px;
+  height: 44px;
+  border: 5px solid var(--text-muted);
+  top: -35px;
+  left: calc(50% - 13px);
+  border-radius: 8px 8px 14px 14px;
+  background: linear-gradient(var(--text-muted), var(--text-muted)) center 7px /
+    22px 4px no-repeat;
+}
+.card {
+  aspect-ratio: 720 / 1012;
+  position: relative;
+  transform-style: preserve-3d;
+  border-radius: 0.9375rem;
+  box-shadow: 0 25px 42px -17px #000b;
+  transition: transform 620ms var(--ease-out);
+}
+.card::before,
+.card::after {
+  content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  outline: 1px solid var(--rule-strong);
+}
+.card::after,
+.card[data-side="back"] {
+  transform: rotateY(180deg);
+}
+
+/* Phones use the small portrait in the byline. Keep both textures off the initial mobile request. */
+@media (min-width: 831px) {
+  .hanger::before {
+    background: url("/lanyard/strap.svg") left center / auto 100%;
+  }
+  .card::before {
+    background: var(--surface-panel) url("/lanyard/wojciech-bajer.svg") center /
+      cover;
+  }
+  .card[data-side]::after {
+    background: var(--surface-panel) url("/lanyard/reverse.svg") center / cover;
+  }
 }
 .scene {
+  position: absolute;
+  inset: 0;
   opacity: 0;
-  transition: opacity 250ms var(--ease-out);
 }
 .scene[data-ready="true"] {
   opacity: 1;
 }
-.fallback {
+.caption {
   display: flex;
+  justify-content: center;
   align-items: center;
-  flex-direction: column;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
-.fallback[hidden] {
+.caption span:empty {
   display: none;
 }
-.strap {
-  position: relative;
-  overflow: hidden;
-  width: 2.25rem;
-  height: 15%;
-  background: var(--surface-ink);
-  border-inline: 2px solid var(--rule-strong);
-}
-.strap::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 100%;
-  width: 15rem;
-  height: 2.25rem;
-  transform: rotate(90deg);
-  transform-origin: top left;
-  background: url("/lanyard/strap.svg") left center / auto 100%;
-}
-.clip {
-  width: 1.55rem;
-  height: 1.3rem;
-  flex-shrink: 0;
-  border: 4px solid var(--text-muted);
-  border-top-width: 8px;
-  border-radius: 0.15rem 0.15rem 0.65rem 0.65rem;
-  margin-bottom: -0.25rem;
-  z-index: 1;
-}
-.card {
-  width: auto;
-  height: 70%;
-  max-width: 80%;
-  border-radius: 0.9rem;
-  border: 1px solid var(--rule-strong);
-  box-shadow: 0 22px 35px -18px #0009;
-  object-fit: contain;
-}
-.caption {
-  padding-top: 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.hint {
-  font:
-    0.6875rem/1.6 var(--font-mono),
-    monospace;
-  color: var(--text-subtle);
-}
-.profileLink {
+.caption button {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  min-height: 44px;
-  font-size: 0.875rem;
-}
-.profileLink span {
-  color: var(--accent-soft);
-  transition: transform 240ms var(--ease-out);
-}
-.profileLink:hover {
-  color: var(--accent-soft);
-}
-.profileLink:hover span {
-  transform: translate(3px, -3px);
-}
-.motionButton {
+  gap: 0.625rem;
   background: transparent;
-  border: 1px solid var(--rule-soft);
-  border-radius: 0.2rem;
-  min-width: 4.5rem;
+  border: none;
   min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  color: var(--text-muted);
-  font:
-    0.6875rem/1.5 var(--font-mono),
-    monospace;
 }
-.motionButton:hover:not(:disabled) {
-  border-color: var(--rule-strong);
+.flip::after {
+  content: "";
+  position: absolute;
+  inset: 16% 16% 15%;
+}
+.caption button:hover,
+.animate {
   color: var(--accent-soft);
+  text-underline-offset: 0.35em;
 }
-.motionButton:disabled {
-  cursor: default;
+.caption button:hover {
+  text-decoration: underline;
 }
-@media (max-width: 900px) {
+.animate[aria-disabled="true"] {
+  cursor: progress;
+}
+@media (max-width: 1050px) {
+  .hanger {
+    width: 65%;
+  }
+}
+@media (max-width: 830px) {
   .figure {
-    width: min(100%, 32rem);
-    margin-inline: auto;
-  }
-  .stage {
-    height: 28rem;
-  }
-}
-@media (max-width: 480px) {
-  .stage {
-    height: 21.25rem;
+    display: none;
   }
 }

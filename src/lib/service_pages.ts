@@ -1,15 +1,6 @@
-import type { ServiceId } from "@/lib/services";
+import { type ServiceId, serviceSlugs } from "@/lib/services";
 
-const serviceSlugs = {
-  multimedia: "multimedia-consulting",
-  software: "software-engineering",
-  architecture: "software-architecture",
-  audits: "technical-audits",
-  fractional: "fractional-cto",
-  ai: "ai-llm-engineering",
-} as const satisfies Record<ServiceId, string>;
-
-export const servicePath = (id: ServiceId) => `/services/${serviceSlugs[id]}/`;
+export { servicePath } from "@/lib/services";
 
 type ServicePage = {
   id: ServiceId;

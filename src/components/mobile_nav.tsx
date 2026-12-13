@@ -45,8 +45,19 @@ export const MobileNav = ({ children }: { children: ReactNode }) => {
           menu.current.open = false;
       }}
     >
-      <summary ref={trigger}>
-        Menu <span aria-hidden="true">+</span>
+      <summary ref={trigger} aria-label="Menu">
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        >
+          <path d="M3 8h18" />
+          <path d="M3 16h18" />
+        </svg>
       </summary>
       <nav aria-label="Mobile">{children}</nav>
     </details>

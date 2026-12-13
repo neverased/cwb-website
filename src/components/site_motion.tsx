@@ -12,6 +12,8 @@ import {
   useState,
 } from "react";
 
+import { reportSiteLink } from "@/lib/site_interactions";
+
 const STORAGE_KEY = "cwb-motion-paused";
 const MotionContext = createContext({
   enabled: false,
@@ -71,6 +73,7 @@ export const SiteMotion = ({
     <MotionContext value={value}>
       <div
         className={className}
+        onClickCapture={(event) => reportSiteLink(event.target)}
         data-site-motion={enabled ? "enabled" : "paused"}
       >
         {children}
@@ -81,23 +84,20 @@ export const SiteMotion = ({
 
 export const MotionToggle = () => {
   const { enabled, ready, reduced, toggle } = useSiteMotion();
+  const label = reduced
+    ? "Motion limited by your device setting"
+    : enabled
+      ? "Pause motion"
+      : "Resume motion";
+
   return (
     <button
       className="motion-toggle"
       type="button"
       hidden={!ready}
       disabled={reduced}
-      aria-label={
-        reduced ? "Motion limited by your device setting" : "Pause motion"
-      }
-      aria-pressed={!enabled}
-      title={
-        reduced
-          ? "Reduced motion follows your device setting"
-          : enabled
-            ? "Pause animations"
-            : "Resume animations"
-      }
+      aria-label={label}
+      title={label}
       onClick={toggle}
     >
       <svg

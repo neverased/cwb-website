@@ -14,10 +14,15 @@ node scripts/prepare-brand-assets.mjs
 node scripts/prepare-brand-icons.mjs
 ```
 
-The shared `BrandLogo` component chooses the compact mark for mobile headers
+The shared `BrandLogo` component chooses the compact mark for mobile headers and footers
 and the positive full logo for printing. Metadata images and PDFs embed local
 artwork, without depending on a running web server.
 
 The lanyard SVGs embed these PNGs as data URLs to work as standalone WebGL
 textures. If the source artwork changes, update the embedded copies as well.
 Keep the authentic portrait intact.
+
+`wojciech-bajer.jpg` is the original 1362 × 1362 portrait embedded in
+`public/lanyard/wojciech-bajer.svg`. The byline, profile, article author and
+Person metadata use this separate file so a phone can load a small portrait
+without downloading the card textures. The logo scripts do not generate it.

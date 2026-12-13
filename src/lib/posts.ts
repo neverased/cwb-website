@@ -13,7 +13,13 @@ export const getPublishedPosts = cache(async (page = 1) => {
     limit: 12,
     page,
     depth: 1,
-    select: { title: true, slug: true, excerpt: true, publishedAt: true },
+    select: {
+      title: true,
+      slug: true,
+      excerpt: true,
+      publishedAt: true,
+      coverImage: true,
+    },
   });
 });
 
@@ -47,6 +53,7 @@ export async function getPostSitemapEntries() {
 }
 
 export const formatPostDate = (date: string) =>
-  new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(date),
-  );
+  new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(date));

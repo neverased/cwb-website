@@ -5,6 +5,25 @@ import { getPostImageSchema, getPostSocialImage } from "../src/lib/post_seo";
 import type { Media } from "../src/payload-types";
 
 const post = { title: "A technical note", slug: "a-technical-note" };
+const jellyfin = {
+  title: "Jellyfin on QNAP",
+  slug: "jellyfin-qnap-hardware-acceleration-rockchip-rkmpp",
+};
+
+test("the published Jellyfin note uses its H.264 diagram when the author supplied no cover", () => {
+  const image = getPostSocialImage(jellyfin);
+  assert.equal(image.url, "https://wojciechbajer.com/og/notes-jellyfin.png");
+  assert.equal(image.width, 1200);
+  assert.equal(image.height, 630);
+  assert.match(image.alt, /H\.264.*RKMPP.*RGA.*RKMPP/);
+  assert.equal(getPostImageSchema(jellyfin).url, image.url);
+  assert.equal(getPostImageSchema(jellyfin).caption, image.alt);
+  const other = { ...jellyfin, slug: jellyfin.slug + "-follow-up" };
+  assert.equal(
+    getPostSocialImage(other).url,
+    `https://wojciechbajer.com/notes/${other.slug}/opengraph-image/`,
+  );
+});
 
 test("coverless articles use their own image in metadata and structured data", () => {
   const image = getPostSocialImage(post);
@@ -39,6 +58,7 @@ test("an uploaded cover takes priority and keeps its actual dimensions", () => {
   };
   const withCover = { ...post, coverImage };
   const image = getPostSocialImage(withCover);
+  assert.deepEqual(getPostSocialImage({ ...jellyfin, coverImage }), image);
   assert.deepEqual(image, {
     url: "https://wojciechbajer.com/api/cms/media/file/architecture.webp",
     alt: coverImage.alt,

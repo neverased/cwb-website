@@ -259,24 +259,15 @@ export const processArtifacts = [
 export const noteQueue = [
   {
     service: "architecture",
-    status: "Topic",
-    title: "Architecture reviews before scale gets expensive",
-    summary:
-      "How I assess product structure, coupling, delivery risk, and where teams usually hide technical debt.",
+    title: "What could break when we scale?",
   },
   {
     service: "multimedia",
-    status: "Topic",
-    title: "What multimedia work teaches about software delivery",
-    summary:
-      "Signal flow, timing, and production discipline translate surprisingly well to digital product execution.",
+    title: "How do we check every screen before launch?",
   },
   {
     service: "audits",
-    status: "Topic",
-    title: "Audit patterns that reveal product confusion early",
-    summary:
-      "The recurring technical and organizational indicators I look for when a company feels busy but not aligned.",
+    title: "Why do releases keep slipping?",
   },
 ] as const;
 

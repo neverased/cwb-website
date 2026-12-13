@@ -1,7 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 
 import { getBrandImage } from "@/lib/brand_image";
+import { jellyfinNote } from "@/lib/jellyfin_note";
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE } from "@/lib/og";
 import { getPublishedPost } from "@/lib/posts";
 import { PERSON_NAME } from "@/lib/seo";
@@ -18,6 +22,16 @@ export default async function OpenGraphImage({
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) notFound();
+
+  const cover = typeof post.coverImage === "object" ? post.coverImage : null;
+  if (post.slug === jellyfinNote.slug && !cover?.url) {
+    const diagram = await readFile(
+      join(process.cwd(), "public", jellyfinNote.imagePath),
+    );
+    return new Response(new Uint8Array(diagram), {
+      headers: { "Content-Type": contentType },
+    });
+  }
   const logo = await getBrandImage("logo-on-dark");
 
   const titleSize =

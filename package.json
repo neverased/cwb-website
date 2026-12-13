@@ -10,7 +10,7 @@
     "test": "pnpm test:contact && pnpm test:seo && pnpm test:services && pnpm test:standalone",
     "test:standalone": "node --test scripts/standalone-dependencies-regression.mjs",
     "test:dependencies": "tsx scripts/dependency-security-regression.ts",
-    "test:seo": "tsx scripts/seo-regression.ts && tsx scripts/service-pages-regression.ts && tsx scripts/post-seo-regression.ts",
+    "test:seo": "tsx scripts/seo-regression.ts && tsx scripts/service-pages-regression.ts && tsx scripts/post-seo-regression.ts && tsx scripts/notes-ux-regression.ts",
     "test:seo:http": "tsx scripts/seo-http-regression.ts",
     "test:contact": "tsx scripts/contact-antispam-regression.ts",
     "test:cms": "tsx scripts/cms-regression.ts",

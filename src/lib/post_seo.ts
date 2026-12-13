@@ -1,5 +1,6 @@
 import type { Post } from "@/payload-types";
 
+import { jellyfinNote } from "./jellyfin_note";
 import { absoluteUrl, openGraphImagePath } from "./seo";
 
 export const getPostSocialImage = (
@@ -13,6 +14,15 @@ export const getPostSocialImage = (
       alt: cover.alt || post.title,
       ...(cover.width ? { width: cover.width } : {}),
       ...(cover.height ? { height: cover.height } : {}),
+    };
+  }
+
+  if (post.slug === jellyfinNote.slug) {
+    return {
+      url: absoluteUrl(jellyfinNote.imagePath),
+      alt: jellyfinNote.imageAlt,
+      width: 1200,
+      height: 630,
     };
   }
 

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Arrow } from "@/components/arrow";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
-import { formatPostDate, getPublishedPosts } from "@/lib/posts";
+import { jellyfinNote } from "@/lib/jellyfin_note";
+import { getPublishedPosts } from "@/lib/posts";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -14,16 +16,16 @@ import {
   personGraphNode,
   websiteGraphNode,
 } from "@/lib/seo";
-import { contactHref } from "@/lib/services";
+import { servicePath } from "@/lib/service_pages";
+import { findService } from "@/lib/services";
 import { noteQueue } from "@/static/siteContent";
 
-import styles from "../subpage.module.css";
+import { NoteIntro } from "./note_intro";
+import styles from "./notes.module.css";
 
 export const dynamic = "force-dynamic";
 
-const NOTES_TITLE = "Software & Architecture Notes | Wojciech Bajer";
-const NOTES_DESCRIPTION =
-  "Notes on architecture, multimedia systems, software delivery, and independent technical reviews.";
+const NOTES_TITLE = "Software & Multimedia Engineering Notes | Wojciech Bajer";
 
 type Args = {
   searchParams: Promise<{ page?: string | string[] }>;
@@ -41,16 +43,21 @@ async function getListing(searchParams: Args["searchParams"]) {
     page === 1
       ? NOTES_TITLE
       : `Technical Notes — Page ${page} | Wojciech Bajer`;
-  return { page, posts, path, title };
+  const description =
+    posts.totalDocs === 1 && posts.docs[0]?.slug === jellyfinNote.slug
+      ? "Read how I checked hardware transcoding on a QNAP NAS, which tests I ran and what still needs to be verified on a playback device."
+      : "I write about software and multimedia systems, the tests I run and what those tests can prove.";
+  return { page, posts, path, title, description };
 }
 
 export async function generateMetadata({ searchParams }: Args) {
-  const { path, title } = await getListing(searchParams);
-  return buildMetadata({ title, description: NOTES_DESCRIPTION, path });
+  const { path, title, description } = await getListing(searchParams);
+  return buildMetadata({ title, description, path });
 }
 
 export default async function NotesPage({ searchParams }: Args) {
-  const { page, posts, path, title } = await getListing(searchParams);
+  const { page, posts, path, title, description } =
+    await getListing(searchParams);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Notes", path: "/notes/" },
@@ -78,7 +85,7 @@ export default async function NotesPage({ searchParams }: Args) {
     buildWebPageNode({
       type: "CollectionPage",
       name: title,
-      description: NOTES_DESCRIPTION,
+      description,
       path,
       breadcrumbId: breadcrumbJsonLd["@id"],
       about: [{ "@id": PERSON_ID }],
@@ -89,49 +96,28 @@ export default async function NotesPage({ searchParams }: Args) {
   return (
     <SiteShell currentPath="/notes">
       <StructuredData data={notesPageJsonLd} />
-      <section className={styles.lead}>
-        <p className="eyebrow">Notes / From the work</p>
-        <h1 className={styles.title}>
-          Ideas, observations
-          <br />
-          <span>and useful questions.</span>
+      <header className={styles.lead}>
+        <h1>
+          Technical <span>notes.</span>
         </h1>
-        <p className={styles.description}>
-          Writing on architecture, multimedia, and the decisions behind better
-          software.
-        </p>
-      </section>
-      <section aria-label="Published notes" className={styles.topicList}>
+        <p>What I tested, what worked and which questions are still open.</p>
+      </header>
+      <section aria-label="Published notes">
         {posts.docs.length ? (
           posts.docs.map((post, index) => (
             <article key={post.id}>
-              <span className={styles.stepNumber}>
-                {String((page - 1) * 12 + index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                {post.publishedAt && (
-                  <time dateTime={post.publishedAt} className="eyebrow">
-                    {formatPostDate(post.publishedAt)}
-                  </time>
-                )}
-                <h2>
-                  <Link href={`/notes/${post.slug}/`}>{post.title}</Link>
-                </h2>
-                <p>{post.excerpt}</p>
-                <Link className="text-link" href={`/notes/${post.slug}/`}>
-                  Read note<span className="sr-only">: {post.title}</span>{" "}
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
+              <NoteIntro
+                post={post}
+                preview
+                number={(page - 1) * posts.limit + index + 1}
+              />
             </article>
           ))
         ) : (
-          <p>
-            No notes published yet. Below are some questions worth exploring.
-          </p>
+          <p className={styles.empty}>No notes published yet.</p>
         )}
         {posts.totalPages > 1 && (
-          <nav className={styles.jumpLinks} aria-label="Notes pagination">
+          <nav className={styles.pagination} aria-label="Notes pagination">
             {posts.hasPrevPage && (
               <Link href={page === 2 ? "/notes/" : `/notes/?page=${page - 1}`}>
                 ← Newer notes
@@ -146,21 +132,24 @@ export default async function NotesPage({ searchParams }: Args) {
           </nav>
         )}
       </section>
-      <p className="eyebrow">Questions worth exploring</p>
-      <div className={styles.topicList}>
-        {noteQueue.map(({ title, summary, service }, index) => (
-          <article key={title}>
-            <span className={styles.stepNumber}>0{index + 1}</span>
-            <div>
-              <h2>{title}</h2>
-              <p>{summary}</p>
-              <Link className="text-link" href={contactHref(service)}>
-                Discuss this topic <span aria-hidden="true">↗</span>
+      <section className={styles.questions} aria-labelledby="questions-title">
+        <h2 id="questions-title">
+          Questions I can <span>help with.</span>
+        </h2>
+        <ul>
+          {noteQueue.map(({ title, service }) => (
+            <li key={service}>
+              <Link href={servicePath(service)}>
+                <span>
+                  {title}
+                  <small>{findService(service)?.label}</small>
+                </span>
+                <Arrow />
               </Link>
-            </div>
-          </article>
-        ))}
-      </div>
+            </li>
+          ))}
+        </ul>
+      </section>
       <ContactCallout />
     </SiteShell>
   );

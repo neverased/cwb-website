@@ -4,11 +4,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Arrow } from "@/components/arrow";
 import { PostContent } from "@/components/post_content";
 import { ContactCallout, SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
+import { jellyfinNote } from "@/lib/jellyfin_note";
 import { getPostImageSchema, getPostSocialImage } from "@/lib/post_seo";
-import { formatPostDate, getPublishedPost } from "@/lib/posts";
+import { getPublishedPost } from "@/lib/posts";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -22,6 +24,7 @@ import {
   websiteGraphNode,
 } from "@/lib/seo";
 
+import { NoteIntro } from "../note_intro";
 import styles from "./post.module.css";
 
 export const dynamic = "force-dynamic";
@@ -33,16 +36,19 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const post = await getPublishedPost(slug);
   if (!post) notFound();
   const images = [getPostSocialImage(post)];
+  const jellyfin = post.slug === jellyfinNote.slug;
+  const title = jellyfin ? jellyfinNote.title : post.title;
+  const description = jellyfin ? jellyfinNote.description : post.excerpt;
   return {
-    title: `${post.title} | ${PERSON_NAME}`,
-    description: post.excerpt,
+    title: jellyfin ? title : `${title} | ${PERSON_NAME}`,
+    description,
     robots: PUBLIC_ROBOTS,
     authors: [{ name: PERSON_NAME, url: absoluteUrl("/profile/") }],
     alternates: { canonical: absoluteUrl(`/notes/${post.slug}/`) },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       url: absoluteUrl(`/notes/${post.slug}/`),
       siteName: SITE_NAME,
       locale: "en_US",
@@ -53,8 +59,8 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       images,
     },
   };
@@ -64,7 +70,8 @@ export default async function PostPage({ params }: Args) {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) notFound();
-  const cover = typeof post.coverImage === "object" ? post.coverImage : null;
+  const serviceId =
+    post.slug === jellyfinNote.slug ? jellyfinNote.service : undefined;
   const image = getPostImageSchema(post);
   const path = `/notes/${post.slug}/`;
   const breadcrumb = buildBreadcrumbJsonLd([
@@ -73,7 +80,7 @@ export default async function PostPage({ params }: Args) {
     { name: post.title, path },
   ]);
   return (
-    <SiteShell currentPath="/notes">
+    <SiteShell currentPath="/notes" serviceId={serviceId}>
       <StructuredData
         data={buildJsonLdGraph([
           websiteGraphNode,
@@ -109,39 +116,19 @@ export default async function PostPage({ params }: Args) {
           },
         ])}
       />
-      <article className={styles.post}>
+      <article className={styles.post} id="note-top" tabIndex={-1}>
         <Link className="text-link" href="/notes/">
-          ← All notes
+          <Arrow direction="left" size={17} /> Technical notes
         </Link>
-        <header className={styles.header}>
-          <p className="eyebrow">
-            By{" "}
-            <Link href="/profile/" rel="author">
-              {PERSON_NAME}
-            </Link>
-          </p>
-          {post.publishedAt && (
-            <time className="eyebrow" dateTime={post.publishedAt}>
-              {formatPostDate(post.publishedAt)}
-            </time>
-          )}
-          <h1>{post.title}</h1>
-          <p>{post.excerpt}</p>
-        </header>
-        {cover?.url && (
-          <img
-            className={styles.cover}
-            src={cover.url}
-            alt={cover.alt}
-            width={cover.width || undefined}
-            height={cover.height || undefined}
-          />
-        )}
+        <NoteIntro post={post} />
         <div className={styles.content}>
-          <PostContent content={post.content} />
+          <PostContent content={post.content} slug={post.slug} />
         </div>
+        <a className="text-link" href="#note-top">
+          <Arrow direction="left" size={17} /> Back to the top
+        </a>
       </article>
-      <ContactCallout />
+      <ContactCallout serviceId={serviceId} />
     </SiteShell>
   );
 }

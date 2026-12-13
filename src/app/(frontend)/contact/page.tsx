@@ -1,4 +1,8 @@
-import { ContactPanel } from "@/components/contact_panel";
+import Link from "next/link";
+
+import { Arrow } from "@/components/arrow";
+import { ContactPanel, DirectEmail } from "@/components/contact_panel";
+import styles from "@/components/contact_panel.module.css";
 import { CredibilityPanel } from "@/components/credibility_panel";
 import { SiteShell } from "@/components/site_shell";
 import { StructuredData } from "@/components/structured_data";
@@ -8,17 +12,16 @@ import {
   buildJsonLdGraph,
   buildMetadata,
   buildWebPageNode,
+  CONTACT_DESCRIPTION,
+  CONTACT_TITLE,
   PERSON_ID,
   personGraphNode,
   websiteGraphNode,
 } from "@/lib/seo";
-import { findService } from "@/lib/services";
+import { resolveServiceIntent } from "@/lib/service_intents";
+import { servicePath } from "@/lib/service_pages";
 
-import styles from "../subpage.module.css";
-
-const CONTACT_TITLE = "Contact Wojciech Bajer | Discuss Your Technical Project";
-const CONTACT_DESCRIPTION =
-  "Direct contact page for consulting, multimedia systems work, software delivery, architecture reviews, and independent audits.";
+import subpage from "../subpage.module.css";
 
 export const metadata = buildMetadata({
   title: CONTACT_TITLE,
@@ -64,28 +67,34 @@ export default async function ContactPage({
   searchParams: Promise<{ service?: string | string[] }>;
 }) {
   const query = await searchParams;
-  const service = findService(
-    typeof query.service === "string" ? query.service : undefined,
-  );
+  const service = resolveServiceIntent(query.service)?.service;
   return (
-    <SiteShell currentPath="/contact">
+    <SiteShell currentPath="/contact" serviceId={service?.id}>
       <StructuredData data={contactPageJsonLd} />
-      <section className={styles.contactLead}>
-        <p className="eyebrow">Contact / Start a conversation</p>
-        <h1 className={styles.title}>
-          What are you
-          <br className={styles.mobileBreak} /> <span>working on?</span>
-        </h1>
-        <p className={styles.description}>
-          Tell me what is blocked, what needs to change, or what you want to
-          build.
-        </p>
+      <section id="contact" className={styles.contactGrid}>
+        <div className={styles.direct}>
+          <Link
+            className="text-link"
+            href={service ? servicePath(service.id) : "/"}
+          >
+            <Arrow direction="left" size={18} />
+            {service?.label ?? "Home"}
+          </Link>
+          <h1>
+            Tell me about <span>your project.</span>
+          </h1>
+          <p>
+            What do you want to change? A few lines are enough. I’ll reply by
+            email.
+          </p>
+          <DirectEmail />
+        </div>
+        <ContactPanel
+          key={service?.id ?? "general"}
+          initialService={service?.id}
+        />
       </section>
-      <ContactPanel
-        key={service?.id ?? "general"}
-        initialService={service?.id}
-      />
-      <div className={styles.contactCredibility}>
+      <div className={subpage.contactCredibility}>
         <CredibilityPanel />
       </div>
     </SiteShell>

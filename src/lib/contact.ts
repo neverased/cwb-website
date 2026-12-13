@@ -14,8 +14,8 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { domainToASCII } from "node:url";
 
+import { isEmailValid } from "./contact_email";
 import {
   checkContactFile,
   contactStorageDir,
@@ -504,20 +504,6 @@ const logQuarantine = async (
   });
 
 const uniqueReasons = (reasons: string[]) => Array.from(new Set(reasons));
-
-const isEmailValid = (email: string) => {
-  const [local, domain, extra] = email.split("@");
-  if (!local || !domain || extra !== undefined || Buffer.byteLength(local) > 64)
-    return false;
-  const atom = /^[\p{L}\p{M}\p{N}!#$%&'*+/=?^_`{|}~-]+$/u;
-  if (!local.split(".").every((part) => atom.test(part))) return false;
-  if (!domain.includes(".") || !/^[\p{L}\p{M}\p{N}.-]+$/u.test(domain))
-    return false;
-  const labels = domainToASCII(domain).split(".");
-  return labels.every((label) =>
-    /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label),
-  );
-};
 
 export const evaluateContactSubmission = async (
   server: ContactServerInput,

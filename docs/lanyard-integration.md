@@ -1,14 +1,12 @@
 # Home page portrait lanyard
 
 The home page hero presents Wojciech's portrait on a draggable, reversible ID
-card. The service explorer now sits alongside the introduction to the services
-section; its query-string selection and contact links are unchanged.
+card. The service explorer sits below the introduction in the hero.
 
-The subsequent [Signal redesign](design/2026-10-09-signal.md) adds the shared
-Motion control and a taller desktop composition, with a 340px stage on narrow
-phones. Global pause honors the device preference and preserves the card's
-independent local pause. The historical verification below covers the original
-Lanyard integration; the linked report covers its redesigned surroundings.
+On screens up to 830px, a small portrait and a button replace the full card
+until the visitor opens it. The shared motion control honors the device
+preference and preserves the card's independent pause. The [Signal redesign](design/2026-10-09-signal.md)
+and verification below describe earlier versions.
 
 ## Source and assets
 
@@ -27,10 +25,12 @@ Lanyard integration; the linked report covers its redesigned surroundings.
 
 ## Behavior and performance
 
-- Three.js loads in a separate chunk when the figure enters the viewport and
-  motion is enabled. Reduced-motion visitors receive the static card by default.
+- Three.js loads in a separate chunk when the card enters the viewport and
+  motion is enabled. On phones, opening the card loads its artwork and moves
+  focus to it. Closing it returns focus to the button below the portrait.
+  Reduced-motion visitors can flip the static card without loading Three.js.
 - Drag to move, click to flip, or focus the canvas and press Enter/Space to flip.
-  Pause removes the canvas; Animate restores it. The profile link remains an
+  “Pause card” removes the canvas. “Animate card” restores it. The profile link remains an
   ordinary, keyboard-accessible link.
 - The static portrait remains visible during loading, without JavaScript, on
   failed imports or unavailable/lost WebGL. A texture failure also restores the

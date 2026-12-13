@@ -126,7 +126,7 @@ export function ServiceExplorer({
       </nav>
       <div className={styles.actions}>
         <Link href={contactHref(selected)} className="button">
-          Discuss your project <Arrow direction="up-right" />
+          Talk about your project <Arrow direction="up-right" />
         </Link>
         <a href="#risk-register" className="text-link">
           See a sample audit <Arrow direction="down" size={17} />

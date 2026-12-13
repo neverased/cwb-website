@@ -95,18 +95,16 @@
   transform: rotateY(180deg);
 }
 
-/* Phones use the small portrait in the byline. Keep both textures off the initial mobile request. */
-@media (min-width: 831px) {
-  .hanger::before {
-    background: url("/lanyard/strap.svg") left center / auto 100%;
-  }
-  .card::before {
-    background: var(--surface-panel) url("/lanyard/wojciech-bajer.svg") center /
-      cover;
-  }
-  .card[data-side]::after {
-    background: var(--surface-panel) url("/lanyard/reverse.svg") center / cover;
-  }
+/* The collapsed figure is display:none, so its textures aren't requested. */
+.hanger::before {
+  background: url("/lanyard/strap.svg") left center / auto 100%;
+}
+.card::before {
+  background: var(--surface-panel) url("/lanyard/wojciech-bajer.svg") center /
+    cover;
+}
+.card[data-side]::after {
+  background: var(--surface-panel) url("/lanyard/reverse.svg") center / cover;
 }
 .scene {
   position: absolute;
@@ -159,7 +157,15 @@
   }
 }
 @media (max-width: 830px) {
-  .figure {
+  .figure:not([data-view="open"]) {
     display: none;
+  }
+  .figure {
+    height: min(135vw, 38rem);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+  .caption {
+    gap: 0 0.875rem;
   }
 }

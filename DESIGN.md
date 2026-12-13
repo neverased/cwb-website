@@ -33,10 +33,10 @@ colors:
 typography:
   display:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(3rem, 5.55vw, 5.5rem)"
+    fontSize: "clamp(2.375rem, 4.55vw, 4.4rem)"
     fontWeight: 500
     lineHeight: 1.04
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.05em"
   headline:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(2.25rem, 4.2vw, 4rem)"
@@ -51,10 +51,10 @@ typography:
     letterSpacing: "-0.016em"
   display-mobile:
     fontFamily: "Space Grotesk, sans-serif"
-    fontSize: "clamp(2rem, 9.7vw, 4.25rem)"
+    fontSize: "clamp(1.625rem, 8vw, 4.35rem)"
     fontWeight: 500
     lineHeight: 1.04
-    letterSpacing: "-0.04em"
+    letterSpacing: "-0.05em"
   title-output:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(2.25rem, 3.8vw, 3.5rem)"
@@ -246,9 +246,10 @@ Logo surfaces must preserve each original mark's contrast and proportions. Group
 
 ### Hierarchy
 
-- The opening statement uses Space Grotesk 500 at `clamp(3rem, 5.55vw, 5.5rem)` with 1.04 line height. The second line uses soft turquoise (#80e7e7). Use `max(2.875rem, 5.7vw)` between 831px and 1050px. Below that, switch to the mobile scale in the frontmatter and keep a 1.875rem minimum at 370px and below.
+- The homepage opens with “Independent thinking.” followed by “Hands-on delivery.” in soft turquoise (#80e7e7). Use the display scale above and switch to display-mobile at 830px. Aim for two lines at the default text size.
 - Major section headings use `clamp(2.25rem, 4.2vw, 4rem)`. Service choices use 1.25–1.5rem. A sample document has its own 2.25–3.5rem heading, reduced to 2rem on phones.
-- Start body text at 1rem with a line height of 1.6 and a measure of about 40–60 characters. Introductory copy is 1.125–1.3125rem on desktop, 1.0625rem on phones and 1rem on the narrowest phones. Use 0.875–0.9375rem for supporting information and a minimum of 0.8125rem for the short specialty lists.
+- Start body text at 1rem with a line height of 1.6 and a measure of about 40–60 characters. Introductory copy is 1.125–1.3125rem on desktop and 1.0625rem on phones. Use 0.875–0.9375rem for supporting information.
+- For the compact hero (up to 370px wide or up to 670 × 740px), use 1.1875rem service choices, a 1rem introduction and 0.8125rem for the consultant role and short specialty lists. Keep interactive targets at least 44px tall.
 - Fira Code is reserved for step numbers, short labels, publication dates and code. Essential instructions use the body face and remain visible while typing.
 
 **The Readable Outcome Rule.** Essential copy is visible immediately; animation never controls access to the words. Preserve complete words on narrow phones and keep body lines bounded.
@@ -259,7 +260,7 @@ Use thin rules to separate adjacent choices. The light document surface distingu
 
 ## Components
 
-- **Homepage.** The opening statement, consultant identity, three choices and a contact link belong in the initial document. Use the real photograph for the phone byline and the profile. The wider homepage has a static ID card beside the text.
+- **Homepage.** The opening statement, consultant identity, three choices and “Talk about your project” belong in the initial document. Use the real photograph for the phone byline and the profile. The wider homepage shows a draggable, reversible ID card beside the text.
 - **Service explorer.** Review opens two specialties and Build opens three. Technical direction goes straight to the fractional CTO page. Label the current specialty with an underline, color and `aria-current`. Retain the six URLs, `#service-explorer` and the catalog anchors. Back and reload must preserve a valid `?service=` choice. Clearing the choice keeps the brief neutral.
 - **Examples.** Use real fragment links and put all six choices before the documents in reading order. Label each sample “Illustrative example”. Show the context, risk and next step. Describe actual client work only when scope, materials and results are verified.
 - **Process.** Show four steps in order, each with a concrete outcome. Use a vertical list at every width. On wide screens the explanation sits to its left.
@@ -283,12 +284,12 @@ For white quote/PDF surfaces, use dark teal #006b70 for text and pale cyan #e6f6
 - Show the opening text immediately. The short line drawing behind the static ID is decorative. The process and document examples require no animation to read.
 - A 180–260ms color or arrow transition can clarify an interaction. Keep the target stationary and the keyboard focus visible.
 - Respect live `prefers-reduced-motion` and a visitor’s tab-level pause. Keep the card’s own pause independent of the global switch.
-- Load the WebGL scene only after “Animate card”. Show loading, then “Pause card” once the scene is ready. The static card remains usable on a failed or stalled request. Allow keyboard flipping, release GPU resources and suspend rendering offscreen.
+- Start the WebGL scene when the card is visible and motion is enabled. Show “Pause card” once the scene is ready. The static card remains usable on a failed or stalled request. Allow keyboard flipping, release GPU resources and suspend rendering offscreen.
 - Keep visible words in the accessible name of every motion control. Use status text for states in which an action is unavailable.
 
 ### Responsive and verification requirements
 
-Use one column up to 830px. Show the small portrait byline on those screens and omit the card textures. At the default text size, fit all three choices and the first contact action in 320 × 640 and 390 × 844. At larger text sizes let the content wrap and scroll vertically. Keep the full set of actions accessible.
+Use one column up to 830px. Show the small portrait byline and load the card textures only when the visitor opens the card. Closing the card returns focus to the control below the portrait. At the default text size, fit all three choices and the first contact action in 320 × 640, 375 × 667 and 390 × 844. At larger text sizes let the content wrap and scroll vertically. Keep the full set of actions accessible.
 
 Before delivery verify 320/390/768/1024/1440px, initial and live reduced motion, global/local pause interaction, no-JavaScript content and routes, query/deep links, Back/Forward, service-to-contact selection and Lanyard fallback. Check semantic headings, contrast and real rendering, then lint, typecheck, relevant regressions and the standalone build. Physical-device performance remains a separate claim requiring measurement.
 

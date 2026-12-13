@@ -1,32 +1,58 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "./profile_lanyard.module.css";
 import { useSiteMotion } from "./site_motion";
 
 type Lanyard = typeof import("./lanyard/lanyard").default;
+export type CardView = "desktop" | "closed" | "open";
 
-export const ProfileLanyard = () => {
+export const ProfileLanyard = ({
+  view,
+  onClose,
+}: {
+  view: CardView;
+  onClose: () => void;
+}) => {
   const { enabled, ready: preferencesReady, reduced } = useSiteMotion();
   const [Scene, setScene] = useState<Lanyard>();
-  const [requested, setRequested] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const [failure, setFailure] = useState<"error" | "timeout">();
   // Only request the back on the first flip. Keep it painted while turning back.
   const [side, setSide] = useState<"front" | "back">();
   const flipped = side === "back";
-  const [wide, setWide] = useState(false);
-  const active = wide && enabled && requested && !failure;
+  const stage = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  // Loading can only finish on a visible frame. Once ready, the scene handles
+  // suspension itself so scrolling away doesn't restart the introduction.
+  const active =
+    view !== "closed" && enabled && !paused && !failure && (visible || ready);
   const interactive = active && ready;
 
   useEffect(() => {
-    const screen = window.matchMedia("(min-width: 831px)");
-    const update = () => setWide(screen.matches);
-    update();
-    screen.addEventListener("change", update);
-    return () => screen.removeEventListener("change", update);
+    const element = stage.current;
+    if (!element) return;
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
+
+  useEffect(() => {
+    if (view !== "open") return;
+    stage.current?.focus({ preventScroll: true });
+    stage.current?.scrollIntoView({ block: "center" });
+  }, [view]);
 
   useEffect(() => {
     if (!active) {
@@ -52,23 +78,29 @@ export const ProfileLanyard = () => {
     if (!active || ready) return;
     // A stalled chunk or texture may never trigger an error. Allow a retry.
     const timer = window.setTimeout(() => {
-      setRequested(false);
       setFailure("timeout");
     }, 12_000);
     return () => window.clearTimeout(timer);
   }, [active, ready]);
 
-  const status = failure
-    ? "Card animation is unavailable."
-    : reduced
-      ? "Reduced motion is on."
-      : !enabled
-        ? "Site motion is paused."
+  const status = reduced
+    ? "Reduced motion is on."
+    : !enabled
+      ? "Site motion is paused."
+      : failure
+        ? "Card animation is unavailable."
         : "";
 
   return (
-    <figure className={styles.figure}>
+    <figure
+      id="profile-card"
+      className={styles.figure}
+      data-view={view}
+      data-card-motion={enabled && !paused && !failure}
+    >
       <div
+        ref={stage}
+        tabIndex={view === "open" ? -1 : undefined}
         className={styles.stage}
         data-lanyard-state={interactive ? "interactive" : "static"}
       >
@@ -159,7 +191,7 @@ export const ProfileLanyard = () => {
                   if (active && !ready) return;
                   if (flipped) setSide("front");
                   setFailure(undefined);
-                  setRequested(!requested);
+                  setPaused(interactive);
                 }}
               >
                 {interactive
@@ -169,6 +201,11 @@ export const ProfileLanyard = () => {
                     : failure === "timeout"
                       ? "Retry card animation"
                       : "Animate card"}
+              </button>
+            )}
+            {view === "open" && (
+              <button type="button" onClick={onClose}>
+                Close card
               </button>
             )}
           </>

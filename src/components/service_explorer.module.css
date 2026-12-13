@@ -115,16 +115,16 @@
     width: 100%;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 370px), (max-width: 670px) and (max-height: 740px) {
   .choices small {
     font-size: 0.8125rem;
   }
   .choice {
-    min-height: 4.4375rem;
+    min-height: 4.1875rem;
     font-size: 1.1875rem;
-    padding-block: 0.5625rem;
+    padding-block: 0.5rem;
   }
   .actions {
-    margin-top: 1.0625rem;
+    margin-top: 0.875rem;
   }
 }

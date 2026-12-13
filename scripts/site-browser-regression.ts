@@ -51,7 +51,26 @@ try {
     "PASS: header and both service CTAs preserve the selected brief on all six routes",
   );
 
+  const cardRequests: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/lanyard/")) cardRequests.push(path);
+  });
   await page.goto("/");
+  const headline = "Independent thinking. Hands-on delivery.";
+  assert.equal(
+    await main.getByRole("heading", { level: 1 }).textContent(),
+    headline,
+  );
+  const hero = main.getByRole("region", { name: headline });
+  const showCard = hero.getByRole("button", { name: "Show 3D card" });
+  await showCard.waitFor();
+  assert.deepEqual(
+    cardRequests,
+    [],
+    "The phone portrait needs no card textures",
+  );
+  assert.equal(await hero.locator("canvas").count(), 0);
   const choices = main.getByRole("navigation", { name: "Choose a service" });
   const review = choices.getByText("Review a system", { exact: true });
   await review.waitFor();
@@ -61,11 +80,14 @@ try {
     reviewBox && reviewBox.y < 500,
     `Review should be in the first screen (y=${reviewBox?.y})`,
   );
-  for (const viewport of [phone, { width: 320, height: 640 }]) {
+  for (const viewport of [
+    phone,
+    { width: 375, height: 667 },
+    { width: 320, height: 640 },
+  ]) {
     await page.setViewportSize(viewport);
-    const action = await main
-      .getByRole("link", { name: "Discuss your project" })
-      .first()
+    const action = await hero
+      .getByRole("link", { name: "Talk about your project" })
       .boundingBox();
     assert.ok(
       action && action.y + action.height <= viewport.height,
@@ -73,6 +95,29 @@ try {
     );
   }
   await page.setViewportSize(phone);
+  const hasWebGL = await page.evaluate(() =>
+    Boolean(document.createElement("canvas").getContext("webgl2")),
+  );
+  const pauseCard = hero.getByRole("button", { name: "Pause card" });
+  const unavailable = hero.getByText("Card animation is unavailable.");
+  const automaticCard = hasWebGL ? pauseCard : unavailable;
+  await showCard.press("Enter");
+  await automaticCard.waitFor({ timeout: 15000 });
+  const hideCard = hero.getByRole("button", {
+    name: hasWebGL ? "Hide 3D card" : "Hide card",
+  });
+  assert.equal(await hideCard.getAttribute("aria-expanded"), "true");
+  await hero.getByRole("button", { name: "Close card" }).click();
+  const reopen = hero.getByRole("button", {
+    name: hasWebGL ? "Show 3D card" : "Show card",
+  });
+  await reopen.waitFor();
+  assert.ok(
+    await reopen.evaluate((button) => document.activeElement === button),
+  );
+  assert.equal(await hero.locator("canvas").count(), 0);
+  assert.ok(!(await hero.getByRole("figure").isVisible()));
+  console.log("PASS: the phone card only loads on request and closes cleanly");
   await choices
     .locator("summary")
     .filter({ hasText: "Build a product" })
@@ -157,11 +202,16 @@ try {
     name: "Animate card",
     exact: true,
   });
-  assert.ok(
-    await animate.isVisible(),
-    "A static card is the default even when motion is allowed",
-  );
-  assert.equal(await page.locator("canvas").count(), 0);
+  assert.ok(!(await showCard.isVisible()));
+  await automaticCard.waitFor({ timeout: 15000 });
+  if (hasWebGL) {
+    const badge = hero.getByRole("button", { name: /Flip ID card/ });
+    await badge.press("Enter");
+    assert.equal(await badge.getAttribute("aria-pressed"), "true");
+    await pauseCard.click();
+    await animate.waitFor();
+    assert.equal(await hero.locator("canvas").count(), 0);
+  }
   const flip = page.getByRole("button", { name: "Flip card", exact: true });
   await flip.press("Enter");
   assert.equal(await flip.getAttribute("aria-pressed"), "true");
@@ -184,27 +234,41 @@ try {
   await motion.click();
   await page.getByText("Site motion is paused.").waitFor();
   assert.ok(!(await animate.isVisible()));
+  const resumeMotion = page.getByRole("button", { name: "Resume motion" });
+  if (hasWebGL) {
+    // Resuming site motion must respect a separate pause on the card.
+    await resumeMotion.click();
+    await animate.click();
+    await pauseCard.waitFor();
+    await motion.click();
+  }
   await page.reload();
-  await page.getByRole("button", { name: "Resume motion" }).click();
-  await animate.waitFor();
+  await resumeMotion.click();
+  await automaticCard.waitFor();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByText("Reduced motion is on.").waitFor();
   assert.ok(!(await animate.isVisible()));
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await animate.waitFor();
-  const blocked = await browser.newPage({
-    baseURL: base.href,
-    viewport: { width: 1440, height: 900 },
-  });
-  await blocked.goto("/");
-  const blockedAnimate = blocked.getByRole("button", { name: "Animate card" });
-  await blockedAnimate.waitFor();
-  await blocked.route("**/_next/static/chunks/**", (route) =>
-    route.request().resourceType() === "script"
-      ? route.abort()
-      : route.continue(),
-  );
-  await blockedAnimate.click();
+  await automaticCard.waitFor();
+  async function interruptCardLoad(mode: "abort" | "stall") {
+    const isolated = await browser.newPage({
+      baseURL: base.href,
+      reducedMotion: "reduce",
+    });
+    if (mode === "stall") await isolated.clock.install();
+    await isolated.goto("/");
+    // Finish hydration before intercepting the lazy Three.js import.
+    await isolated.getByText("Reduced motion is on.").waitFor();
+    await isolated.route("**/_next/static/chunks/**", (route) => {
+      if (route.request().resourceType() !== "script") return route.continue();
+      if (mode === "abort") return route.abort();
+      // Stalled scripts stay pending until the isolated page closes.
+    });
+    await isolated.emulateMedia({ reducedMotion: "no-preference" });
+    return isolated;
+  }
+
+  const blocked = await interruptCardLoad("abort");
   await blocked
     .getByText("Card animation is unavailable.")
     .waitFor({ timeout: 10000 });
@@ -213,18 +277,17 @@ try {
     0,
   );
   await blocked.getByRole("button", { name: "Flip card" }).click();
+  await blocked.setViewportSize(phone);
+  const staticToggle = blocked.getByRole("button", {
+    name: "Show card",
+    exact: true,
+  });
+  await staticToggle.waitFor({ timeout: 3000 });
+  await staticToggle.click();
+  await blocked.getByRole("button", { name: "Flip card" }).waitFor();
   await blocked.close();
 
-  const stalled = await browser.newPage({ baseURL: base.href });
-  await stalled.clock.install();
-  await stalled.goto("/");
-  const start = stalled.getByRole("button", { name: "Animate card" });
-  await start.waitFor();
-  await stalled.route("**/_next/static/chunks/**", (route) => {
-    // Leave the script pending until this isolated page is closed.
-    if (route.request().resourceType() !== "script") return route.continue();
-  });
-  await start.click();
+  const stalled = await interruptCardLoad("stall");
   await stalled.getByText("Loading card…").waitFor();
   await stalled.clock.fastForward(15_000);
   await stalled
@@ -260,6 +323,11 @@ try {
   });
   html.setDefaultTimeout(5000);
   await html.goto("/");
+  await html.getByRole("heading", { name: headline, level: 1 }).waitFor();
+  assert.equal(
+    await html.getByRole("button", { name: /Show .*card/ }).count(),
+    0,
+  );
   await html.getByRole("link", { name: "See a sample audit" }).click();
   const example = html
     .getByRole("article")

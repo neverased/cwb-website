@@ -7,8 +7,25 @@ import {
   absoluteUrl,
   buildMetadata,
   buildWebPageNode,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
   openGraphImagePath,
+  personGraphNode,
+  websiteGraphNode,
 } from "../src/lib/seo";
+
+test("the author has a public portrait distinct from the home sharing card", () => {
+  assert.equal(
+    personGraphNode.image,
+    "https://wojciechbajer.com/brand/wojciech-bajer.jpg",
+  );
+});
+
+test("the homepage identifies the independent consultant and describes the same offer in JSON-LD", () => {
+  assert.match(DEFAULT_TITLE, /independent technical consultant/i);
+  assert.match(DEFAULT_TITLE, /Wojciech Bajer/);
+  assert.equal(websiteGraphNode.description, DEFAULT_DESCRIPTION);
+});
 
 test("theme client hints cannot restart public-page requests", async () => {
   assert(nextConfig.headers);
@@ -65,24 +82,23 @@ test("canonical URL normalization preserves queries, fragments and media files",
   );
 });
 
-test("service detail metadata can use an existing shared image without changing its canonical", () => {
+test("service metadata and JSON-LD share the specialty’s own preview image", () => {
   const path = "/services/software-engineering/";
-  const imagePath = "/services/opengraph-image";
+  const image = "https://wojciechbajer.com/og/software-engineering.png";
   const options = {
     title: "Software Engineering Consulting | Wojciech Bajer",
     name: "Software Engineering Consulting",
     description: "Hands-on software engineering for product teams.",
     path,
-    imagePath,
   };
   const metadata = buildMetadata(options);
   assert.equal(metadata.alternates?.canonical, absoluteUrl(path));
   assert.equal(metadata.openGraph?.url, absoluteUrl(path));
-  assert.deepEqual(metadata.twitter?.images, [absoluteUrl(imagePath)]);
-  assert.equal(
-    buildWebPageNode(options).primaryImageOfPage.url,
-    absoluteUrl(imagePath),
-  );
+  assert.deepEqual(metadata.openGraph?.images, [
+    { url: image, width: 1200, height: 630, alt: options.title },
+  ]);
+  assert.deepEqual(metadata.twitter?.images, [image]);
+  assert.equal(buildWebPageNode(options).primaryImageOfPage.url, image);
 });
 
 test("robots allows public CMS image files while excluding the API and admin", () => {

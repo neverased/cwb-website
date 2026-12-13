@@ -3,12 +3,39 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://wojciechbajer.com";
 export const SITE_NAME = "Wojciech Bajer";
 export const DEFAULT_TITLE =
-  "Wojciech Bajer | Software, Architecture & AI Consulting";
+  "Independent Technical Consultant | Wojciech Bajer";
 export const DEFAULT_DESCRIPTION =
-  "Independent software, architecture, multimedia and AI consulting by Wojciech Bajer. Technical audits, hands-on delivery and fractional technical leadership.";
+  "I help founders and product teams review software, build integrations and decide what to fix first. I also work with teams as a fractional CTO.";
+export const PROFILE_TITLE =
+  "About Wojciech Bajer | Independent Technical Consultant";
+export const PROFILE_DESCRIPTION =
+  "I’m based in Poland and work with teams worldwide. See my roles on past and current projects and how I approach software, multimedia and technical reviews.";
+export const SERVICES_TITLE = "Technical Consulting Services | Wojciech Bajer";
+export const SERVICES_DESCRIPTION =
+  "Compare technical audits, architecture reviews, software development, multimedia projects, AI integration and ongoing support from a fractional CTO.";
+export const PROCESS_TITLE = "How a Technical Review Works | Wojciech Bajer";
+export const PROCESS_DESCRIPTION =
+  "See how I assess a system, agree on priorities and hand over findings your team can use, from a risk register to an architecture map.";
+export const CONTACT_TITLE = "Contact Wojciech Bajer About Your Project";
+export const CONTACT_DESCRIPTION =
+  "Email me directly or send a short brief. Tell me what you want to achieve, where you’re stuck and any deadlines you need to meet.";
+
 export const PERSON_NAME = "Wojciech Bajer";
 export const CONTACT_EMAIL = "mail@wojciechbajer.com";
 export const PROFILE_PATH = "/profile/";
+// Only successful public pages opt in. Next.js supplies noindex for notFound().
+export const PUBLIC_ROBOTS = {
+  index: true,
+  follow: true,
+  googleBot: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
+} satisfies Metadata["robots"];
+
 export const DEFAULT_KEYWORDS = [
   "Wojciech Bajer",
   "multimedia",
@@ -79,6 +106,8 @@ export const WEBSITE_ID = absoluteUrl("/#website");
 
 export const openGraphImagePath = (path = "/") => {
   const normalizedPath = normalizePath(new URL(path, SITE_URL).pathname);
+  const service = normalizedPath.match(/^\/services\/([a-z0-9-]+)\/$/);
+  if (service) return `/og/${service[1]}.png`;
 
   return normalizedPath === "/"
     ? "/opengraph-image"
@@ -106,6 +135,7 @@ export const buildMetadata = ({
   return {
     title,
     description,
+    robots: PUBLIC_ROBOTS,
     keywords: [...DEFAULT_KEYWORDS, ...keywords],
     alternates: {
       canonical,
@@ -210,7 +240,7 @@ export const personGraphNode = {
   jobTitle:
     "Multimedia consultant, software engineer, application architect, auditor, fractional technical leader, and AI engineer",
   description: DEFAULT_DESCRIPTION,
-  image: absoluteUrl(openGraphImagePath("/")),
+  image: absoluteUrl("/brand/wojciech-bajer.jpg"),
   knowsAbout: [
     "Multimedia production",
     "Audio workflows",

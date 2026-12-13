@@ -37,9 +37,35 @@ const localPath = (href: string, from = "/") => {
   return url.origin === SITE_URL ? `${url.pathname}${url.search}` : null;
 };
 
+for (const path of [
+  "/notes/unknown-seo-test-note/",
+  "/notes/?page=invalid",
+  "/services/unknown-service/",
+  "/unknown-seo-test-page/",
+]) {
+  const response = await fetchPath(path, "manual");
+  assert.equal(response.status, 404, `${path} must not become a soft 404`);
+  const html = await response.text();
+  const directives = tags(html, "meta")
+    .filter((tag) => ["robots", "googlebot"].includes(tag.name))
+    .flatMap((tag) => tag.content.toLowerCase().split(/,\s*/));
+  assert(
+    directives.includes("noindex"),
+    `${path} must be excluded from indexing`,
+  );
+  assert(!directives.includes("index"), `${path} cannot also request indexing`);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  assert.match(title ?? "", /404|not found/i, `${path} needs a 404 title`);
+}
+
 const sitemapResponse = await fetchPath("/sitemap.xml", "manual");
 assert.equal(sitemapResponse.status, 200, "Sitemap must be available");
 const sitemap = await sitemapResponse.text();
+assert.doesNotMatch(
+  sitemap,
+  /<changefreq>/,
+  "Do not promise a fixed publishing schedule for on-demand updates",
+);
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) =>
   decode(url),
 );
@@ -146,8 +172,32 @@ for (const url of urls) {
     ),
   ].flatMap(([, json]) => JSON.parse(json)["@graph"] || []);
   assert(graphs.length, `${path} needs valid structured data`);
+  const portrait = "/brand/wojciech-bajer.jpg";
+  assert.equal(
+    graphs.find((node) => node["@type"] === "Person")?.image,
+    absoluteUrl(portrait),
+    `${path} needs the author's portrait`,
+  );
+  images.add(portrait);
   const service = servicePages.find(({ id }) => servicePath(id) === path);
   if (service) {
+    const preview = absoluteUrl(`/og/${service.slug}.png`);
+    assert.equal(
+      meta.find((tag) => tag.property === "og:image")?.content,
+      preview,
+      `${path} needs its own Open Graph preview`,
+    );
+    assert.equal(
+      meta.find((tag) => tag.name === "twitter:image")?.content,
+      preview,
+      `${path} needs the same Twitter preview`,
+    );
+    assert.equal(
+      graphs.find((node) => node["@type"] === "WebPage")?.primaryImageOfPage
+        ?.url,
+      preview,
+      `${path} needs the same structured-data image`,
+    );
     assert(
       graphs.some((node) => node["@type"] === "Service" && node.url === url),
       `${path} needs a matching Service entity`,
@@ -204,13 +254,6 @@ for (const path of images) {
     /^image\//,
     `Expected an image: ${path}`,
   );
-}
-for (const path of [
-  "/services/unknown-service/",
-  "/notes/unknown-seo-test-note/",
-]) {
-  const response = await fetchPath(path);
-  assert.equal(response.status, 404, `${path} must not become a soft 404`);
 }
 console.log(
   `SEO HTTP checks passed: ${urls.length} sitemap pages, ${links.size} internal links, ${images.size} images; all six services discoverable without JavaScript.`,

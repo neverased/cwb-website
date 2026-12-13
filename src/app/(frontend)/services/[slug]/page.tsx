@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: Args) {
     title: page.title,
     description: page.description,
     path: servicePath(page.id),
-    imagePath: "/services/opengraph-image",
   });
 }
 
@@ -74,7 +73,6 @@ export default async function ServicePage({ params }: Args) {
             name: page.title,
             description: page.description,
             path,
-            imagePath: "/services/opengraph-image",
             breadcrumbId: breadcrumb["@id"],
             about: [{ "@id": PERSON_ID }],
             mainEntity: { "@id": serviceId },

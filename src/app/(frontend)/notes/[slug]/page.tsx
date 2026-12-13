@@ -1,3 +1,5 @@
+import "highlight.js/styles/github-dark.css";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +16,7 @@ import {
   PERSON_ID,
   PERSON_NAME,
   personGraphNode,
+  PUBLIC_ROBOTS,
   SITE_NAME,
   WEBSITE_ID,
   websiteGraphNode,
@@ -33,6 +36,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   return {
     title: `${post.title} | ${PERSON_NAME}`,
     description: post.excerpt,
+    robots: PUBLIC_ROBOTS,
     authors: [{ name: PERSON_NAME, url: absoluteUrl("/profile/") }],
     alternates: { canonical: absoluteUrl(`/notes/${post.slug}/`) },
     openGraph: {

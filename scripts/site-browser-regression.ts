@@ -476,6 +476,20 @@ try {
     const list = html.locator("#work");
     assert.equal(await list.getByRole("listitem").count(), 3);
     assert.equal(await list.getByRole("article").count(), 3);
+    for (const name of ["efectivo", "Lexense", "Human Group"]) {
+      const project = list
+        .getByRole("article")
+        .filter({ has: html.getByText(name, { exact: true }) });
+      const logo = project.locator("img");
+      assert.ok(await logo.isVisible(), `Missing ${name} logo on ${path}`);
+      await logo.scrollIntoViewIfNeeded();
+      await logo.evaluate((image: HTMLImageElement) => image.decode());
+      assert.equal(
+        await logo.getAttribute("alt"),
+        "",
+        "The adjacent name already identifies the project",
+      );
+    }
 
     assert.match(await list.innerText(), /3 person-days to 1/);
     assert.ok(await list.getByText("Human Group", { exact: true }).isVisible());

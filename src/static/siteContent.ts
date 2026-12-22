@@ -194,6 +194,12 @@ export const selectedCollaborations = [
 export const projects = [
   {
     name: "efectivo",
+    logo: {
+      src: "/partners/logo_Efectivo.svg",
+      width: 108,
+      height: 24,
+      surface: "light",
+    },
     role: "QA Team Lead",
     headline: "Regression effort fell from 3 person-days to 1.",
     summary:
@@ -205,6 +211,12 @@ export const projects = [
   },
   {
     name: "Lexense",
+    logo: {
+      src: "/partners/logo_Lexense.png",
+      width: 218,
+      height: 218,
+      surface: "dark",
+    },
     role: "Co-founder & CTO",
     headline: "A legal AI product from idea to production",
     summary:
@@ -216,6 +228,12 @@ export const projects = [
   },
   {
     name: "Human Group",
+    logo: {
+      src: "/partners/logo_Human_Group.svg",
+      width: 197,
+      height: 87,
+      surface: "light",
+    },
     role: "Technical Lead",
     headline: "One audit across mobile, e-commerce and CRM",
     summary:

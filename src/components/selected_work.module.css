@@ -32,10 +32,32 @@
   padding-top: 1.25rem;
   align-items: flex-start;
 }
+.identity {
+  display: grid;
+  grid-template-columns: minmax(0, 7.875rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 1.25vw, 1.25rem);
+  width: 100%;
+}
+.projectMark {
+  display: grid;
+  place-items: center;
+  height: 4rem;
+  padding: 0.5625rem;
+  background: var(--surface-panel-strong);
+}
+.projectMark img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
 .role {
   font-size: 0.9375rem;
 }
 .role strong {
+  display: block;
+  font-size: 1.0625rem;
   color: var(--page-foreground);
 }
 .projects h3 {
@@ -78,6 +100,7 @@
   margin-bottom: 0.875rem;
   padding-inline: 0.75rem;
 }
+.projectMark[data-surface="light"],
 .artwork[data-surface="light"] {
   background: var(--sheet);
 }
@@ -87,6 +110,15 @@
   max-width: 100%;
   max-height: 3.375rem;
   object-fit: contain;
+}
+@media (min-width: 831px) and (max-width: 1080px), (max-width: 359px) {
+  .identity {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+  }
+  .identity .role {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
 }
 @media (max-width: 830px) {
   .projects,

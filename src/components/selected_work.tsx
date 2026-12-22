@@ -15,11 +15,22 @@ export const SelectedWork = () => (
     </div>
     <div className={styles.projects}>
       {projects.map(
-        ({ name, role, headline, summary, detail, service, link }) => (
+        ({ name, logo, role, headline, summary, detail, service, link }) => (
           <article key={name}>
-            <p className={styles.role}>
-              <strong>{name}</strong> · {role}
-            </p>
+            <div className={styles.identity}>
+              <span className={styles.projectMark} data-surface={logo.surface}>
+                <Image
+                  src={logo.src}
+                  width={logo.width}
+                  height={logo.height}
+                  alt=""
+                  sizes="108px"
+                />
+              </span>
+              <p className={styles.role}>
+                <strong>{name}</strong> {role}
+              </p>
+            </div>
             <h3>{headline}</h3>
             <p>{summary}</p>
             <details>

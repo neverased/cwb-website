@@ -166,6 +166,45 @@ try {
     await assertHomeContact("/contact/?service=" + id);
     assert.ok(await choices.locator('a[aria-current="true"]').isVisible());
   }
+  for (const viewport of [phone, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/?service=qa&utm_source=test");
+    if (viewport === phone) {
+      const toggle = page.getByLabel("Menu", { exact: true });
+      const mobile = page.getByRole("navigation", { name: "Mobile" });
+      await toggle.press("Enter");
+      await mobile.waitFor();
+      await mobile
+        .getByRole("link", { name: "Services", exact: true })
+        .press("Escape");
+      assert.ok(await toggle.evaluate((el) => el === document.activeElement));
+      await toggle.click();
+      await mobile.waitFor();
+      await main.getByRole("link", { name: "Talk about your project" }).focus();
+      await mobile.waitFor({ state: "hidden" });
+      await toggle.click();
+      await mobile.waitFor();
+      await page
+        .locator("header")
+        .first()
+        .click({ position: { x: 2, y: 2 } });
+      await mobile.waitFor({ state: "hidden" });
+      await toggle.click();
+    }
+    await page
+      .getByRole("link", { name: "Selected work", exact: true })
+      .click();
+    await page.waitForURL((url) => url.hash === "#work");
+    const visited = new URL(page.url());
+    assert.equal(
+      visited.searchParams.get("service"),
+      "qa",
+      "Work navigation keeps the selected brief",
+    );
+    assert.equal(visited.searchParams.get("utm_source"), "test");
+    await assertHomeContact("/contact/?service=qa");
+  }
+  await page.setViewportSize(phone);
   await page.goto("/?service=fractional#service-explorer");
   await assertHomeContact("/contact/?service=fractional");
   await choices.locator('a[href="/services/fractional-cto/"]').click();

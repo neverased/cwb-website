@@ -24,20 +24,26 @@ export const SiteHeader = ({
   serviceId?: ServiceId;
 }) => {
   const contact = contactHref(serviceId);
-  const links = NAV_ITEMS.map(({ href, label }) => (
-    <Link
-      key={href}
-      href={href}
-      className={styles.navLink}
-      aria-current={
-        currentPath.replace(/\/$/, "") === href.replace(/\/$/, "")
-          ? "page"
-          : undefined
-      }
-    >
-      {label}
-    </Link>
-  ));
+  const links = NAV_ITEMS.map(({ href, label }) =>
+    currentPath === "/" && href === "/#work" ? (
+      <a key={href} href="#work" className={styles.navLink}>
+        {label}
+      </a>
+    ) : (
+      <Link
+        key={href}
+        href={href}
+        className={styles.navLink}
+        aria-current={
+          currentPath.replace(/\/$/, "") === href.replace(/\/$/, "")
+            ? "page"
+            : undefined
+        }
+      >
+        {label}
+      </Link>
+    ),
+  );
   return (
     <header className={styles.topbar}>
       <a className={styles.skipLink} href="#main-content">

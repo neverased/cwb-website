@@ -9,7 +9,9 @@ export const MobileNav = ({ children }: { children: ReactNode }) => {
   const trigger = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const closeOutside = (event: PointerEvent) => {
+    // WebKit can blur the summary without a relatedTarget before a link click.
+    // Close only on a confirmed outside target, or after the link receives its click.
+    const closeOutside = (event: PointerEvent | FocusEvent) => {
       if (
         event.target instanceof Node &&
         !menu.current?.contains(event.target) &&
@@ -19,7 +21,11 @@ export const MobileNav = ({ children }: { children: ReactNode }) => {
       }
     };
     document.addEventListener("pointerdown", closeOutside);
-    return () => document.removeEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
   }, []);
 
   return (
@@ -31,10 +37,6 @@ export const MobileNav = ({ children }: { children: ReactNode }) => {
           menu.current.open = false;
           trigger.current?.focus();
         }
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget) && menu.current)
-          menu.current.open = false;
       }}
       onClick={(event) => {
         if (

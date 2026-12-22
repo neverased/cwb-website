@@ -1,80 +1,56 @@
 import Image from "next/image";
+import Link from "next/link";
 
-import { selectedCollaborations } from "@/static/siteContent";
+import { servicePath } from "@/lib/services";
+import { projects, selectedCollaborations } from "@/static/siteContent";
 
+import { Arrow } from "./arrow";
 import styles from "./selected_work.module.css";
-
-const logoPresentation: Record<
-  (typeof selectedCollaborations)[number]["name"],
-  { className: string; width?: number; height?: number }
-> = {
-  Dolby: { className: styles.dolby },
-  Polestar: { className: styles.polestar },
-  Volvo: { className: styles.volvo },
-  DHL: { className: styles.dhl },
-  "Leroy Merlin": { className: styles.leroyMerlin, width: 176, height: 106 },
-  Budimex: { className: styles.budimex, width: 5017, height: 1152 },
-  TDJ: { className: styles.tdj },
-  Lexense: { className: styles.lexense },
-  PTTK: { className: styles.pttk },
-  Efectivo: { className: styles.efectivo },
-  "KO COACH": { className: styles.koCoach },
-};
-
-// Keep each supplied mark on its intended surface without recoloring it.
-const onGraphite = selectedCollaborations.filter(
-  ({ surface }) => surface === "dark",
-);
-const onPanels = selectedCollaborations.filter(
-  ({ surface }) => surface !== "dark",
-);
-
-function Collaborations({
-  items,
-}: {
-  items: readonly (typeof selectedCollaborations)[number][];
-}) {
-  return (
-    <ul className={styles.logos} role="list">
-      {items.map((collaboration) => {
-        const { name, src, width, height, role, surface } = collaboration;
-        const presentation = logoPresentation[name];
-        const content = (
-          <>
-            <span className={styles.artwork} data-surface={surface}>
-              <Image
-                src={src}
-                alt=""
-                width={presentation.width ?? width}
-                height={presentation.height ?? height}
-                sizes="(max-width: 480px) 105px, 150px"
-              />
-            </span>
-            <span>{name}</span>
-            <small>{role}</small>
-          </>
-        );
-        return (
-          <li key={name} className={presentation.className}>
-            {"href" in collaboration ? (
-              <a href={collaboration.href}>{content}</a>
-            ) : (
-              <div>{content}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 export const SelectedWork = () => (
   <section id="work" className={styles.work} aria-labelledby="work-title">
     <div className={styles.heading}>
-      <h2 id="work-title">Selected collaborations.</h2>
+      <h2 id="work-title">Selected work.</h2>
       <p>Based in Poland. Working worldwide.</p>
     </div>
-    <Collaborations items={onGraphite} />
-    <Collaborations items={onPanels} />
+    <div className={styles.projects}>
+      {projects.map(
+        ({ name, role, headline, summary, detail, service, link }) => (
+          <article key={name}>
+            <p className={styles.role}>
+              <strong>{name}</strong> · {role}
+            </p>
+            <h3>{headline}</h3>
+            <p>{summary}</p>
+            <details>
+              <summary>My role at {name}</summary>
+              <p>{detail}</p>
+            </details>
+            <Link className="text-link" href={servicePath(service)}>
+              {link} <Arrow size={18} />
+            </Link>
+          </article>
+        ),
+      )}
+    </div>
+    <ul className={styles.logos} role="list" aria-label="More experience">
+      {selectedCollaborations.map(
+        ({ name, src, width, height, role, surface }) => (
+          <li key={name}>
+            <span className={styles.artwork} data-surface={surface}>
+              <Image
+                src={src}
+                alt=""
+                width={width}
+                height={height}
+                sizes="140px"
+              />
+            </span>
+            {name}
+            <small>{role}</small>
+          </li>
+        ),
+      )}
+    </ul>
   </section>
 );

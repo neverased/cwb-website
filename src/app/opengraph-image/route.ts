@@ -3,10 +3,11 @@ import { createOgImage } from "@/lib/og";
 export const dynamic = "force-static";
 export function GET() {
   return createOgImage({
-    eyebrow: "Home",
-    title: "Multimedia, software systems, and clearer technical decisions.",
+    eyebrow: "Technical Lead",
+    title: "Find the risks in your",
+    accent: "software and fix them.",
     summary:
-      "A direct technical practice for multimedia systems, software engineering, architecture, independent audits, fractional leadership, and applied AI.",
+      "I audit systems, automate testing and help teams ship software and AI they can trust.",
     terminalPath: "cwb://home",
   });
 }

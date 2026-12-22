@@ -11,20 +11,23 @@ web
 Three overlapping groups arrive with a concrete problem and limited patience for sales theater:
 
 1. Founders and early-stage teams who need senior technical judgment before (or instead of) hiring it full time: direction, architecture, a first dependable build, or an honest review of what they already have.
-2. Companies and product leaders, often without a deep technical background, who need fragile delivery, unclear technical direction, media-heavy complexity, or a risky technology decision translated into plain consequences and a workable route forward.
-3. Agencies and studios subcontracting specialist workstreams they cannot staff internally: multimedia systems, demanding software builds, architecture support, or an independent audit.
+2. Companies and product leaders, often without a deep technical background, who need fragile delivery, unclear technical direction, unreliable releases, or a risky technology decision translated into plain consequences and a workable route forward.
+3. Agencies and studios subcontracting specialist workstreams they cannot staff internally: QA automation, delivery pipelines, AI evaluation or an independent audit.
 
 The strongest-fit visitor is not browsing for a generic agency. They have a specific problem and need to understand quickly whether Wojciech can inspect the situation, reduce ambiguity, and help move the work forward. Many of them are not engineers: the site must earn their trust in business terms first and technical evidence second.
 
 ## Product Purpose
 
-The site helps a prospective client identify the help they need, understand what the work will produce, and bring a concrete problem to Wojciech. Three client needs organize the six specialties.
+The site helps a prospective client identify the help they need, understand what the work will produce, and bring a concrete problem to Wojciech. Three questions lead to four primary services.
 
-| Client need | Specialties | What the client needs to accomplish |
+| Client need | Service | What the client can check |
 | --- | --- | --- |
-| Review a system | Audits, Architecture | Understand how an existing system works, where the risks are, and what to address first. |
-| Build a product | Software, Multimedia, AI / LLM | Turn an idea or prototype into a working product or integration. |
-| Get technical direction | Fractional lead | Bring senior technical judgment to ongoing decisions and delivery without a full-time hire. |
+| Review my systems | Technology & process audits | Which risks matter, who owns them and where to start |
+| Improve my releases | QA automation | Which checks can be trusted to block a release |
+| Improve my releases | DevOps & CI/CD | Which build is live, how it behaves and when to roll back |
+| Check my AI product | AI engineering & evaluation | Whether an answer is supported and what happens when evidence is missing |
+
+Architecture, software engineering, fractional leadership and multimedia retain their own routes and contact options. Present a review, hands-on implementation and interim leadership as ways to work together. Keep specialist AV work out of the primary choices.
 
 ## Positioning
 
@@ -36,7 +39,7 @@ A visitor can explore services by need or follow a link to a specific specialty.
 
 ## Evidence on Hand
 
-The site lists selected collaborations and links to the RZETELNA Firma certificate. The process description gives examples of what clients can receive, including an architecture map, risk register, and review notes. Project-specific claims about work performed or results require supporting evidence. See [site content](src/static/siteContent.ts).
+Selected work distinguishes regression effort at efectivo, production delivery at Lexense and the scope of the Human Group engagement. Preserve the unit of team effort and avoid promising the same result for a new client. The site lists selected collaborations and links to the RZETELNA Firma certificate. The process description gives examples of what clients can receive, including an architecture map, risk register, and review notes. Project-specific claims about work performed or results require supporting evidence. See [site content](src/static/siteContent.ts).
 
 ## Brand Personality
 
@@ -53,7 +56,7 @@ Do not make the site feel like a large anonymous consultancy. Do not bury the op
 ## Design Principles
 
 1. Business value first: every surface states the outcome in plain language before the technical texture; visitors should understand the offer, fit, and next action before they decode the visual system.
-2. Keep Wojciech visible as the accountable specialist across all six specialties.
+2. Keep Wojciech visible as the accountable specialist across all eight services.
 3. Warm precision: diagnostic and specific, but welcoming; the control room has a chair for the client.
 4. Terminal identity with hierarchy: preserve the control-room feeling, but use it to organize decisions, not to prove technical depth.
 5. Evidence over theater: use selected collaborations, RZETELNA credibility, structured process, and specific outputs instead of inflated claims or AI hype.

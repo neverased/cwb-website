@@ -31,9 +31,11 @@ export function HomePage({ children }: { children: ReactNode }) {
     <SiteShell currentPath="/" serviceId={selected}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
-          <p className={`eyebrow ${styles.role}`}>Technical consultant</p>
+          <p className={`eyebrow ${styles.role}`}>
+            Technical Lead & QA Automation Architect
+          </p>
           <h1 id="hero-title">
-            Independent thinking. <span>Hands-on delivery.</span>
+            Find the risks in your software <span>and fix them.</span>
           </h1>
           <Link className={styles.bio} href="/profile/">
             <Image
@@ -45,7 +47,7 @@ export function HomePage({ children }: { children: ReactNode }) {
             />
             <span>
               Wojciech Bajer
-              <small>Independent technical consultant</small>
+              <small>Technical Lead & QA Architect</small>
             </span>
           </Link>
           <button
@@ -64,8 +66,8 @@ export function HomePage({ children }: { children: ReactNode }) {
             <span>
               I’m <Link href="/profile/">Wojciech Bajer</Link>.{" "}
             </span>
-            I work with founders, product teams and agencies on software
-            architecture, multimedia systems and AI.
+            I audit systems and help teams fix unreliable tests, deployment
+            pipelines and AI workflows.
           </p>
           <ServiceExplorer selection={selection} />
         </div>

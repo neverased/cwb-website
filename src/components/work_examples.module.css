@@ -29,24 +29,35 @@
   min-height: 44px;
   font-size: 1.1875rem;
 }
+.extra summary {
+  padding-block: 0.875rem;
+  min-height: 44px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.extra summary:hover {
+  color: var(--accent-soft);
+}
 .choice svg {
   flex-shrink: 0;
   visibility: var(--choice-symbol, hidden);
 }
 /* Real fragment links also work without hydration and on Back / Forward.
-   Older browsers without :has() keep all six examples in normal flow. */
+   Older browsers without :has() keep all examples in normal flow. */
 @supports selector(:has(*)) {
   .samples:not(:has(.paper:target)) .paper:not(:first-of-type),
   .samples:has(.paper:target) .paper:not(:target) {
     display: none;
   }
   .samples:not(:has(.paper:target)) .choice:first-child,
-  .samples:has(.paper:nth-of-type(1):target) .choice:nth-child(1),
-  .samples:has(.paper:nth-of-type(2):target) .choice:nth-child(2),
-  .samples:has(.paper:nth-of-type(3):target) .choice:nth-child(3),
-  .samples:has(.paper:nth-of-type(4):target) .choice:nth-child(4),
-  .samples:has(.paper:nth-of-type(5):target) .choice:nth-child(5),
-  .samples:has(.paper:nth-of-type(6):target) .choice:nth-child(6) {
+  .samples:has(.paper:nth-of-type(1):target) nav > .choice:nth-child(1),
+  .samples:has(.paper:nth-of-type(2):target) nav > .choice:nth-child(2),
+  .samples:has(.paper:nth-of-type(3):target) nav > .choice:nth-child(3),
+  .samples:has(.paper:nth-of-type(4):target) nav > .choice:nth-child(4),
+  .samples:has(.paper:nth-of-type(5):target) nav > .choice:nth-child(5),
+  .samples:has(.paper:nth-of-type(6):target) nav > .choice:nth-child(6),
+  .samples:has(.paper:nth-of-type(7):target) nav > .choice:nth-child(7),
+  .samples:has(.paper:nth-of-type(8):target) .extra :is(summary, .choice) {
     color: var(--accent-soft);
     border-color: currentColor;
     --choice-symbol: visible;

@@ -115,9 +115,9 @@ export default async function ServicePage({ params }: Args) {
         </div>
         <div>
           <p>{page.fit}</p>
-          {page.scope.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <p>
+            <strong>To get started</strong> · {page.preparation}
+          </p>
           <ul
             className={styles.deliverables}
             aria-label="Possible deliverables"
@@ -126,6 +126,9 @@ export default async function ServicePage({ params }: Args) {
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {page.scope.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           {page.id === "multimedia" && <FeaturedNote compact />}
           {page.id === "software" && (
             <Link className="text-link" href={servicePath("ai")}>
@@ -136,13 +139,12 @@ export default async function ServicePage({ params }: Args) {
       </section>
       <section className={styles.service} aria-labelledby="preparation-title">
         <div>
-          <h2 id="preparation-title">What to bring.</h2>
+          <h2 id="preparation-title">Common questions.</h2>
           <Link className="text-link" href="/profile/">
             About Wojciech Bajer <Arrow />
           </Link>
         </div>
         <div>
-          <p>{page.preparation}</p>
           {page.questions.map(({ question, answer }) => (
             <details key={question} className={styles.disclosure}>
               <summary>

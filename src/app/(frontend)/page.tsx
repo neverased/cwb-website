@@ -6,6 +6,7 @@ import { FeaturedNote } from "@/components/featured_note";
 import { HomePage } from "@/components/home_page";
 import { ProcessTimeline } from "@/components/process_timeline";
 import { SelectedWork } from "@/components/selected_work";
+import { ServiceLink } from "@/components/service_link";
 import { StructuredData } from "@/components/structured_data";
 import { WorkExamples } from "@/components/work_examples";
 import {
@@ -18,6 +19,7 @@ import {
   personGraphNode,
   websiteGraphNode,
 } from "@/lib/seo";
+import { primaryServiceIds } from "@/static/siteContent";
 
 import styles from "./page.module.css";
 
@@ -26,10 +28,10 @@ export const metadata = buildMetadata({
   description: DEFAULT_DESCRIPTION,
   path: "/",
   keywords: [
-    "media-heavy products",
+    "engineering leadership",
     "application audits",
     "technology consulting",
-    "multimedia systems",
+    "release readiness",
     "fractional technical leadership",
     "AI engineering",
   ],
@@ -48,11 +50,11 @@ const homePageJsonLd = buildJsonLdGraph([
       },
       {
         "@type": "Thing",
-        name: "Multimedia systems",
+        name: "QA automation",
       },
       {
         "@type": "Thing",
-        name: "Software engineering",
+        name: "DevOps and CI/CD",
       },
       {
         "@type": "Thing",
@@ -68,7 +70,7 @@ const homePageJsonLd = buildJsonLdGraph([
       },
       {
         "@type": "Thing",
-        name: "AI and LLM engineering",
+        name: "AI engineering and RAG evaluation",
       },
     ],
     mainEntity: {
@@ -85,6 +87,27 @@ export default async function HomePageRoute() {
       <StructuredData data={homePageJsonLd} />
       <HomePage>
         <SelectedWork />
+        <section className={styles.process} aria-labelledby="services-title">
+          <div>
+            <h2 id="services-title" className="section-title">
+              How I can <span>help.</span>
+            </h2>
+            <p className="section-copy">
+              Start with an independent review, ask me to implement the fixes or
+              bring me in as a{" "}
+              <Link href="/services/fractional-cto/">technical lead</Link> for
+              your team.
+            </p>
+            <Link href="/services/" className="text-link">
+              All services <Arrow />
+            </Link>
+          </div>
+          <div>
+            {primaryServiceIds.map((id) => (
+              <ServiceLink key={id} id={id} />
+            ))}
+          </div>
+        </section>
         <WorkExamples />
         <section className={styles.process} aria-labelledby="process-title">
           <div>

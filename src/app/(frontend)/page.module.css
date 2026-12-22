@@ -29,6 +29,11 @@
   max-width: 50ch;
   margin-block: 1.625rem 2rem;
 }
+.process p a {
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .description a {
   color: var(--page-foreground);
   text-decoration: underline;

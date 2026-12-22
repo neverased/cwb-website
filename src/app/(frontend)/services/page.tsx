@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   description: SERVICES_DESCRIPTION,
   path: "/services/",
   keywords: [
-    "multimedia services",
+    "QA automation consulting",
     "software engineering consulting",
     "application architecture consulting",
     "technical audit services",

@@ -14,6 +14,7 @@ import {
   buildMetadata,
   buildWebPageNode,
   CONTACT_EMAIL,
+  LINKEDIN_URL,
   PERSON_ID,
   personGraphNode,
   PROFILE_DESCRIPTION,
@@ -21,8 +22,8 @@ import {
   PROFILE_TITLE,
   websiteGraphNode,
 } from "@/lib/seo";
-import { serviceOrder } from "@/lib/service_intents";
 import { findService, servicePath } from "@/lib/services";
+import { portfolioServiceIds } from "@/static/siteContent";
 
 import styles from "../subpage.module.css";
 
@@ -34,7 +35,7 @@ export const metadata = buildMetadata({
     "Wojciech Bajer profile",
     "about Wojciech Bajer",
     "technical consultant",
-    "software and multimedia consultant",
+    "test automation architect",
   ],
 });
 
@@ -82,16 +83,20 @@ export default function ProfilePage() {
         <div>
           <h1 className={styles.profileTitle}>
             I’m Wojciech <span>Bajer.</span>
-            <small>Independent technical consultant</small>
+            <small>Technical Lead & QA Automation Architect</small>
           </h1>
           <p className={styles.description}>
-            You work directly with me. I review software for founders, product
-            teams and agencies. I can also help your team implement the changes
-            we agree on.
+            I’m an independent consultant based in Wrocław, Poland. I’ve led QA
+            teams, built deployment pipelines and taken a legal AI product from
+            idea to production. You work directly with me, from the first review
+            through implementation.
           </p>
           <a className={styles.address} href={`mailto:${CONTACT_EMAIL}`}>
             <span>{CONTACT_EMAIL}</span> <Arrow direction="up-right" />
           </a>
+          <a className="text-link" href={LINKEDIN_URL}>
+            Experience on LinkedIn <Arrow direction="up-right" size={17} />
+          </a>{" "}
           <a className="text-link" href="#services">
             See how I can help <Arrow direction="down" size={17} />
           </a>
@@ -100,8 +105,17 @@ export default function ProfilePage() {
       <SelectedWork />
       <section id="services" className={styles.expertise}>
         <h2 className="section-title">How I can help.</h2>
+        <p className={styles.description}>
+          I can review your system independently, implement the changes we agree
+          on or join your team as a{" "}
+          <Link href="/services/fractional-cto/">
+            fractional technical lead
+          </Link>
+          . That can include setting release criteria, mentoring engineers and
+          hiring for the skills you need.
+        </p>
         <div className={styles.expertiseLinks}>
-          {serviceOrder.map((id) => (
+          {portfolioServiceIds.map((id) => (
             <Link href={servicePath(id)} key={id}>
               {findService(id)!.label} <Arrow />
             </Link>

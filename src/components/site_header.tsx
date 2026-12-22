@@ -10,7 +10,7 @@ import { MotionToggle } from "./site_motion";
 
 const NAV_ITEMS = [
   { href: "/services/", label: "Services" },
-  { href: "/#work", label: "Experience" },
+  { href: "/#work", label: "Selected work" },
   { href: "/profile/", label: "Profile" },
   { href: "/process/", label: "Process" },
   { href: "/notes/", label: "Notes" },

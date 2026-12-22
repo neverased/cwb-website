@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 import {
+  explorerChoices,
   resolveServiceIntent,
   serviceIntents,
   serviceSelectionUrl,
@@ -8,8 +9,16 @@ import {
 import { contactHref } from "../src/lib/services";
 import { services } from "../src/static/siteContent";
 
+assert.deepEqual(
+  explorerChoices().map(({ serviceIds }) => serviceIds),
+  [["audits"], ["qa", "devops"], ["ai"]],
+  "The three home choices expose the four primary services",
+);
+
 const expectedIntents = {
   audits: "review",
+  qa: "releases",
+  devops: "releases",
   architecture: "review",
   software: "build",
   multimedia: "build",
@@ -28,6 +37,13 @@ for (const [serviceId, intentId] of Object.entries(expectedIntents)) {
   );
   assert.equal(intent.id, intentId, "Every service opens its matching need");
   assert.ok(intent.serviceIds.includes(service.id));
+  assert.equal(
+    explorerChoices(service.id)
+      .flatMap(({ serviceIds }) => serviceIds)
+      .filter((id) => id === service.id).length,
+    1,
+    "Selected specialties remain visible once, including legacy links",
+  );
   assert.equal(contactHref(service.id), `/contact/?service=${serviceId}`);
   const link = serviceSelectionUrl("https://example.com/", service.id);
   assert.equal(
@@ -82,5 +98,5 @@ assert.equal(
 );
 
 console.log(
-  "Service intent regressions passed: all six specialties, neutral state, contact and explorer URLs.",
+  "Service intent regressions passed: all eight specialties, neutral state, contact and explorer URLs.",
 );

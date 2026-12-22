@@ -20,6 +20,28 @@ export const workExamples: Record<ServiceId, Example> = {
     nextStep: "Check the first payment’s status before allowing a retry.",
     link: "See what a technical audit covers",
   },
+  qa: {
+    slug: "test-automation-health",
+    title: "Test automation health report",
+    context:
+      "The checkout test passes on retry. Parallel runs share one customer account.",
+    risk: "Retries hide a conflict between orders and make a real checkout failure harder to spot.",
+    priority:
+      "Hold the release until an isolated checkout succeeds and the order is verified.",
+    nextStep:
+      "Give each worker a separate account. Repeat the parallel run with retries off and inspect the trace of any failure.",
+    link: "Explore QA automation",
+  },
+  devops: {
+    slug: "release-readiness",
+    title: "Release readiness checklist",
+    context:
+      "The pipeline passed, but one server still reports the previous build.",
+    risk: "Customers may see different versions during the same session.",
+    nextStep:
+      "Pause the rollout. Match each running version to the approved build, check errors and verify the rollback path before resuming.",
+    link: "Explore DevOps and CI/CD",
+  },
   architecture: {
     slug: "architecture-map",
     title: "Architecture map",
@@ -34,7 +56,8 @@ export const workExamples: Record<ServiceId, Example> = {
     title: "Integration plan",
     context: "Support staff copy orders into a second system.",
     risk: "A missed update leaves two versions of an order.",
-    nextStep: "Sync the order status and flag records that need review.",
+    nextStep:
+      "Sync each status change automatically. Send unmatched orders to a review queue and verify that retries never duplicate an order.",
     link: "Explore software engineering",
   },
   multimedia: {
@@ -50,11 +73,11 @@ export const workExamples: Record<ServiceId, Example> = {
     slug: "evaluation-plan",
     title: "Evaluation plan",
     context:
-      "A customer asks if they can return a sale item. The policy doesn’t say.",
-    risk: "The assistant promises a refund without checking.",
+      "“Can I return a sale item?” Section 2 says “Sale items may be returned within 14 days.”",
+    risk: "The assistant gives the same answer when section 2 is missing.",
     nextStep:
-      "Add this question to the test set. The assistant should pass it to a person without promising a refund.",
-    link: "Explore AI and LLM integration",
+      "Expect “Yes, within 14 days (section 2).” Remove the clause and retest. Expect “The policy doesn’t say. Please ask support.”",
+    link: "Explore AI engineering and evaluation",
   },
   fractional: {
     slug: "decision-log",

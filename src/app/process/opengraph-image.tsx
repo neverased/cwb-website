@@ -8,9 +8,9 @@ export const alt = "Wojciech Bajer process page";
 export default function OpenGraphImage() {
   return createOgImage({
     eyebrow: "Process",
-    title: "Inspect, map, correct, and leave a durable setup.",
+    title: "From the first question to handover.",
     summary:
-      "Operating model page describing how audits, architecture, and delivery work are structured from signal capture to handoff.",
+      "How we identify risks, agree on priorities and verify the changes together.",
     terminalPath: "cwb://profile/process",
   });
 }

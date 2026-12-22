@@ -10,6 +10,8 @@ export const contactHref = (id?: ServiceId) =>
   id ? `/contact/?service=${id}` : "/contact/";
 
 export const serviceSlugs = {
+  qa: "qa-automation",
+  devops: "devops-ci-cd",
   multimedia: "multimedia-consulting",
   software: "software-engineering",
   architecture: "software-architecture",

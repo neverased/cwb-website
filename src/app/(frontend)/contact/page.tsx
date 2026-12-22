@@ -81,11 +81,11 @@ export default async function ContactPage({
             {service?.label ?? "Home"}
           </Link>
           <h1>
-            Tell me about <span>your project.</span>
+            What’s going <span>wrong?</span>
           </h1>
           <p>
-            What do you want to change? A few lines are enough. I’ll reply by
-            email.
+            Tell me what you’re trying to achieve, what’s getting in the way
+            and when you need a decision. A few sentences are enough. I’ll reply by email.
           </p>
           <DirectEmail />
         </div>

@@ -14,6 +14,7 @@ interface CreateOgImageOptions {
   title: string;
   summary: string;
   terminalPath: string;
+  accent?: string;
 }
 
 export const createOgImage = async ({
@@ -21,8 +22,11 @@ export const createOgImage = async ({
   title,
   summary,
   terminalPath,
+  accent,
 }: CreateOgImageOptions) => {
   const logo = await getBrandImage("logo-on-dark");
+
+  const portrait = accent ? await getBrandImage("wojciech-bajer") : null;
 
   return new ImageResponse(
     <div
@@ -82,19 +86,21 @@ export const createOgImage = async ({
           display: "flex",
           flexDirection: "column",
           gap: 24,
-          maxWidth: 1030,
+          maxWidth: portrait ? 715 : 1030,
         }}
       >
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             fontSize: title.length > 70 ? 62 : 70,
             lineHeight: 1.06,
             letterSpacing: "-0.04em",
             fontWeight: 700,
           }}
         >
-          {title}
+          <span>{title}</span>
+          {accent && <span style={{ color: "#80e7e7" }}>{accent}</span>}
         </div>
         <div
           style={{
@@ -109,6 +115,20 @@ export const createOgImage = async ({
         </div>
       </div>
 
+      {portrait && (
+        <img
+          src={portrait}
+          alt="Wojciech Bajer"
+          width={310}
+          height={310}
+          style={{
+            position: "absolute",
+            right: 72,
+            top: 160,
+            objectFit: "cover",
+          }}
+        />
+      )}
       <div
         style={{
           display: "flex",
@@ -127,7 +147,7 @@ export const createOgImage = async ({
             color: "#8f9fa3",
           }}
         >
-          media / software / architecture / audits / leadership / ai
+          technical audits / QA automation / CI/CD / AI evaluation
         </div>
         <div
           style={{

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { serviceOrder } from "@/lib/service_intents";
 import { type ServiceId, servicePath } from "@/lib/services";
 import { workExamples } from "@/lib/work_examples";
+import { portfolioServiceIds as examples } from "@/static/siteContent";
 
 import { Arrow } from "./arrow";
 import styles from "./work_examples.module.css";
@@ -96,19 +96,31 @@ export function WorkExamples() {
           it.
         </p>
         <nav aria-label="Work examples">
-          {serviceOrder.map((id) => (
+          {examples
+            .filter((id) => id !== "multimedia")
+            .map((id) => (
+              <a
+                key={id}
+                className={styles.choice}
+                href={`#${workExamples[id].slug}`}
+                aria-controls={workExamples[id].slug}
+              >
+                {workExamples[id].title} <Arrow size={19} />
+              </a>
+            ))}
+          <details className={styles.extra}>
+            <summary>Specialist example</summary>
             <a
-              key={id}
               className={styles.choice}
-              href={`#${workExamples[id].slug}`}
-              aria-controls={workExamples[id].slug}
+              href={`#${workExamples.multimedia.slug}`}
+              aria-controls={workExamples.multimedia.slug}
             >
-              {workExamples[id].title} <Arrow size={19} />
+              {workExamples.multimedia.title} <Arrow size={19} />
             </a>
-          ))}
+          </details>
         </nav>
       </header>
-      {serviceOrder.map((id) => (
+      {examples.map((id) => (
         <WorkExample key={id} serviceId={id} />
       ))}
     </section>

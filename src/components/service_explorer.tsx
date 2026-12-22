@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 
+import { CONTACT_EMAIL } from "@/lib/seo";
 import {
+  explorerChoices,
   type resolveServiceIntent,
-  serviceIntents,
   serviceSelectionUrl,
 } from "@/lib/service_intents";
 import {
@@ -53,7 +54,7 @@ export function ServiceExplorer({
         aria-label="Choose a service"
         id="service-explorer"
       >
-        {serviceIntents.map(({ id, label, summary, serviceIds }) => {
+        {explorerChoices(selected).map(({ id, label, summary, serviceIds }) => {
           const title = (
             <span className={styles.title}>
               <span>{label}</span>
@@ -128,8 +129,11 @@ export function ServiceExplorer({
         <Link href={contactHref(selected)} className="button">
           Talk about your project <Arrow direction="up-right" />
         </Link>
-        <a href="#risk-register" className="text-link">
-          See a sample audit <Arrow direction="down" size={17} />
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
+          {CONTACT_EMAIL}
+        </a>
+        <a href="#work" className="text-link">
+          See selected work <Arrow direction="down" size={17} />
         </a>
       </div>
     </>

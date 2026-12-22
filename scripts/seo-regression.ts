@@ -21,8 +21,16 @@ test("the author has a public portrait distinct from the home sharing card", () 
   );
 });
 
-test("the homepage identifies the independent consultant and describes the same offer in JSON-LD", () => {
-  assert.match(DEFAULT_TITLE, /independent technical consultant/i);
+test("the homepage describes the four consulting services and identifies the author", () => {
+  assert.match(DEFAULT_TITLE, /Technical Audits, QA Automation, DevOps & AI/);
+  assert.equal(
+    personGraphNode.jobTitle,
+    "Technical Lead & QA Automation Architect",
+  );
+  assert.deepEqual(personGraphNode.sameAs, [
+    "https://www.linkedin.com/in/wojciech-bajer/",
+  ]);
+  assert.equal(personGraphNode.description, DEFAULT_DESCRIPTION);
   assert.match(DEFAULT_TITLE, /Wojciech Bajer/);
   assert.equal(websiteGraphNode.description, DEFAULT_DESCRIPTION);
 });
@@ -132,5 +140,14 @@ test("robots allows public CMS image files while excluding the API and admin", (
     "/api/contact/",
   ]) {
     assert(!canCrawl(path), `Do not crawl ${path}`);
+  }
+});
+
+test("QA and DevOps each have a ready-to-share 1200 by 630 image", async () => {
+  const { default: sharp } = await import("sharp");
+  for (const slug of ["qa-automation", "devops-ci-cd"]) {
+    const path = openGraphImagePath(`/services/${slug}/`);
+    const { width, height, format } = await sharp(`public${path}`).metadata();
+    assert.deepEqual([width, height, format], [1200, 630, "png"]);
   }
 });

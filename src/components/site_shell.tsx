@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { CONTACT_EMAIL } from "@/lib/seo";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/seo";
 import { contactHref, findService, type ServiceId } from "@/lib/services";
 import { credibilitySignal } from "@/static/siteContent";
 
@@ -38,6 +38,9 @@ export const SiteShell = ({
         <Link href="/services/">Services</Link>
         <Link href="/notes/">Notes</Link>
         <Link href={contactHref(serviceId)}>Contact</Link>
+        <a href={LINKEDIN_URL}>
+          LinkedIn <Arrow direction="up-right" size={16} />
+        </a>
         <a href={credibilitySignal.href} target="_blank" rel="noreferrer">
           Rzetelna Firma <Arrow direction="up-right" size={16} />
           <span className="sr-only"> (opens in a new tab)</span>

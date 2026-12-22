@@ -1,39 +1,32 @@
 import { findService, type ServiceId } from "@/lib/services";
+import {
+  type ExplorerChoice,
+  primaryChoices,
+  serviceIntents,
+} from "@/static/siteContent";
 
-type ServiceIntent = {
-  id: "review" | "build" | "direction";
-  label: string;
-  summary: string;
-  description: string;
-  serviceIds: readonly ServiceId[];
-};
+export { serviceIntents };
 
-export const serviceIntents: readonly ServiceIntent[] = [
-  {
-    id: "review",
-    description:
-      "Find out why releases keep slipping or how a proposed change will affect your system.",
-    label: "Review a system",
-    summary: "Technical audits and architecture",
-    serviceIds: ["audits", "architecture"],
-  },
-  {
-    id: "build",
-    description:
-      "Connect two systems, prepare a live experience or evaluate a new AI feature.",
-    label: "Build a product",
-    summary: "Software, multimedia and AI",
-    serviceIds: ["software", "multimedia", "ai"],
-  },
-  {
-    id: "direction",
-    description:
-      "Bring a technical lead into recurring decisions about the product and team.",
-    label: "Get technical direction",
-    summary: "Fractional CTO support",
-    serviceIds: ["fractional"],
-  },
-];
+export function explorerChoices(
+  selected?: ServiceId,
+): readonly ExplorerChoice[] {
+  const service = findService(selected);
+  if (
+    !service ||
+    primaryChoices.some(({ serviceIds }) => serviceIds.includes(service.id))
+  ) {
+    return primaryChoices;
+  }
+  return [
+    ...primaryChoices,
+    {
+      id: service.id,
+      label: service.label,
+      summary: "Selected service",
+      serviceIds: [service.id],
+    },
+  ];
+}
 
 export const serviceOrder = serviceIntents.flatMap(
   ({ serviceIds }) => serviceIds,

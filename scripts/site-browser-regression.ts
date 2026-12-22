@@ -8,6 +8,8 @@ import {
 } from "./site-browser-helpers";
 
 const routes = {
+  qa: "qa-automation",
+  devops: "devops-ci-cd",
   audits: "technical-audits",
   architecture: "software-architecture",
   software: "software-engineering",
@@ -48,7 +50,7 @@ try {
     });
   }
   console.log(
-    "PASS: header and both service CTAs preserve the selected brief on all six routes",
+    "PASS: header and both service CTAs preserve the selected brief on all eight routes",
   );
 
   const cardRequests: string[] = [];
@@ -57,7 +59,7 @@ try {
     if (path.startsWith("/lanyard/")) cardRequests.push(path);
   });
   await page.goto("/");
-  const headline = "Independent thinking. Hands-on delivery.";
+  const headline = "Find the risks in your software and fix them.";
   assert.equal(
     await main.getByRole("heading", { level: 1 }).textContent(),
     headline,
@@ -72,7 +74,7 @@ try {
   );
   assert.equal(await hero.locator("canvas").count(), 0);
   const choices = main.getByRole("navigation", { name: "Choose a service" });
-  const review = choices.getByText("Review a system", { exact: true });
+  const review = choices.getByText("Review my systems", { exact: true });
   await review.waitFor();
   await page.evaluate(() => document.fonts.ready);
   const reviewBox = await review.boundingBox();
@@ -118,11 +120,10 @@ try {
   assert.equal(await hero.locator("canvas").count(), 0);
   assert.ok(!(await hero.getByRole("figure").isVisible()));
   console.log("PASS: the phone card only loads on request and closes cleanly");
-  await choices
+  const releases = choices
     .locator("summary")
-    .filter({ hasText: "Build a product" })
-    .click();
-  await choices.getByRole("link", { name: /AI and LLM integration/ }).click();
+    .filter({ hasText: "Improve my releases" });
+  await choices.getByRole("link", { name: /Check my AI product/ }).click();
   await page.waitForURL("**/services/ai-llm-engineering/");
   assert.deepEqual(interactions.pop(), {
     action: "home_service_select",
@@ -131,7 +132,7 @@ try {
   });
   await page.goBack();
   await page.waitForURL("**/?service=ai#service-explorer");
-  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  await choices.getByRole("link", { name: /Check my AI product/ }).waitFor();
   const assertHomeContact = async (target: string) => {
     const links = await page
       .locator('a[href^="/contact/"]')
@@ -145,16 +146,29 @@ try {
   };
   await assertHomeContact("/contact/?service=ai");
   await page.reload();
-  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  await choices.getByRole("link", { name: /Check my AI product/ }).waitFor();
   await assertHomeContact("/contact/?service=ai");
-  await review.click();
-  await choices.getByRole("link", { name: /Technical audits/ }).waitFor();
+  await releases.click();
+  await choices.getByRole("link", { name: /QA automation/ }).waitFor();
   await page.waitForURL((url) => !url.searchParams.has("service"));
   await assertHomeContact("/contact/");
   await page.goBack();
-  await choices.getByRole("link", { name: /AI and LLM integration/ }).waitFor();
+  await choices.getByRole("link", { name: /Check my AI product/ }).waitFor();
   await assertHomeContact("/contact/?service=ai");
-  await choices.getByRole("link", { name: /Get technical direction/ }).click();
+  for (const id of ["qa", "devops"] as const) {
+    await page.goto("/");
+    await releases.click();
+    await choices.locator('a[href="/services/' + routes[id] + '/"]').click();
+    await page.waitForURL("**/services/" + routes[id] + "/");
+    await page.goBack();
+    await page.waitForURL("**/?service=" + id + "#service-explorer");
+    await page.reload();
+    await assertHomeContact("/contact/?service=" + id);
+    assert.ok(await choices.locator('a[aria-current="true"]').isVisible());
+  }
+  await page.goto("/?service=fractional#service-explorer");
+  await assertHomeContact("/contact/?service=fractional");
+  await choices.locator('a[href="/services/fractional-cto/"]').click();
   await page.waitForURL("**/services/fractional-cto/");
   console.log(
     "PASS: first screen, service selection, deep links, Back, reload and direct CTO route",
@@ -328,7 +342,7 @@ try {
     await html.getByRole("button", { name: /Show .*card/ }).count(),
     0,
   );
-  await html.getByRole("link", { name: "See a sample audit" }).click();
+  await html.getByRole("link", { name: "Risk register", exact: true }).click();
   const example = html
     .getByRole("article")
     .filter({ hasText: "Illustrative example" });
@@ -347,6 +361,14 @@ try {
   await example.getByRole("img", { name: /Orders and invoices/ }).waitFor();
   await example.getByRole("link", { name: /architecture/i }).click();
   await html.waitForURL("**/services/software-architecture/");
+  await html.goto("/#showroom-checklist");
+  await example.getByRole("heading", { name: "Showroom checklist" }).waitFor();
+  await html.goto("/process/");
+  await html.getByText("Specialist example", { exact: true }).click();
+  await html
+    .getByRole("link", { name: "Showroom checklist", exact: true })
+    .click();
+  await example.getByRole("heading", { name: "Showroom checklist" }).waitFor();
   await html.goto("/process/#architecture-map");
   await example.getByRole("heading", { name: "Architecture map" }).waitFor();
   for (const [id, slug] of Object.entries(routes)) {
@@ -368,7 +390,7 @@ try {
   await html.keyboard.press(linkTab);
   assert.ok(
     await html
-      .getByRole("link", { name: "Architecture map", exact: true })
+      .getByRole("link", { name: "Test automation health report", exact: true })
       .evaluate((element) => element === document.activeElement),
     "Keyboard focus must follow the visual order of sample links",
   );
@@ -386,8 +408,9 @@ try {
   await html.goto("/services/");
   const catalog = html.getByRole("main");
   for (const [name, ids] of [
-    ["Review a system", ["audits", "architecture"]],
-    ["Build a product", ["software", "multimedia", "ai"]],
+    ["Review my systems", ["audits", "architecture"]],
+    ["Improve my releases", ["qa", "devops"]],
+    ["Build a product", ["ai", "software", "multimedia"]],
     ["Get technical direction", ["fractional"]],
   ] as const) {
     const group = catalog.getByRole("region", { name });
@@ -412,18 +435,23 @@ try {
   for (const path of ["/", "/profile/"]) {
     await html.goto(path);
     const list = html.locator("#work");
+    assert.equal(await list.getByRole("listitem").count(), 3);
+    assert.equal(await list.getByRole("article").count(), 3);
+
+    assert.match(await list.innerText(), /3 person-days to 1/);
+    assert.ok(await list.getByText("Human Group", { exact: true }).isVisible());
+    assert.match(await list.innerText(), /Flutter/);
+    assert.doesNotMatch(await list.innerText(), /current|Freelance|Webmaster/);
     assert.equal(
-      await list.getByRole("listitem").count(),
-      11,
-      `All collaborations should be visible on ${path} without expanding a list`,
+      await html
+        .locator('footer a[href="https://www.linkedin.com/in/wojciech-bajer/"]')
+        .count(),
+      1,
     );
-    assert.equal(await list.getByText("More collaborations").count(), 0);
-    assert.ok(await list.getByText("Co-founder / CTO").isVisible());
-    assert.ok(await list.getByText("QA Lead · current").isVisible());
   }
   assert.match(
     await html.locator("h1").innerText(),
-    /Wojciech Bajer[\s\S]*technical consultant/i,
+    /Wojciech Bajer[\s\S]*Technical Lead & QA Automation Architect/i,
   );
   assert.ok(
     await html
@@ -432,7 +460,7 @@ try {
   );
   assert.ok(await html.locator('main a[href^="mailto:"]').first().isVisible());
   console.log(
-    "PASS: named consultant, real photo, direct email and eleven original roles",
+    "PASS: named consultant, real photo, direct email and six relevant roles",
   );
 
   for (const [id, slug] of Object.entries(routes)) {
@@ -468,7 +496,7 @@ try {
   );
   await html.close();
   console.log(
-    "PASS: real sample links and all six examples work without JavaScript",
+    "PASS: real sample links and all eight examples work without JavaScript",
   );
 } finally {
   await browser.close();

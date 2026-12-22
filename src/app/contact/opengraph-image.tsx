@@ -8,9 +8,9 @@ export const alt = "Wojciech Bajer contact page";
 export default function OpenGraphImage() {
   return createOgImage({
     eyebrow: "Contact",
-    title: "Direct route, no middle layer.",
+    title: "What’s blocking your team?",
     summary:
-      "Contact page for consulting, builds, architecture reviews, multimedia systems, and independent audits.",
+      "Tell me what’s going wrong and when you need a decision. A few sentences are enough.",
     terminalPath: "cwb://profile/contact",
   });
 }

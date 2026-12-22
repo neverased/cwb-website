@@ -8,9 +8,9 @@ export const alt = "Wojciech Bajer profile page";
 export default function OpenGraphImage() {
   return createOgImage({
     eyebrow: "Profile",
-    title: "A technical operator across media, product, and system design.",
+    title: "Technical Lead & QA Automation Architect",
     summary:
-      "Structured profile page for Wojciech Bajer with expertise, selected collaborations, credibility, and direct contact routes.",
+      "My work in QA leadership, CI/CD and building a legal AI product from concept to production.",
     terminalPath: "cwb://profile/about",
   });
 }

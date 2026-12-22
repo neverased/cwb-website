@@ -9,6 +9,8 @@ import { contactHref } from "../src/lib/services";
 import { services } from "../src/static/siteContent";
 
 const expectedPaths = {
+  qa: "/services/qa-automation/",
+  devops: "/services/devops-ci-cd/",
   multimedia: "/services/multimedia-consulting/",
   software: "/services/software-engineering/",
   architecture: "/services/software-architecture/",
@@ -61,5 +63,5 @@ for (const slug of [
 }
 
 console.log(
-  "Service page regressions passed: six unique routes, content mapping, related services and existing contact intents.",
+  "Service page regressions passed: eight unique routes, content mapping, related services and existing contact intents.",
 );

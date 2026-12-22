@@ -3,16 +3,16 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://wojciechbajer.com";
 export const SITE_NAME = "Wojciech Bajer";
 export const DEFAULT_TITLE =
-  "Independent Technical Consultant | Wojciech Bajer";
+  "Wojciech Bajer | Technical Audits, QA Automation, DevOps & AI";
 export const DEFAULT_DESCRIPTION =
-  "I help founders and product teams review software, build integrations and decide what to fix first. I also work with teams as a fractional CTO.";
+  "Independent Technical Lead helping companies audit technology, automate testing, improve software delivery and build reliable AI systems.";
 export const PROFILE_TITLE =
-  "About Wojciech Bajer | Independent Technical Consultant";
+  "Wojciech Bajer | Technical Lead & QA Automation Architect";
 export const PROFILE_DESCRIPTION =
-  "I’m based in Poland and work with teams worldwide. See my roles on past and current projects and how I approach software, multimedia and technical reviews.";
+  "Explore my work leading QA teams, building deployment pipelines and taking an AI product from concept to production.";
 export const SERVICES_TITLE = "Technical Consulting Services | Wojciech Bajer";
 export const SERVICES_DESCRIPTION =
-  "Compare technical audits, architecture reviews, software development, multimedia projects, AI integration and ongoing support from a fractional CTO.";
+  "Compare technology and process audits, QA automation, CI/CD and AI evaluation. Choose a review, hands-on implementation or ongoing technical leadership.";
 export const PROCESS_TITLE = "How a Technical Review Works | Wojciech Bajer";
 export const PROCESS_DESCRIPTION =
   "See how I assess a system, agree on priorities and hand over findings your team can use, from a risk register to an architecture map.";
@@ -22,6 +22,7 @@ export const CONTACT_DESCRIPTION =
 
 export const PERSON_NAME = "Wojciech Bajer";
 export const CONTACT_EMAIL = "mail@wojciechbajer.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/wojciech-bajer/";
 export const PROFILE_PATH = "/profile/";
 // Only successful public pages opt in. Next.js supplies noindex for notFound().
 export const PUBLIC_ROBOTS = {
@@ -38,19 +39,16 @@ export const PUBLIC_ROBOTS = {
 
 export const DEFAULT_KEYWORDS = [
   "Wojciech Bajer",
-  "multimedia",
-  "software engineering",
-  "application architecture",
   "technical audits",
-  "product audits",
-  "audio",
-  "video",
-  "frontend systems",
-  "consulting",
-  "fractional technical leadership",
-  "fractional CTO",
+  "QA automation",
+  "Playwright",
+  "TypeScript",
+  "DevOps",
+  "CI/CD",
+  "observability",
   "AI engineering",
-  "LLM integrations",
+  "RAG evaluation",
+  "technical leadership",
 ] as const;
 
 const hasFileExtension = (path: string) => /\.[a-z0-9]+$/i.test(path);
@@ -237,23 +235,18 @@ export const personGraphNode = {
   name: PERSON_NAME,
   url: absoluteUrl(PROFILE_PATH),
   email: `mailto:${CONTACT_EMAIL}`,
-  jobTitle:
-    "Multimedia consultant, software engineer, application architect, auditor, fractional technical leader, and AI engineer",
+  jobTitle: "Technical Lead & QA Automation Architect",
+  sameAs: [LINKEDIN_URL],
   description: DEFAULT_DESCRIPTION,
   image: absoluteUrl("/brand/wojciech-bajer.jpg"),
   knowsAbout: [
-    "Multimedia production",
-    "Audio workflows",
-    "Video workflows",
-    "Software engineering",
-    "Frontend systems",
-    "Application architecture",
-    "Technical audits",
-    "Product audits",
-    "Fractional technical leadership",
-    "AI engineering",
-    "LLM integrations",
-    "Agent systems",
+    "Technology and process audits",
+    "Test automation with Playwright and TypeScript",
+    "DevOps and CI/CD",
+    "Observability",
+    "AI agents and RAG evaluation",
+    "Software architecture",
+    "Technical leadership",
   ],
 };
 

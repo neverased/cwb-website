@@ -201,7 +201,7 @@ Wojciech is the visible, accountable specialist. Preserve graphite, muted turquo
 
 Use the supplied logo in the shared header and footer, quotes, PDF and sharing images. The compact original symbol belongs in the mobile header and footer, favicon and physical ID card. Never substitute typed initials for the artwork. The supplied PNGs in public/ remain the source of truth; public/brand/ contains lossless crops with transparent exterior margins removed. Keep the original cyan, navy and magenta unchanged. On paper and in PDFs use the positive version with navy lettering.
 
-The public shell tops out at 1536px. Side padding is `min(6.5vw, 6.25rem)`, then 5vw up to 1050px, 20px up to 720px and 16px up to 370px. Section padding scales from 3rem to 6.25rem. Visitors choose a service before seeing the full list of collaborations. The homepage also links to sample documents, the process, notes and contact.
+The public shell tops out at 1536px. Side padding is `min(6.5vw, 6.25rem)`, then 5vw up to 1050px, 20px up to 720px and 16px up to 370px. Section padding scales from 3rem to 6.25rem. Visitors choose a service before seeing selected project results. The homepage also links to sample documents, the process, notes and contact.
 
 **Key Characteristics:**
 - A visible, accountable specialist with a real portrait and direct contact.
@@ -246,7 +246,7 @@ Logo surfaces must preserve each original mark's contrast and proportions. Group
 
 ### Hierarchy
 
-- The homepage opens with “Independent thinking.” followed by “Hands-on delivery.” in soft turquoise (#80e7e7). Use the display scale above and switch to display-mobile at 830px. Aim for two lines at the default text size.
+- The homepage opens with “Find the risks in your software” followed by “and fix them.” in soft turquoise (#80e7e7). Use the display scale above and switch to display-mobile at 830px. Keep the closing phrase together when space allows.
 - Major section headings use `clamp(2.25rem, 4.2vw, 4rem)`. Service choices use 1.25–1.5rem. A sample document has its own 2.25–3.5rem heading, reduced to 2rem on phones.
 - Start body text at 1rem with a line height of 1.6 and a measure of about 40–60 characters. Introductory copy is 1.125–1.3125rem on desktop and 1.0625rem on phones. Use 0.875–0.9375rem for supporting information.
 - For the compact hero (up to 370px wide or up to 670 × 740px), use 1.1875rem service choices, a 1rem introduction and 0.8125rem for the consultant role and short specialty lists. Keep interactive targets at least 44px tall.
@@ -261,10 +261,10 @@ Use thin rules to separate adjacent choices. The light document surface distingu
 ## Components
 
 - **Homepage.** The opening statement, consultant identity, three choices and “Talk about your project” belong in the initial document. Use the real photograph for the phone byline and the profile. The wider homepage shows a draggable, reversible ID card beside the text.
-- **Service explorer.** Review opens two specialties and Build opens three. Technical direction goes straight to the fractional CTO page. Label the current specialty with an underline, color and `aria-current`. Retain the six URLs, `#service-explorer` and the catalog anchors. Back and reload must preserve a valid `?service=` choice. Clearing the choice keeps the brief neutral.
-- **Examples.** Use real fragment links and put all six choices before the documents in reading order. Label each sample “Illustrative example”. Show the context, risk and next step. Describe actual client work only when scope, materials and results are verified.
+- **Service explorer.** Review and AI go directly to their services. Improve my releases opens QA and DevOps. A valid secondary selection adds its own direct link. Label the current specialty with an underline, color and `aria-current`. Retain the eight URLs, `#service-explorer` and the catalog anchors. Back and reload must preserve a valid `?service=` choice. Clearing the choice keeps the brief neutral.
+- **Examples.** Use real fragment links and put all eight choices before the documents, with showroom in the specialist disclosure, in reading order. Label each sample “Illustrative example”. Show the context, risk and next step. Describe actual client work only when scope, materials and results are verified.
 - **Process.** Show four steps in order, each with a concrete outcome. Use a vertical list at every width. On wide screens the explanation sits to its left.
-- **Collaborations.** Show all eleven collaborations and their original roles on the homepage and profile without an extra click. Keep the first five marks on graphite and the remaining six on a light background, with yellow behind DHL.
+- **Collaborations.** Lead with the regression result at efectivo, production delivery at Lexense and the audit remit at Human Group. Keep the main facts visible before expanding role details. Follow with Dolby on graphite and Polestar and Volvo Cars on light surfaces.
 - **Contact.** Keep email visible. The header, main actions and footer retain an explicit choice on the homepage and the service being read on a detail page. The visitor can still change it. Place the closing invitation after service questions and before related services.
 - **Brand sizing.** The full header logo is at most 242px at the default font size. At 720px and below, the header and footer use the original 88px symbol. The narrowest header allows 68px. Keep the 44px link target, original proportions and the full positive logo in print.
 - **Navigation.** Collapse when the available header width is at most 64rem. Use native disclosures, keyboard access, Escape, outside click and a functional menu without JavaScript. If the logo and contact button no longer fit, keep contact in the menu.

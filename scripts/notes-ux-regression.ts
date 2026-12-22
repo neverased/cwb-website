@@ -159,3 +159,33 @@ test("a short note with no headings retains its CMS and external links", () => {
     ["/notes/related-note/", "https://example.test/docs/"],
   );
 });
+
+test("selected articles link to their service, other notes stay independent", () => {
+  for (const [slug, path] of [
+    ["checking-ai-citations", "ai-llm-engineering"],
+    ["green-pipeline-wrong-release", "devops-ci-cd"],
+    ["measuring-rag-quality", "ai-llm-engineering"],
+    ["fractional-technical-lead", "fractional-cto"],
+    ["agency-handover", "technical-audits"],
+    ["playwright-release-decisions", "qa-automation"],
+  ]) {
+    const data = content([heading("h2", "Example")]);
+    const link = render(data, slug).querySelector("aside a");
+    assert.equal(
+      link?.getAttribute("href")?.replace(/\/$/, ""),
+      "/services/" + path,
+    );
+    assert.equal(render(data, slug + "-copy").querySelector("aside"), null);
+  }
+});
+
+test("the homepage follows editorial order and skips unrelated or missing publications", async () => {
+  const { curateNotes } = await import("../src/lib/selected_notes");
+  assert.deepEqual(curateNotes([{ slug: jellyfin }]), []);
+  const ai = { slug: "checking-ai-citations", title: "Edited headline" };
+  const qa = { slug: "playwright-release-decisions", title: "Release checks" };
+  assert.deepEqual(
+    curateNotes([ai, { slug: jellyfin, title: "Archived" }, qa]),
+    [qa, ai],
+  );
+});

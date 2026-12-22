@@ -25,7 +25,7 @@ import styles from "./notes.module.css";
 
 export const dynamic = "force-dynamic";
 
-const NOTES_TITLE = "Software & Multimedia Engineering Notes | Wojciech Bajer";
+const NOTES_TITLE = "Technical Notes on QA, Delivery & AI | Wojciech Bajer";
 
 type Args = {
   searchParams: Promise<{ page?: string | string[] }>;
@@ -46,7 +46,7 @@ async function getListing(searchParams: Args["searchParams"]) {
   const description =
     posts.totalDocs === 1 && posts.docs[0]?.slug === jellyfinNote.slug
       ? "Read how I checked hardware transcoding on a QNAP NAS, which tests I ran and what still needs to be verified on a playback device."
-      : "I write about software and multimedia systems, the tests I run and what those tests can prove.";
+      : "Practical examples of release decisions, AI evaluation and technical audits, with checks you can run on your own systems.";
   return { page, posts, path, title, description };
 }
 

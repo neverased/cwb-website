@@ -7,7 +7,8 @@ import {
 import Link from "next/link";
 
 import { jellyfinNote } from "@/lib/jellyfin_note";
-import { servicePath } from "@/lib/service_pages";
+import { selectedNote } from "@/lib/selected_notes";
+import { findService, servicePath } from "@/lib/services";
 import type { Post } from "@/payload-types";
 
 import { NotesContents } from "./notes_contents";
@@ -70,6 +71,7 @@ function MultimediaLink() {
 }
 
 export function PostContent({ content, slug }: Pick<Post, "content" | "slug">) {
+  const related = selectedNote(slug);
   const sections = new Map<number, { id: string; label: string }>();
   content.root.children.forEach((node, index) => {
     if (node.type !== "heading") return;
@@ -111,6 +113,14 @@ export function PostContent({ content, slug }: Pick<Post, "content" | "slug">) {
       <div>
         <RichText data={content} converters={withHeadings} />
         {slug === jellyfinNote.slug && !playback && <MultimediaLink />}
+        {related && (
+          <aside>
+            {related.question}
+            <Link href={servicePath(related.service)}>
+              {findService(related.service)?.label}
+            </Link>
+          </aside>
+        )}
       </div>
     </>
   );

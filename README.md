@@ -79,8 +79,24 @@ including through the REST API. The website always queries the published
 version, even when the visitor is signed in to the CMS. The notes list is
 paginated, with 12 entries per page. Questions below the list link to services.
 
-The homepage, profile and multimedia service check the publication status of
-the featured note at request time. If Payload fails or takes over 300 ms, the
+The homepage and profile show the published subset of the three featured
+slugs in `src/lib/selected_notes.ts` in editorial order. The multimedia service
+links to the published Jellyfin article. Its URL remains in the archive.
+To preview all six new English articles in a disposable local CMS, use the
+same local admin variables as the CMS tests, set `CMS_TEST_ALLOW_WRITES=1`
+and run `pnpm exec tsx scripts/seed-local-notes.ts`. This creates local
+publications only, skips existing slugs and never runs as part of deployment.
+Review article text and publish separately in Payload for other environments.
+
+To restore just the archived Jellyfin article on the same disposable local
+stack, run `pnpm exec tsx scripts/seed-local-notes.ts --jellyfin-only`.
+This reads the published article from the public website without authentication.
+It preserves the original slug, rich text and publication date. Local credentials
+are used only on loopback. Existing posts and drafts are left untouched.
+The article stays in Notes and on the multimedia service, outside the three
+homepage recommendations.
+
+If Payload fails or takes over 300 ms, the
 page renders without the optional link. This limits rendering time without
 cancelling a database query already in progress. The article and list still
 read the published version directly. The editorial context and fallback graphic
@@ -263,7 +279,7 @@ They default to the `desktop-linux` context; on Linux use
 `SECURITY_TEST_DOCKER_CONTEXT=default` when that context points to the local Unix
 socket. They use disposable fixtures and certificates, not production services.
 
-SEO checks cover pagination URLs, article social images, the six service pages,
+SEO checks cover pagination URLs, article social images, the eight service pages,
 public media crawling and the scope of Payload's theme headers. CMS regression
 checks also verify generated metadata, structured data, image privacy and a real
 paginated list of published posts. Against a running production build with its
@@ -279,12 +295,12 @@ prepared changes, production follow-ups and verification limitations.
 
 The [Signal redesign verification](docs/design/2026-10-09-signal.md) records the
 public-page layout, service navigation, motion controls and browser checks.
-`pnpm test:services` covers all six specialty mappings, deep links and contact
+`pnpm test:services` covers all eight specialty mappings, deep links and contact
 destinations. It also runs in the build-check workflow.
 
 ### Public browser checks
 
-Use a local build with its test database. The suite checks all six service
+Use a local build with its test database. The suite checks all eight service
 pages, the mobile layout, Back and reload, motion controls, keyboard order,
 404 recovery and the contact form. It intercepts all form submissions before
 they can reach the server. It also follows the Jellyfin note if published.

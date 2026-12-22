@@ -38,19 +38,18 @@ export const getPublishedPost = cache(async (slug: string) => {
   return result.docs[0] || null;
 });
 
-export async function getPublishedNoteDate(slug: string) {
+export async function getPublishedNoteSummaries(slugs: string[]) {
   const payload = await getPayload({ config });
   const result = await payload.find({
     collection: "posts",
     overrideAccess: false,
     draft: false,
-    where: { slug: { equals: slug }, _status: { equals: "published" } },
-    limit: 1,
+    where: { slug: { in: slugs }, _status: { equals: "published" } },
     pagination: false,
     depth: 0,
-    select: { publishedAt: true },
+    select: { slug: true, title: true, excerpt: true, publishedAt: true },
   });
-  return result.docs[0] ?? null;
+  return result.docs;
 }
 
 export async function getPostSitemapEntries() {

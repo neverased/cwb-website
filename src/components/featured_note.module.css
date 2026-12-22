@@ -50,3 +50,11 @@
     font-size: 1rem;
   }
 }
+.notes article {
+  overflow-wrap: anywhere;
+}
+.notes article + article {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule-soft);
+}

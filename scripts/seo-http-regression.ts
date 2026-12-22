@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 
 import { jellyfinNote } from "../src/lib/jellyfin_note";
-import { absoluteUrl, SITE_URL } from "../src/lib/seo";
+import { selectedNotes } from "../src/lib/selected_notes";
+import { absoluteUrl, LINKEDIN_URL, SITE_URL } from "../src/lib/seo";
 import { servicePages, servicePath } from "../src/lib/service_pages";
 
 // Read-only checks against a running production build with its CMS database.
@@ -181,6 +182,11 @@ for (const url of urls) {
     absoluteUrl(portrait),
     `${path} needs the author's portrait`,
   );
+  assert.deepEqual(
+    graphs.find((node) => node["@type"] === "Person")?.sameAs,
+    [LINKEDIN_URL],
+    `${path} should identify the consultant’s LinkedIn profile`,
+  );
   images.add(portrait);
   const service = servicePages.find(({ id }) => servicePath(id) === path);
   if (service) {
@@ -253,10 +259,21 @@ const mainLinks = (path: string) => {
   return new Set(tags(main, "a").map(({ href }) => href));
 };
 const home = mainLinks("/");
-assert.ok(
-  home.has("/profile/") && home.has("/notes/"),
-  "Feature both the consultant and the notes in the page content",
-);
+assert.ok(home.has("/profile/"), "Feature the consultant in the page content");
+for (const path of ["/", "/profile/"]) {
+  const links = mainLinks(path);
+  const featured = selectedNotes.map(({ slug }) => `/notes/${slug}/`);
+  for (const article of featured) {
+    assert.equal(
+      links.has(article),
+      htmlByPath.has(article),
+      `${path} should feature ${article} only when published`,
+    );
+  }
+  if (featured.some((article) => links.has(article))) {
+    assert.ok(links.has("/notes/"), "Featured notes must link to the archive");
+  }
+}
 for (const { id } of servicePages) {
   assert.ok(home.has(servicePath(id)), `Home needs a real link to ${id}`);
   assert.ok(
@@ -270,11 +287,33 @@ const published = htmlByPath.has(article);
 for (const path of ["/", "/profile/", servicePath("multimedia")]) {
   assert.equal(
     mainLinks(path).has(article),
-    published,
-    `${path} should only feature the published Jellyfin note`,
+    published && path === servicePath("multimedia"),
+    `${path} must reserve the Jellyfin feature for the multimedia service`,
   );
 }
 const notes = htmlByPath.get("/notes/")!;
+// Follow the real pagination links. Older articles may leave the first page.
+const archive = new Set<string>();
+let listing = notes;
+for (let page = 1; ; page++) {
+  const root = JSDOM.fragment(listing);
+  for (const link of root.querySelectorAll("main article h2 a")) {
+    archive.add(link.getAttribute("href")!);
+  }
+  const next = `/notes/?page=${page + 1}`;
+  if (!root.querySelector(`main nav a[href="${next}"]`)) break;
+  assert(page < urls.length, "Archive pagination must end");
+  const response = await fetchPath(next, "manual");
+  assert.equal(response.status, 200);
+  listing = await response.text();
+}
+assert.deepEqual(
+  archive,
+  new Set(
+    [...htmlByPath.keys()].filter((path) => /^\/notes\/[^/]+\/$/.test(path)),
+  ),
+  "Archive and sitemap must expose the same published notes, including Jellyfin",
+);
 if (
   urls.some(
     (url) =>
@@ -314,5 +353,5 @@ for (const path of images) {
   );
 }
 console.log(
-  `SEO HTTP checks passed: ${urls.length} sitemap pages, ${links.size} internal links, ${images.size} images; all six services discoverable without JavaScript.`,
+  `SEO HTTP checks passed: ${urls.length} sitemap pages, ${links.size} internal links, ${images.size} images; all ${servicePages.length} services discoverable without JavaScript.`,
 );

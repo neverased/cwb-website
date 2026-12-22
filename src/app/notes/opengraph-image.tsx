@@ -8,9 +8,9 @@ export const alt = "Wojciech Bajer notes";
 export default function OpenGraphImage() {
   return createOgImage({
     eyebrow: "Notes",
-    title: "Ideas, observations and useful questions.",
+    title: "Engineering notes from the field.",
     summary:
-      "Conversation starters on architecture, multimedia delivery, and independent technical reviews.",
+      "How I test releases, check AI citations and review systems before a handover.",
     terminalPath: "cwb://profile/notes",
   });
 }

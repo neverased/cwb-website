@@ -11,6 +11,7 @@ import { StructuredData } from "@/components/structured_data";
 import { jellyfinNote } from "@/lib/jellyfin_note";
 import { getPostImageSchema, getPostSocialImage } from "@/lib/post_seo";
 import { getPublishedPost } from "@/lib/posts";
+import { selectedNote } from "@/lib/selected_notes";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -71,7 +72,9 @@ export default async function PostPage({ params }: Args) {
   const post = await getPublishedPost(slug);
   if (!post) notFound();
   const serviceId =
-    post.slug === jellyfinNote.slug ? jellyfinNote.service : undefined;
+    post.slug === jellyfinNote.slug
+      ? jellyfinNote.service
+      : selectedNote(post.slug)?.service;
   const image = getPostImageSchema(post);
   const path = `/notes/${post.slug}/`;
   const breadcrumb = buildBreadcrumbJsonLd([

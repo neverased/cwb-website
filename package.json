@@ -43,7 +43,7 @@
     "jquery": "^4.1.0",
     "monaco-editor": "0.58.0",
     "next": "^16.5.3",
-    "nodemailer": "^10.6.10",
+    "nodemailer": "^11.0.0",
     "payload": "3.97.0",
     "pdfkit": "^0.21.0",
     "react": "^19.3.1",

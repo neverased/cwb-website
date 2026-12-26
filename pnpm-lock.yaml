@@ -238,7 +238,7 @@ importers:
         version: 16.5.3(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@2.3.0)
       nodemailer:
         specifier: ^11.1.0
-        version: 11.1.0
+        version: 11.3.0
       payload:
         specifier: 3.97.0
         version: 3.97.0(graphql@17.1.0)(typescript@7.1.2)
@@ -2545,8 +2545,8 @@ packages:
   node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
 
-  nodemailer@11.1.0:
-    resolution: {integrity: sha512-Bg69Z1Pb+k6fYoeoyJsNLmRWflW+sINpDq8+Ad5QDyEOT32qk/NpH6elDIqkrcEe7PHLrlRN+RJZp6z0nDFN0w==}
+  nodemailer@11.3.0:
+    resolution: {integrity: sha512-00pNn/8K3BI7rff7NzXkxNfzZ5c9mjqgsgQ0nzRzTE9IvrZgTwxWwrB8SRTdKnsH+vtmcQIRo2e9f+xlx088jA==}
     engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
@@ -5286,7 +5286,7 @@ snapshots:
   node-addon-api@7.1.1:
     optional: true
 
-  nodemailer@11.1.0: {}
+  nodemailer@11.3.0: {}
 
   normalize-path@3.0.0: {}
 

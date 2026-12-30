@@ -5,6 +5,9 @@
   "platformAutomerge": true,
   "rebaseWhen": "behind-base-branch",
   "separateMajorMinor": true,
+  "npm": {
+    "minimumReleaseAge": "1 day"
+  },
   "customManagers": [
     {
       "customType": "regex",

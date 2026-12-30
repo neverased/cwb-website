@@ -264,8 +264,10 @@ directory as the service owner before removing any remaining expired inquiries.
 
 Renovate tracks npm dependencies, pnpm and its overrides, Dockerfile and
 Compose images, GitHub Actions, the CI Node.js version and the browser
-debugger's pinned npm package. Minor, patch and digest updates can merge
-automatically. Major upgrades stay in separate PRs for manual review.
+debugger's pinned npm package. Renovate waits at least one day for new
+versions in the pnpm project so the frozen install can pass pnpm's release
+age check. Minor, patch and digest updates can merge automatically. Major
+upgrades stay in separate PRs for manual review.
 
 Keep `build` from GitHub Actions required on `main` and require branches to
 be up to date. GitHub enforces these settings before auto-merge. If you

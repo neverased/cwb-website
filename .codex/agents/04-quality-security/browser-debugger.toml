@@ -9,5 +9,5 @@ Record the route, viewport, minimal steps and expected versus observed behavior.
 
 [mcp_servers.chrome_devtools]
 command = "npx"
-args = ["--yes", "chrome-devtools-mcp@1.14.0", "--isolated", "--headless", "--no-usage-statistics"]
+args = ["--yes", "chrome-devtools-mcp@1.17.0", "--isolated", "--headless", "--no-usage-statistics"]
 startup_timeout_sec = 60
